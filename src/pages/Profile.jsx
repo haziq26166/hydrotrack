@@ -87,7 +87,7 @@ export default function Profile() {
             <span className="font-medium">{shownName}</span>
           </Row>
 
-          <Row label="Email" hint="Cannot be changed here">
+          <Row label="Email" hint="Cannot be changed">
             <span className="break-all">{user?.email}</span>
           </Row>
 
