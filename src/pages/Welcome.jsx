@@ -1,11 +1,14 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  FaChartLine, FaBell, FaChartColumn,
-  FaArrowRight, FaCircleCheck, FaGaugeHigh,
+  FaChartLine,
+  FaBell,
+  FaChartColumn,
+  FaArrowRight,
+  FaCircleCheck,
+  FaGaugeHigh,
 } from 'react-icons/fa6';
 import { useAuth } from '@/context/AuthContext';
-import { LiveFlowCard } from '@/components/dashboard/LiveFlowCard';
+import { HeroPreview } from '@/components/welcome/HeroPreview';
 
 const FEATURES = [
   {
@@ -31,47 +34,6 @@ const STEPS = [
   { n: 3, title: 'Link it to your account', desc: 'Enter the device ID in the dashboard and give it a friendly name.' },
   { n: 4, title: 'Watch and relax',         desc: 'Live metrics, usage history, and email alerts — all from one place.' },
 ];
-
-/* ---------- Hero preview: two illustrative devices (not real data) ---------- */
-const reducedMotion = () =>
-  typeof window !== 'undefined' &&
-  typeof window.matchMedia === 'function' &&
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-function useDemoFlow() {
-  const [flow, setFlow] = useState(4.2);
-
-  useEffect(() => {
-    if (reducedMotion()) return undefined;
-    const id = setInterval(() => {
-      setFlow(Number((3.4 + Math.random() * 3.6).toFixed(1)));
-    }, 2200);
-    return () => clearInterval(id);
-  }, []);
-
-  return flow;
-}
-
-const demo = (over) => ({
-  loading: false, isOnline: true, secondsAgo: 1, peak: 9.1, ...over,
-});
-
-function HeroPreview() {
-  const flow = useDemoFlow();
-
-  return (
-    <div className="relative mx-auto w-full max-w-md" aria-hidden="true">
-      <div className="relative space-y-4">
-        <LiveFlowCard
-          device={demo({ id: 'WFS-A1B2', name: 'Device A01', status: 'ok', flow, usage: 128.4 })}
-        />
-        <LiveFlowCard
-          device={demo({ id: 'WFS-C3D4', name: 'Device B22', status: 'leak', flow: 11.8, usage: 342.7, peak: 12.4 })}
-        />
-      </div>
-    </div>
-  );
-}
 
 export default function Welcome() {
   const { user } = useAuth();

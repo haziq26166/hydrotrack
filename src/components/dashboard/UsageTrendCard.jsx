@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FaChartColumn, FaArrowRight } from 'react-icons/fa6';
-import { GlassCard } from '@/components/ui/GlassCard';
-import { AnimatedNumber } from '@/components/ui/AnimatedNumber';
+import { GlassCard } from '@/components/ui/Glass';
+import { AnimatedNumber } from '@/components/ui/Display';
 
 /**
  * 7-day usage bars (pure CSS — no chart library on the dashboard).

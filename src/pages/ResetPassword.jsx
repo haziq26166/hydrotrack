@@ -1,41 +1,19 @@
-import { useEffect, useMemo, useState, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
-  FaEnvelope, FaLock, FaKey, FaCircleCheck, FaLinkSlash, FaArrowRight,
+  FaEnvelope,
+  FaLock,
+  FaKey,
+  FaCircleCheck,
+  FaLinkSlash,
+  FaArrowRight,
 } from 'react-icons/fa6';
 import { auth, verifyPasswordResetCode, confirmPasswordReset } from '@/services/firebase';
 import { AuthShell, authLinkCls } from '@/components/layout/AuthShell';
-import { FloatingInput } from '@/components/ui/FloatingInput';
-import { GlassButton } from '@/components/ui/GlassButton';
-import { Spinner } from '@/components/ui/Spinner';
-import { Notice, FieldError } from '@/components/ui/Notice';
-import {
-  PasswordStrength, evaluatePassword, passwordScore, isPasswordValid,
-} from '@/components/ui/PasswordStrength';
-
-/* ============================================================
-   HELPERS
-   ============================================================ */
-
-/** Friendly explanation for a link that can't be used. */
-function invalidReason(err) {
-  switch (err?.code) {
-    case 'auth/expired-action-code':
-      return 'This reset link has expired. Reset links are only valid for a short time.';
-    case 'auth/invalid-action-code':
-      return 'This reset link is invalid or has already been used.';
-    case 'auth/user-disabled':
-      return 'The account for this link has been disabled.';
-    case 'auth/user-not-found':
-      return 'We could not find the account for this link.';
-    case undefined:
-      return 'This reset link is incomplete. Please use the full link from your email.';
-    default:
-      return (err.message || 'We could not verify this link.').replace('Firebase: ', '');
-  }
-}
-
-const LINK_ERRORS = ['auth/expired-action-code', 'auth/invalid-action-code'];
+import { FloatingInput, PasswordStrength, usePasswordRules } from '@/components/ui/Form';
+import { GlassButton } from '@/components/ui/Glass';
+import { Spinner, Notice, FieldError } from '@/components/ui/Feedback';
+import { authErrorMessage, resetLinkMessage, RESET_LINK_ERROR_CODES } from '@/lib/auth';
 
 /** What the page is doing right now. */
 function initialPhase(mode, oobCode) {
@@ -66,11 +44,10 @@ export default function ResetPassword() {
   const [params] = useSearchParams();
   const mode    = params.get('mode');
   const oobCode = params.get('oobCode');
-  const codeRef = useRef(oobCode);
 
   const [phase, setPhase]       = useState(() => initialPhase(mode, oobCode));
   const [email, setEmail]       = useState('');
-  const [reason, setReason]     = useState(() => (oobCode ? '' : invalidReason(undefined)));
+  const [reason, setReason]     = useState(() => (oobCode ? '' : resetLinkMessage(undefined)));
   const [pw, setPw]             = useState({ next: '', confirm: '' });
   const [pwFocused, setPwFocused] = useState(false);
   const [error, setError]       = useState('');
@@ -81,7 +58,7 @@ useEffect(() => {
   const start = initialPhase(mode, oobCode);
   if (start !== 'verifying') {
     setPhase(start);
-    if (start === 'invalid') setReason(invalidReason(undefined));
+    if (start === 'invalid') setReason(resetLinkMessage(undefined));
     return undefined;
   }
 
@@ -96,7 +73,7 @@ useEffect(() => {
     })
     .catch((err) => {
       if (cancelled) return;
-      setReason(invalidReason(err));
+      setReason(resetLinkMessage(err));
       setPhase('invalid');
     });
 
@@ -104,14 +81,8 @@ useEffect(() => {
 }, [mode, oobCode]);
 
   /* ---- 2. Live password validation — identical rules to Register ---- */
-  const pwChecks  = useMemo(() => evaluatePassword(pw.next), [pw.next]);
-  const pwScore   = useMemo(() => passwordScore(pwChecks), [pwChecks]);
-  const pwIsValid = useMemo(() => isPasswordValid(pwChecks), [pwChecks]);
-
-  const confirmError = useMemo(() => {
-    if (!pw.confirm) return null;
-    return pw.confirm === pw.next ? null : 'Passwords do not match.';
-  }, [pw.next, pw.confirm]);
+  const { checks: pwChecks, score: pwScore, isValid: pwIsValid, confirmError } =
+    usePasswordRules(pw.next, pw.confirm);
 
   const showStrength = pwFocused || pw.next.length > 0;
   const canSubmit = pwIsValid && pw.next === pw.confirm && !busy;
@@ -130,14 +101,14 @@ useEffect(() => {
       setPw({ next: '', confirm: '' });
       setPhase('success');
     } catch (err) {
-      if (LINK_ERRORS.includes(err?.code)) {
+      if (RESET_LINK_ERROR_CODES.includes(err?.code)) {
         /* Link was used or expired while the form was open */
-        setReason(invalidReason(err));
+        setReason(resetLinkMessage(err));
         setPhase('invalid');
       } else if (err?.code === 'auth/weak-password') {
         setError('That password is too weak. Please choose a stronger one.');
       } else {
-        setError((err?.message || 'Something went wrong.').replace('Firebase: ', ''));
+        setError(authErrorMessage(err));
       }
     } finally {
       setBusy(false);

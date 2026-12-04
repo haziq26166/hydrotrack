@@ -1,10 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
-import { database, ref, onValue } from '@/services/firebase';
-
-const pad = (n) => String(n).padStart(2, '0');
-
-/* Local-date key, identical to the one the History page builds. */
-const dateKey = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+import { useMemo } from 'react';
+import { dateKey } from '@/lib/format';
+import { useDeviceSubscriptions } from '@/hooks/useDevices';
 
 /**
  * Daily water usage for the last 7 days (today included), summed across devices.
@@ -18,33 +14,11 @@ const dateKey = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getD
  * @returns {{ days: Array<{key,label,total,isToday}>, weekTotal: number, avgPerDay: number, ready: boolean }}
  */
 export function useUsageHistory(uid, fleetList) {
-  const [historyMap, setHistoryMap] = useState({});
-
-  const idsKey = JSON.stringify(fleetList.map((d) => d.id).sort());
-
-  useEffect(() => {
-    if (!uid) return undefined;
-    const ids = JSON.parse(idsKey);
-
-    setHistoryMap((prev) => {
-      const keys = Object.keys(prev);
-      if (keys.every((k) => ids.includes(k))) return prev;
-      return Object.fromEntries(keys.filter((k) => ids.includes(k)).map((k) => [k, prev[k]]));
-    });
-
-    const unsubs = ids.map((id) =>
-      onValue(
-        ref(database, `users/${uid}/devices/${id}/history`),
-        (snap) => setHistoryMap((prev) => ({ ...prev, [id]: snap.val() || {} })),
-        (err) => {
-          console.error('[useUsageHistory] subscription failed:', err);
-          setHistoryMap((prev) => (id in prev ? prev : { ...prev, [id]: {} }));
-        },
-      ),
-    );
-
-    return () => unsubs.forEach((unsub) => unsub());
-  }, [uid, idsKey]);
+  const historyMap = useDeviceSubscriptions(
+    fleetList.map((d) => d.id),
+    (id) => `users/${uid}/devices/${id}/history`,
+    { label: 'useUsageHistory', enabled: Boolean(uid), scope: uid },
+  );
 
   return useMemo(() => {
     const today = new Date();

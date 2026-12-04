@@ -3,9 +3,9 @@ import { Link } from 'react-router-dom';
 import { FaEnvelope, FaPaperPlane } from 'react-icons/fa6';
 import { auth, sendPasswordResetEmail } from '@/services/firebase';
 import { AuthShell, authLinkCls } from '@/components/layout/AuthShell';
-import { FloatingInput } from '@/components/ui/FloatingInput';
-import { GlassButton } from '@/components/ui/GlassButton';
-import { Notice } from '@/components/ui/Notice';
+import { FloatingInput } from '@/components/ui/Form';
+import { GlassButton } from '@/components/ui/Glass';
+import { Notice } from '@/components/ui/Feedback';
 
 /**
  * If VITE_RESET_API_URL is set (e.g. http://localhost:8787), the request goes to

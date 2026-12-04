@@ -1,3 +1,29 @@
+/*
+ * HydroTrack — ESP32 firmware
+ * ============================================================================
+ * Reads a YF-S201-style flow sensor, detects leaks locally, and syncs with
+ * Firebase Realtime Database.
+ *
+ * HOW THIS FILE IS ORGANISED (top to bottom)
+ *   1. Config & constants   pins, intervals, detection tuning
+ *   2. Global state         live reading, settings (from Firebase), alert & history state
+ *   3. Helpers              pulse counter (ISR), time/date, off-hours window, recent-flow buffer
+ *   4. setup() / loop()     Wi-Fi + Firebase + NTP boot, then the 1-second main loop
+ *   5. Alerts               checkAlerts() -> raiseAlert() -> sendAlert()
+ *                           (high flow, continuous flow, water hammer, off-hours)
+ *   6. Firebase writes      pushLiveData() every second, pushHistory() every minute
+ *   7. Firebase reads       syncSettings(), downloadSettings(), restoreHistoryIfNeeded()
+ *
+ * DATA FLOW
+ *   sensor pulses -> loop() -> live_data  --> web app dashboard
+ *                           -> alerts/{id} (notified:false) --> dispatcher emails the user
+ *   web app Settings -> devices/{id}/settings --> syncSettings() --> thresholds here
+ *
+ * The 8-hour timestamp shift written here is undone by the web app
+ * (src/lib/device.js) and the dispatcher (config.mjs).
+ * ============================================================================
+ */
+
 #include <WiFi.h>
 #include <WiFiManager.h>
 #include <Firebase_ESP_Client.h>

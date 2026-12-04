@@ -1,21 +1,27 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import {
-  FaDroplet, FaPlus, FaPencil, FaTrashCan,
-  FaMagnifyingGlass, FaBarsStaggered, FaChevronLeft, FaChevronRight,
+  FaDroplet,
+  FaPlus,
+  FaPencil,
+  FaTrashCan,
+  FaMagnifyingGlass,
+  FaBarsStaggered,
+  FaChevronLeft,
+  FaChevronRight,
 } from 'react-icons/fa6';
 import { database, ref, set, update } from '@/services/firebase';
 import { useAuth } from '@/context/AuthContext';
-import { useDeviceFleet, statusRank } from '@/hooks/useDeviceFleet';
-import { useDefaultDevice } from '@/hooks/useDefaultDevice';
-import { TopBar } from '@/components/layout/TopBar';
-import { GlassCard } from '@/components/ui/GlassCard';
-import { GlassButton } from '@/components/ui/GlassButton';
-import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
-import { Toast } from '@/components/ui/Toast';
-import { EditDeviceModal } from '@/components/devices/EditDeviceModal';
+import { useDeviceFleet, useDefaultDevice } from '@/hooks/useDevices';
+import { TopBar } from '@/components/layout/Navigation';
+import { GlassCard, GlassButton } from '@/components/ui/Glass';
+import { ConfirmDialog } from '@/components/ui/Modal';
+import { Toast } from '@/components/ui/Feedback';
+import { EditDeviceModal } from '@/components/devices/DeviceModals';
 import { DeviceTable } from '@/components/devices/DeviceTable';
 import { plural } from '@/lib/format';
+import { statusRank } from '@/lib/device';
+import { EmptyState } from '@/components/ui/Display';
 
 const PAGE_SIZES = [10, 25, 50, 100];
 
@@ -168,7 +174,26 @@ export default function Devices() {
           {[0, 1, 2, 3, 4].map((i) => <div key={i} className="skeleton h-11 !rounded-none" />)}
         </GlassCard>
       ) : visible.length === 0 ? (
-        <EmptyState onAdd={openAddDevice} hasDevices={list.length > 0} />
+        list.length > 0 ? (
+          <EmptyState
+            variant="muted"
+            icon={FaMagnifyingGlass}
+            title="No matching devices"
+            description="Try a different search term."
+          />
+        ) : (
+          <EmptyState
+            icon={FaBarsStaggered}
+            iconSize={18}
+            title="No devices linked yet"
+            description="Link your HydroTrack hardware to start receiving live flow readings and alerts."
+            action={(
+              <GlassButton leftIcon={<FaPlus size={11} />} onClick={openAddDevice}>
+                Add your first device
+              </GlassButton>
+            )}
+          />
+        )
       ) : (
         <GlassCard padded={false} className="overflow-hidden">
           <DeviceTable devices={pageRows} defaultId={defaultId} renderActions={renderActions} />
@@ -249,40 +274,5 @@ export default function Devices() {
 
       <Toast toast={toast} onClose={() => setToast(null)} />
     </>
-  );
-}
-
-/* ============================================================
-   EMPTY STATES
-   ============================================================ */
-
-function EmptyState({ onAdd, hasDevices }) {
-  if (hasDevices) {
-    return (
-      <GlassCard className="py-12 text-center">
-        <span className="mx-auto grid h-10 w-10 place-items-center rounded-full bg-ink-50 text-ink-400">
-          <FaMagnifyingGlass size={16} />
-        </span>
-        <h3 className="mt-3 text-sm font-semibold text-ink-900">No matching devices</h3>
-        <p className="mt-1 text-xs text-ink-500">Try a different search term.</p>
-      </GlassCard>
-    );
-  }
-
-  return (
-    <GlassCard padded="lg" className="py-14 text-center">
-      <span className="mx-auto grid h-12 w-12 place-items-center rounded-lg bg-hydro text-white">
-        <FaBarsStaggered size={18} />
-      </span>
-      <h3 className="mt-4 text-base font-semibold text-ink-900">No devices linked yet</h3>
-      <p className="mx-auto mt-1.5 max-w-sm text-[13px] leading-relaxed text-ink-500">
-        Link your HydroTrack hardware to start receiving live flow readings and alerts.
-      </p>
-      <div className="mt-5 flex justify-center">
-        <GlassButton leftIcon={<FaPlus size={11} />} onClick={onAdd}>
-          Add your first device
-        </GlassButton>
-      </div>
-    </GlassCard>
   );
 }

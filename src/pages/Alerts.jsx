@@ -1,93 +1,31 @@
 import { useEffect, useMemo, useState } from 'react';
-import {
-  FaBell, FaMagnifyingGlass, FaTriangleExclamation,
-  FaClock, FaMoon, FaCircleCheck, FaCircleExclamation, FaWater, FaChevronDown,
-  FaCheck, FaCheckDouble, FaRotateLeft,
-} from 'react-icons/fa6';
-import { database, ref, onValue } from '@/services/firebase';
+import { FaBell, FaMagnifyingGlass, FaCircleCheck, FaCheckDouble } from 'react-icons/fa6';
 import { useAuth } from '@/context/AuthContext';
 import { useDevices } from '@/hooks/useDevices';
-import { useAlertAcknowledge } from '@/hooks/useAlertAcknowledge';
-import { TopBar } from '@/components/layout/TopBar';
-import { GlassCard } from '@/components/ui/GlassCard';
-import { GlassButton } from '@/components/ui/GlassButton';
-import { Toast } from '@/components/ui/Toast';
+import { useAlertAcknowledge, useAllAlerts } from '@/hooks/useAlerts';
+import { TopBar } from '@/components/layout/Navigation';
+import { GlassCard, GlassButton } from '@/components/ui/Glass';
+import { Toast } from '@/components/ui/Feedback';
 import { DeviceCombobox } from '@/components/devices/DeviceCombobox';
+import { getAlertTone, getAlertIcon } from '@/lib/alerts';
+import { EmptyState } from '@/components/ui/Display';
+import { FilterSelect, AckStatus, AckAction, Badge } from '@/components/alerts/AlertParts';
 
 /* Rows rendered before "Show more" — keeps long histories fast. */
 const PAGE_SIZE = 50;
 
-/* ============================================================
-   ALERT CLASSIFICATION — single source of truth
-   (also imported by the dashboard's Recent Alerts card)
-   ============================================================ */
-export function getAlertTone(type = '') {
-  const t = type.toLowerCase();
-  if (t.includes('hammer'))     return 'violet';
-  if (t.includes('high'))       return 'red';
-  if (t.includes('continuous')) return 'amber';
-  if (t.includes('off-hours'))  return 'aqua';
-  return 'slate';
-}
-
-export function getAlertIcon(type = '') {
-  const t = type.toLowerCase();
-  if (t.includes('hammer'))     return FaWater;
-  if (t.includes('high'))       return FaTriangleExclamation;
-  if (t.includes('continuous')) return FaClock;
-  if (t.includes('off-hours'))  return FaMoon;
-  return FaBell;
-}
-
-/* "12 Mar 2026, 14:05" — empty string when there is no timestamp. */
-function formatAckTime(ts) {
-  if (!ts) return '';
-  try {
-    return new Date(ts).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
-  } catch {
-    return '';
-  }
-}
 
 export default function Alerts() {
   const { user } = useAuth();
   const { devices } = useDevices(user.uid);
   const ack = useAlertAcknowledge(user.uid);
+  const { alerts: allAlerts } = useAllAlerts(user.uid, devices);
 
-  const [alertsByDevice, setAlertsByDevice] = useState({});
   const [deviceFilter, setDeviceFilter]     = useState('ALL');
   const [statusFilter, setStatusFilter]     = useState('all');
   const [typeFilter, setTypeFilter]         = useState('all');
   const [sortBy, setSortBy]                 = useState('newest');
   const [limit, setLimit]                   = useState(PAGE_SIZE);
-
-  useEffect(() => {
-    const unsubs = [];
-    Object.keys(devices).forEach((id) => {
-      const name = devices[id].name;
-      const unsub = onValue(
-        ref(database, `users/${user.uid}/devices/${id}/alerts`),
-        (snap) => {
-          const raw = snap.val() || {};
-          const items = Object.entries(raw).map(([key, val]) => ({
-            id: key,
-            deviceId: id,
-            deviceName: name,
-            type:      val.type || 'Leak Alert',
-            date:      val.date || '',
-            time:      val.time || '',
-            flowRate:  Number(val.flow_rate || 0),
-            timestamp: Number(val.timestamp || 0),
-            acknowledged:   val.acknowledged === true,
-            acknowledgedAt: Number(val.acknowledged_at || 0),
-          }));
-          setAlertsByDevice((prev) => ({ ...prev, [id]: items }));
-        }
-      );
-      unsubs.push(unsub);
-    });
-    return () => unsubs.forEach((u) => u());
-  }, [devices, user.uid]);
 
   /* Back to the first page whenever the result set changes shape */
   useEffect(() => { setLimit(PAGE_SIZE); }, [deviceFilter, statusFilter, typeFilter, sortBy]);
@@ -95,14 +33,10 @@ export default function Alerts() {
   /* A device that was unlinked can no longer be the active filter */
   const activeDevice = deviceFilter === 'ALL' || devices[deviceFilter] ? deviceFilter : 'ALL';
 
-  const deviceFiltered = useMemo(() => {
-    const flat = Object.entries(alertsByDevice)
-      .filter(([id]) => devices[id])
-      .flatMap(([, items]) => items);
-    return activeDevice === 'ALL'
-      ? flat
-      : flat.filter((a) => a.deviceId === activeDevice);
-  }, [alertsByDevice, activeDevice, devices]);
+  const deviceFiltered = useMemo(
+    () => (activeDevice === 'ALL' ? allAlerts : allAlerts.filter((a) => a.deviceId === activeDevice)),
+    [allAlerts, activeDevice],
+  );
 
   const visible = useMemo(() => {
     const filtered = deviceFiltered.filter((a) => {
@@ -207,7 +141,23 @@ export default function Alerts() {
           ============================================================ */}
       <GlassCard padded={false} className="overflow-hidden">
         {visible.length === 0 ? (
-          <EmptyState hasAlerts={deviceFiltered.length > 0} />
+          deviceFiltered.length > 0 ? (
+            <EmptyState
+              variant="muted"
+              card={false}
+              icon={FaMagnifyingGlass}
+              title="No matching alerts"
+              description="Try a different device, status or type filter."
+            />
+          ) : (
+            <EmptyState
+              variant="success"
+              card={false}
+              icon={FaCircleCheck}
+              title="No alerts recorded"
+              description="Your water monitoring system has not detected any anomalies."
+            />
+          )
         ) : (
           <>
             {/* ---- Phones: stacked rows ---- */}
@@ -328,136 +278,3 @@ export default function Alerts() {
   );
 }
 
-/* ============================================================
-   FILTER SELECT — compact native select
-   ============================================================ */
-
-function FilterSelect({ label, value, onChange, options }) {
-  return (
-    <div className="relative">
-      <select
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        aria-label={label}
-        className="hydro-input w-auto cursor-pointer appearance-none !pr-8"
-      >
-        {options.map(([v, text]) => (
-          <option key={v} value={v}>{text}</option>
-        ))}
-      </select>
-      <FaChevronDown
-        size={10}
-        className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-ink-400"
-      />
-    </div>
-  );
-}
-
-/* ============================================================
-   ACKNOWLEDGEMENT UI
-   ============================================================ */
-
-/* Status pill (+ when it was acknowledged). */
-function AckStatus({ alert }) {
-  if (alert.acknowledged) {
-    const when = formatAckTime(alert.acknowledgedAt);
-    return (
-      <div className="min-w-0">
-        <span className="chip chip-ok">
-          <FaCheck size={9} />
-          Acknowledged
-        </span>
-        {when && <p className="mt-0.5 font-mono text-[11px] text-ink-400">{when}</p>}
-      </div>
-    );
-  }
-
-  return (
-    <span className="chip chip-warn">
-      <FaCircleExclamation size={9} />
-      Unacknowledged
-    </span>
-  );
-}
-
-/* Acknowledge button, or an Undo button once acknowledged. */
-function AckAction({ alert, pending, onAcknowledge, onUndo }) {
-  if (alert.acknowledged) {
-    return (
-      <GlassButton
-        variant="ghost"
-        size="sm"
-        loading={pending}
-        leftIcon={<FaRotateLeft size={10} />}
-        onClick={() => onUndo(alert)}
-        aria-label={`Mark ${alert.type} on ${alert.deviceName} as unacknowledged`}
-      >
-        Undo
-      </GlassButton>
-    );
-  }
-
-  return (
-    <GlassButton
-      variant="primary"
-      size="sm"
-      loading={pending}
-      leftIcon={<FaCheck size={10} />}
-      onClick={() => onAcknowledge(alert)}
-      aria-label={`Acknowledge ${alert.type} on ${alert.deviceName}`}
-    >
-      Acknowledge
-    </GlassButton>
-  );
-}
-
-/* ============================================================
-   SHARED BADGE — alert-type pill
-   ============================================================ */
-
-const BADGE_STYLES = {
-  red:    'chip-leak',
-  amber:  'chip-warn',
-  violet: 'chip-info',
-  aqua:   'chip-info',
-  slate:  'chip-offline',
-};
-
-export function Badge({ tone = 'slate', Icon, children }) {
-  return (
-    <span className={`chip ${BADGE_STYLES[tone] ?? BADGE_STYLES.slate}`}>
-      {Icon && <Icon size={10} />}
-      {children}
-    </span>
-  );
-}
-
-/* ============================================================
-   EMPTY STATE
-   ============================================================ */
-
-function EmptyState({ hasAlerts }) {
-  if (hasAlerts) {
-    return (
-      <div className="py-12 text-center">
-        <span className="mx-auto grid h-10 w-10 place-items-center rounded-full bg-ink-50 text-ink-400">
-          <FaMagnifyingGlass size={16} />
-        </span>
-        <h3 className="mt-3 text-sm font-semibold text-ink-900">No matching alerts</h3>
-        <p className="mt-1 text-xs text-ink-500">Try a different device, status or type filter.</p>
-      </div>
-    );
-  }
-
-  return (
-    <div className="py-12 text-center">
-      <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-sea-50 text-sea-500">
-        <FaCircleCheck size={20} />
-      </span>
-      <h3 className="mt-3 text-sm font-semibold text-ink-900">No alerts recorded</h3>
-      <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-ink-500">
-        Your water monitoring system has not detected any anomalies.
-      </p>
-    </div>
-  );
-}

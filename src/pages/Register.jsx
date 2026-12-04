@@ -2,34 +2,20 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FaEnvelope, FaLock, FaUser, FaUserPlus } from 'react-icons/fa6';
 import { FcGoogle } from 'react-icons/fc';
+import { auth, createUserWithEmailAndPassword, updateProfile } from '@/services/firebase';
 import {
-  auth,
-  createUserWithEmailAndPassword, updateProfile,
-  googleProvider, signInWithPopup,
-} from '@/services/firebase';
-import { ensureUserMirror } from '@/lib/userMirror';
+  ensureUserMirror,
+  authErrorMessage,
+  signInWithGoogle,
+  validateEmail,
+  EMAIL_RE,
+  REGISTER_ERRORS,
+} from '@/lib/auth';
 import { useAuth } from '@/context/AuthContext';
 import { AuthShell, authLinkCls } from '@/components/layout/AuthShell';
-import { FloatingInput } from '@/components/ui/FloatingInput';
-import { GlassButton } from '@/components/ui/GlassButton';
-import { Notice, FieldError } from '@/components/ui/Notice';
-import {
-  PasswordStrength, evaluatePassword, passwordScore, isPasswordValid,
-} from '@/components/ui/PasswordStrength';
-
-/* ============================================================
-   EMAIL VALIDATION
-   ============================================================ */
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-function validateEmail(raw) {
-  const v = raw.trim();
-  if (!v) return null;
-  if (v.includes('..')) return 'Email cannot contain consecutive dots.';
-  if (!v.includes('@')) return 'Email must contain an @ sign.';
-  if (!EMAIL_RE.test(v)) return 'Enter a valid email address (name@example.com).';
-  return null;
-}
+import { FloatingInput, PasswordStrength, usePasswordRules } from '@/components/ui/Form';
+import { GlassButton } from '@/components/ui/Glass';
+import { Notice, FieldError } from '@/components/ui/Feedback';
 
 export default function Register() {
   const { user } = useAuth();
@@ -51,19 +37,13 @@ export default function Register() {
   /* ============================================================
      REAL-TIME VALIDATION STATE
      ============================================================ */
-  const pwChecks  = useMemo(() => evaluatePassword(form.password), [form.password]);
-  const pwScore   = useMemo(() => passwordScore(pwChecks), [pwChecks]);
-  const pwIsValid = useMemo(() => isPasswordValid(pwChecks), [pwChecks]);
+  const { checks: pwChecks, score: pwScore, isValid: pwIsValid, confirmError } =
+    usePasswordRules(form.password, form.confirm);
 
   const emailError = useMemo(() => {
     if (!emailTouched && form.email.length < 5) return null;
     return validateEmail(form.email);
   }, [form.email, emailTouched]);
-
-  const confirmError = useMemo(() => {
-    if (!form.confirm) return null;
-    return form.confirm === form.password ? null : 'Passwords do not match.';
-  }, [form.password, form.confirm]);
 
   const showStrength = pwFocused || form.password.length > 0;
 
@@ -96,13 +76,7 @@ export default function Register() {
 
       navigate('/dashboard', { replace: true });
     } catch (err) {
-      setError(
-        err.code === 'auth/email-already-in-use'
-          ? 'An account with this email already exists.'
-          : err.code === 'auth/network-request-failed'
-            ? 'Network error, please try again.'
-            : (err.message || '').replace('Firebase: ', ''),
-      );
+      setError(authErrorMessage(err, REGISTER_ERRORS));
     } finally {
       setBusy(false);
     }
@@ -115,15 +89,10 @@ export default function Register() {
     setError('');
     setGoogleBusy(true);
     try {
-      const cred = await signInWithPopup(auth, googleProvider);
-      await ensureUserMirror(cred.user);
+      await signInWithGoogle();
       navigate('/dashboard', { replace: true });
     } catch (err) {
-      if (err.code === 'auth/popup-closed-by-user' || err.code === 'auth/cancelled-popup-request') {
-        setError('');
-      } else {
-        setError((err.message || '').replace('Firebase: ', ''));
-      }
+      setError(authErrorMessage(err, REGISTER_ERRORS));
     } finally {
       setGoogleBusy(false);
     }

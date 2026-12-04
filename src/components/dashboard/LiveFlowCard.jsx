@@ -1,10 +1,12 @@
-import { GlassCard } from '@/components/ui/GlassCard';
-import { StatusChip } from '@/components/ui/StatusChip';
-import { AnimatedNumber } from '@/components/ui/AnimatedNumber';
-import { WaterFill } from '@/components/ui/WaterFill';
+import { GlassCard } from '@/components/ui/Glass';
+import { StatusChip, AnimatedNumber, WaterFill } from '@/components/ui/Display';
 import {
-  describeDevice, gaugeLevel, lastSeenLabel, WATER_TONE, FLOW_FULL_SCALE_LPM,
-} from '@/lib/deviceInfo';
+  describeDevice,
+  gaugeLevel,
+  lastSeenLabel,
+  WATER_TONE,
+  FLOW_FULL_SCALE_LPM,
+} from '@/lib/device';
 
 /**
  * The single "Live flow" card of the dashboard — the only place the

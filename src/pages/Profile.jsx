@@ -2,13 +2,11 @@ import { useState } from 'react';
 import { FaUser, FaPencil, FaArrowUpRightFromSquare } from 'react-icons/fa6';
 import { FcGoogle } from 'react-icons/fc';
 import { useAuth } from '@/context/AuthContext';
-import { TopBar } from '@/components/layout/TopBar';
-import { GlassCard } from '@/components/ui/GlassCard';
-import { GlassButton } from '@/components/ui/GlassButton';
-import { StatusChip } from '@/components/ui/StatusChip';
-import { Toast } from '@/components/ui/Toast';
-import { EditNameModal } from '@/components/profile/EditNameModal';
-import { ChangePasswordModal } from '@/components/profile/ChangePasswordModal';
+import { TopBar } from '@/components/layout/Navigation';
+import { GlassCard, GlassButton } from '@/components/ui/Glass';
+import { StatusChip } from '@/components/ui/Display';
+import { Toast } from '@/components/ui/Feedback';
+import { EditNameModal, ChangePasswordModal } from '@/components/profile/ProfileModals';
 
 /** One label / value / action line of the account card. */
 function Row({ label, hint, action, children }) {

@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom';
 import { FaBell, FaArrowRight, FaShieldHalved, FaCheck } from 'react-icons/fa6';
-import { GlassCard } from '@/components/ui/GlassCard';
-import { GlassButton } from '@/components/ui/GlassButton';
-import { getAlertTone, getAlertIcon } from '@/pages/Alerts';
+import { GlassCard, GlassButton } from '@/components/ui/Glass';
+import { getAlertTone, getAlertIcon } from '@/lib/alerts';
 
 /* The Alerts page classifies by tone name; map those to the status palette. */
 const TONE = {

@@ -1,6 +1,6 @@
 import { Navigate, Outlet } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
-import { Spinner } from '@/components/ui/Spinner';
+import { Spinner } from '@/components/ui/Feedback';
 
 export function ProtectedRoute() {
   const { user, loading } = useAuth();

@@ -1,5 +1,5 @@
-import { StatusChip, StatusDot } from '@/components/ui/StatusChip';
-import { describeDevice, lastSeenLabel } from '@/lib/deviceInfo';
+import { StatusChip, StatusDot } from '@/components/ui/Display';
+import { describeDevice, lastSeenLabel } from '@/lib/device';
 
 /**
  * Dense, row-per-device monitoring table (cards are no longer used).

@@ -1,27 +1,30 @@
 import { useMemo, useState } from 'react';
 import { Link, useOutletContext } from 'react-router-dom';
 import {
-  FaTableCellsLarge, FaDroplet, FaPlus, FaCalendarWeek,
-  FaWifi, FaGaugeHigh, FaArrowRight, FaTriangleExclamation, FaCircleInfo,
+  FaTableCellsLarge,
+  FaDroplet,
+  FaPlus,
+  FaCalendarWeek,
+  FaWifi,
+  FaGaugeHigh,
+  FaArrowRight,
+  FaTriangleExclamation,
+  FaCircleInfo,
 } from 'react-icons/fa6';
 import { useAuth } from '@/context/AuthContext';
-import { useDeviceFleet } from '@/hooks/useDeviceFleet';
-import { useDefaultDevice } from '@/hooks/useDefaultDevice';
+import { useDeviceFleet, useDefaultDevice } from '@/hooks/useDevices';
 import { useUsageHistory } from '@/hooks/useUsageHistory';
-import { useRecentAlerts } from '@/hooks/useRecentAlerts';
-import { useAlertAcknowledge } from '@/hooks/useAlertAcknowledge';
-import { TopBar } from '@/components/layout/TopBar';
-import { GlassCard } from '@/components/ui/GlassCard';
-import { GlassButton } from '@/components/ui/GlassButton';
-import { StatTile } from '@/components/ui/StatTile';
-import { StatusChip } from '@/components/ui/StatusChip';
-import { Toast } from '@/components/ui/Toast';
+import { useRecentAlerts, useAlertAcknowledge } from '@/hooks/useAlerts';
+import { TopBar } from '@/components/layout/Navigation';
+import { GlassButton } from '@/components/ui/Glass';
+import { StatTile, StatusChip, EmptyState } from '@/components/ui/Display';
+import { Toast } from '@/components/ui/Feedback';
 import { DeviceCombobox } from '@/components/devices/DeviceCombobox';
 import { LeakAlertBanner } from '@/components/dashboard/LeakAlertBanner';
 import { LiveFlowCard } from '@/components/dashboard/LiveFlowCard';
 import { UsageTrendCard } from '@/components/dashboard/UsageTrendCard';
 import { RecentAlertsCard } from '@/components/dashboard/RecentAlertsCard';
-import { describeDevice, lastSeenLabel } from '@/lib/deviceInfo';
+import { describeDevice, lastSeenLabel } from '@/lib/device';
 import { plural } from '@/lib/format';
 
 /**
@@ -101,7 +104,16 @@ export default function Dashboard() {
       {fleet.loading || (summary.total > 0 && !selected) ? (
         <DashboardSkeleton />
       ) : summary.total === 0 ? (
-        <EmptyState onAdd={openAddDevice} />
+        <EmptyState
+          icon={FaDroplet}
+          title="No devices yet"
+          description="Link your first HydroTrack device to start monitoring water flow and receive leak alerts."
+          action={(
+            <GlassButton leftIcon={<FaPlus size={11} />} onClick={openAddDevice}>
+              Add your first device
+            </GlassButton>
+          )}
+        />
       ) : (
         <div className="space-y-3">
           {usingFallback && !defaultLoading && (
@@ -214,24 +226,5 @@ function DashboardSkeleton() {
         <div className="skeleton h-60 lg:col-span-2" />
       </div>
     </div>
-  );
-}
-
-function EmptyState({ onAdd }) {
-  return (
-    <GlassCard padded="lg" className="py-14 text-center">
-      <span className="mx-auto grid h-12 w-12 place-items-center rounded-lg bg-hydro text-white">
-        <FaDroplet size={20} />
-      </span>
-      <h2 className="mt-4 text-base font-semibold text-ink-900">No devices yet</h2>
-      <p className="mx-auto mt-1.5 max-w-sm text-[13px] leading-relaxed text-ink-500">
-        Link your first HydroTrack device to start monitoring water flow and receive leak alerts.
-      </p>
-      <div className="mt-5 flex justify-center">
-        <GlassButton leftIcon={<FaPlus size={11} />} onClick={onAdd}>
-          Add your first device
-        </GlassButton>
-      </div>
-    </GlassCard>
   );
 }

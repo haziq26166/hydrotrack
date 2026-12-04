@@ -1,18 +1,27 @@
+/**
+ * Device modals
+ *
+ * AddDeviceModal (3-step wizard) and EditDeviceModal (rename).
+ */
+
 import { useEffect, useState } from 'react';
-import { FaLink, FaHashtag, FaTag, FaArrowRight, FaArrowLeft } from 'react-icons/fa6';
-import {
-  database, ref, update, get, child,
-} from '@/services/firebase';
-import { useAuth } from '@/context/AuthContext';
+import { FaLink, FaHashtag, FaTag, FaArrowRight, FaArrowLeft, FaFloppyDisk } from 'react-icons/fa6';
+import { FloatingInput, NumberStepper } from '@/components/ui/Form';
+import { GlassButton } from '@/components/ui/Glass';
 import { Modal } from '@/components/ui/Modal';
-import { GlassButton } from '@/components/ui/GlassButton';
-import { FloatingInput } from '@/components/ui/FloatingInput';
-import { NumberStepper } from '@/components/ui/NumberStepper';
-import { StepProgress } from '@/components/ui/StepProgress';
-import { buildInitialDeviceSettings } from '@/lib/deviceDefaults';
+import { StepProgress } from '@/components/ui/Display';
+import { useAuth } from '@/context/AuthContext';
 import {
-  DEFAULT_HOUSEHOLD_SIZE, HOUSEHOLD_MIN, HOUSEHOLD_MAX,
-} from '@/lib/thresholds';
+  buildInitialDeviceSettings,
+  DEFAULT_HOUSEHOLD_SIZE,
+  HOUSEHOLD_MIN,
+  HOUSEHOLD_MAX,
+} from '@/lib/device';
+import { database, ref, update, get, child, set } from '@/services/firebase';
+
+/* ============================================================
+   AddDeviceModal
+   ============================================================ */
 
 const DEVICE_ID_RE = /^WFS-[A-Z0-9]{4}$/;
 
@@ -241,6 +250,85 @@ export function AddDeviceModal({ open, onClose }) {
             rightIcon={isLast ? undefined : <FaArrowRight size={12} />}
           >
             {isLast ? (busy ? 'Linking…' : 'Link device') : (busy ? 'Checking…' : 'Next')}
+          </GlassButton>
+        </div>
+      </form>
+    </Modal>
+  );
+}
+
+/* ============================================================
+   EditDeviceModal
+   ============================================================ */
+
+export function EditDeviceModal({ open, device, onClose, onSaved }) {
+  const { user } = useAuth();
+  const [name, setName]   = useState('');
+  const [error, setError] = useState('');
+  const [busy, setBusy]   = useState(false);
+
+  useEffect(() => {
+    if (device) { setName(device.name); setError(''); }
+  }, [device]);
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    const trimmed = name.trim();
+    if (trimmed.length < 2) return setError('Device name must be at least 2 characters.');
+
+    setBusy(true);
+    setError('');
+    try {
+      await set(ref(database, `users/${user.uid}/user_devices/${device.id}/name`), trimmed);
+      onSaved?.();
+    } catch (err) {
+      setError((err.message || 'Could not save changes.').replace('Firebase: ', ''));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Modal
+      open={Boolean(open && device)}
+      onClose={busy ? undefined : onClose}
+      title="Edit device details"
+      description={device ? `Device ID ${device.id}` : undefined}
+      size="md"
+    >
+      <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+        {error && (
+          <div
+            role="alert"
+            className="rounded-2xl border border-coral-200 bg-coral-50/80 px-4 py-3 text-sm font-medium text-coral-700"
+          >
+            {error}
+          </div>
+        )}
+
+        <FloatingInput
+          id="edit-device-name"
+          label="Device name"
+          icon={FaTag}
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          minLength={2}
+          maxLength={40}
+          autoComplete="off"
+          required
+        />
+
+        <div className="flex gap-3 pt-2">
+          <GlassButton variant="ghost" className="flex-1" onClick={onClose} disabled={busy}>
+            Cancel
+          </GlassButton>
+          <GlassButton
+            type="submit"
+            loading={busy}
+            leftIcon={<FaFloppyDisk size={13} />}
+            className="flex-1"
+          >
+            {busy ? 'Saving…' : 'Save changes'}
           </GlassButton>
         </div>
       </form>

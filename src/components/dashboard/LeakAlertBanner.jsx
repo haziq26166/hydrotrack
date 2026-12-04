@@ -1,7 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  FaTriangleExclamation, FaDroplet, FaPlugCircleXmark, FaXmark, FaArrowRight,
+  FaTriangleExclamation,
+  FaDroplet,
+  FaPlugCircleXmark,
+  FaXmark,
+  FaArrowRight,
 } from 'react-icons/fa6';
 
 const TONES = {

@@ -1,10 +1,9 @@
 import { useCallback, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
-import { useLeakStatus } from '@/hooks/useLeakStatus';
-import { Sidebar } from './Sidebar';
-import { MobileNav } from './MobileNav';
-import { AddDeviceModal } from '@/components/devices/AddDeviceModal';
+import { useLeakStatus } from '@/hooks/useDevices';
+import { Sidebar, MobileNav } from './Navigation';
+import { AddDeviceModal } from '@/components/devices/DeviceModals';
 
 const COLLAPSE_KEY = 'hydrotrack.sidebar.collapsed';
 

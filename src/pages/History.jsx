@@ -1,19 +1,21 @@
-import { useEffect, useMemo, useState } from 'react';
-import {
-  FaChartColumn, FaDroplet, FaChartSimple, FaArrowTrendUp,
-} from 'react-icons/fa6';
+import { useMemo, useState } from 'react';
+import { FaChartColumn, FaDroplet, FaChartSimple, FaArrowTrendUp } from 'react-icons/fa6';
 import { Bar } from 'react-chartjs-2';
 import {
-  Chart as ChartJS, CategoryScale, LinearScale, BarElement, Tooltip, Legend,
+  Chart as ChartJS,
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  Tooltip,
+  Legend,
 } from 'chart.js';
-import { database, ref, onValue } from '@/services/firebase';
+import { useDeviceSubscriptions, useDevices, useDefaultDevice } from '@/hooks/useDevices';
+import { dateKeyFromParts, monthKeyPrefix } from '@/lib/format';
 import { useAuth } from '@/context/AuthContext';
-import { useDevices } from '@/hooks/useDevices';
-import { useDefaultDevice } from '@/hooks/useDefaultDevice';
-import { TopBar } from '@/components/layout/TopBar';
-import { GlassCard } from '@/components/ui/GlassCard';
-import { StatTile } from '@/components/ui/StatTile';
-import { SegmentedControl } from '@/components/ui/SegmentedControl';
+import { TopBar } from '@/components/layout/Navigation';
+import { GlassCard } from '@/components/ui/Glass';
+import { StatTile } from '@/components/ui/Display';
+import { SegmentedControl } from '@/components/ui/Form';
 import { DeviceCombobox } from '@/components/devices/DeviceCombobox';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip, Legend);
@@ -35,7 +37,6 @@ export default function History() {
   const { devices } = useDevices(user.uid);
   const { defaultId } = useDefaultDevice(user.uid);
 
-  const [historyByDevice, setHistoryByDevice] = useState({});
   const [deviceFilter, setDeviceFilter]       = useState(null);   /* null = not chosen yet */
   const [viewMode, setViewMode]               = useState('daily');
 
@@ -47,19 +48,11 @@ export default function History() {
         ? defaultId
         : 'ALL';
 
-  useEffect(() => {
-    const unsubs = [];
-    Object.keys(devices).forEach((id) => {
-      const unsub = onValue(
-        ref(database, `users/${user.uid}/devices/${id}/history`),
-        (snap) => {
-          setHistoryByDevice((prev) => ({ ...prev, [id]: snap.val() || {} }));
-        }
-      );
-      unsubs.push(unsub);
-    });
-    return () => unsubs.forEach((u) => u());
-  }, [devices, user.uid]);
+  const historyByDevice = useDeviceSubscriptions(
+    Object.keys(devices),
+    (id) => `users/${user.uid}/devices/${id}/history`,
+    { label: 'History', scope: user.uid },
+  );
 
   const { labels, values, stats, title, subtitle, nowIndex } = useMemo(() => {
     const now = new Date();
@@ -76,14 +69,14 @@ export default function History() {
     if (viewMode === 'daily') {
       const days = new Date(year, month + 1, 0).getDate();
       for (let d = 1; d <= days; d++) {
-        const ds = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const ds = dateKeyFromParts(year, month, d);
         labels.push(`${d}`);
         values.push(sumForDate(ds));
       }
       nowIndex = now.getDate() - 1;
     } else {
       for (let m = 0; m < 12; m++) {
-        const prefix = `${year}-${String(m + 1).padStart(2, '0')}`;
+        const prefix = monthKeyPrefix(year, m);
         let total = 0;
         ids.forEach((id) => {
           const hist = historyByDevice[id] || {};

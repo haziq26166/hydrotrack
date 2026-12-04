@@ -2,13 +2,13 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { FaEnvelope, FaLock } from 'react-icons/fa6';
 import { FcGoogle } from 'react-icons/fc';
-import { auth, googleProvider, signInWithEmailAndPassword, signInWithPopup } from '@/services/firebase';
-import { ensureUserMirror } from '@/lib/userMirror';
+import { auth, signInWithEmailAndPassword } from '@/services/firebase';
+import { ensureUserMirror, authErrorMessage, signInWithGoogle, LOGIN_ERRORS } from '@/lib/auth';
 import { useAuth } from '@/context/AuthContext';
 import { AuthShell, authLinkCls } from '@/components/layout/AuthShell';
-import { FloatingInput } from '@/components/ui/FloatingInput';
-import { GlassButton } from '@/components/ui/GlassButton';
-import { Notice } from '@/components/ui/Notice';
+import { FloatingInput } from '@/components/ui/Form';
+import { GlassButton } from '@/components/ui/Glass';
+import { Notice } from '@/components/ui/Feedback';
 
 export default function Login() {
   const { user } = useAuth();
@@ -37,7 +37,7 @@ export default function Login() {
       await ensureUserMirror(cred.user);
       navigate('/dashboard', { replace: true });
     } catch (err) {
-      setError(pretty(err));
+      setError(authErrorMessage(err, LOGIN_ERRORS));
     } finally {
       setBusy(false);
     }
@@ -46,11 +46,10 @@ export default function Login() {
   async function handleGoogle() {
     setError(''); setNotice(''); setBusy(true);
     try {
-      const cred = await signInWithPopup(auth, googleProvider);
-      await ensureUserMirror(cred.user);
+      await signInWithGoogle();
       navigate('/dashboard', { replace: true });
     } catch (err) {
-      setError(pretty(err));
+      setError(authErrorMessage(err, LOGIN_ERRORS));
     } finally {
       setBusy(false);
     }
@@ -126,26 +125,4 @@ export default function Login() {
       </form>
     </AuthShell>
   );
-}
-
-/* ---------- Helpers ---------- */
-function pretty(err) {
-  switch (err?.code) {
-    case 'auth/invalid-credential':
-    case 'auth/wrong-password':
-    case 'auth/user-not-found':
-      /* One generic message so account existence is never revealed. */
-      return 'Incorrect email or password.';
-    case 'auth/invalid-email':
-      return 'Please enter a valid email address.';
-    case 'auth/too-many-requests':
-      return 'Too many attempts. Please wait a moment and try again.';
-    case 'auth/network-request-failed':
-      return 'Network error, please try again.';
-    case 'auth/popup-closed-by-user':
-    case 'auth/cancelled-popup-request':
-      return ''; /* user cancelled the Google popup — show nothing */
-    default:
-      return (err?.message || 'Something went wrong.').replace('Firebase: ', '');
-  }
 }
