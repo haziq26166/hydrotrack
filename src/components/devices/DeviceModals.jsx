@@ -7,7 +7,7 @@
 import { useEffect, useState } from 'react';
 import { FaLink, FaHashtag, FaTag, FaArrowRight, FaArrowLeft, FaFloppyDisk } from 'react-icons/fa6';
 import { FloatingInput, NumberStepper } from '@/components/ui/Form';
-import { GlassButton } from '@/components/ui/Glass';
+import { Button } from '@/components/ui/Primitives';
 import { Modal } from '@/components/ui/Modal';
 import { StepProgress } from '@/components/ui/Display';
 import { useAuth } from '@/context/AuthContext';
@@ -162,7 +162,7 @@ export function AddDeviceModal({ open, onClose }) {
         {error && (
           <div
             role="alert"
-            className="rounded-2xl border border-coral-200 bg-coral-50/80 px-4 py-3 text-sm font-medium text-coral-700"
+            className="rounded-2xl border border-leak-line bg-leak-soft px-4 py-3 text-sm font-medium text-leak-fg"
           >
             {error}
           </div>
@@ -184,9 +184,9 @@ export function AddDeviceModal({ open, onClose }) {
               autoFocus
               required
             />
-            <p className="mt-2 text-xs text-ink-500">
+            <p className="mt-2 text-xs text-fg-muted">
               Format:{' '}
-              <code className="rounded-md bg-hydro-50 px-1.5 py-0.5 font-mono text-hydro-700">WFS-XXXX</code>
+              <code className="rounded-md bg-teal-soft px-1.5 py-0.5 font-mono text-teal-300">WFS-XXXX</code>
             </p>
           </div>
         )}
@@ -209,8 +209,8 @@ export function AddDeviceModal({ open, onClose }) {
 
         {/* ---------------- STEP 3 — HOUSEHOLD ---------------- */}
         {step === 2 && (
-          <div className="rounded-2xl border border-white/70 bg-white/40 px-4 py-6">
-            <p className="mb-4 text-center text-sm font-semibold text-ink-800">
+          <div className="rounded-2xl border border-line-strong bg-fill-1 px-4 py-6">
+            <p className="mb-4 text-center text-sm font-semibold text-fg">
               How many people live in this home?
             </p>
             <div className="flex justify-center">
@@ -224,7 +224,7 @@ export function AddDeviceModal({ open, onClose }) {
                 autoFocus
               />
             </div>
-            <p className="mt-4 text-center text-xs text-ink-500">
+            <p className="mt-4 text-center text-xs text-fg-muted">
               You can change this later in Settings.
             </p>
           </div>
@@ -232,7 +232,7 @@ export function AddDeviceModal({ open, onClose }) {
 
         {/* ---------------- ACTIONS ---------------- */}
         <div className="flex gap-3 pt-2">
-          <GlassButton
+          <Button
             variant="ghost"
             className="flex-1"
             onClick={isFirst ? onClose : goBack}
@@ -240,9 +240,9 @@ export function AddDeviceModal({ open, onClose }) {
             leftIcon={isFirst ? undefined : <FaArrowLeft size={12} />}
           >
             {isFirst ? 'Cancel' : 'Back'}
-          </GlassButton>
+          </Button>
 
-          <GlassButton
+          <Button
             type="submit"
             loading={busy}
             className="flex-1"
@@ -250,7 +250,7 @@ export function AddDeviceModal({ open, onClose }) {
             rightIcon={isLast ? undefined : <FaArrowRight size={12} />}
           >
             {isLast ? (busy ? 'Linking…' : 'Link device') : (busy ? 'Checking…' : 'Next')}
-          </GlassButton>
+          </Button>
         </div>
       </form>
     </Modal>
@@ -300,7 +300,7 @@ export function EditDeviceModal({ open, device, onClose, onSaved }) {
         {error && (
           <div
             role="alert"
-            className="rounded-2xl border border-coral-200 bg-coral-50/80 px-4 py-3 text-sm font-medium text-coral-700"
+            className="rounded-2xl border border-leak-line bg-leak-soft px-4 py-3 text-sm font-medium text-leak-fg"
           >
             {error}
           </div>
@@ -319,17 +319,17 @@ export function EditDeviceModal({ open, device, onClose, onSaved }) {
         />
 
         <div className="flex gap-3 pt-2">
-          <GlassButton variant="ghost" className="flex-1" onClick={onClose} disabled={busy}>
+          <Button variant="ghost" className="flex-1" onClick={onClose} disabled={busy}>
             Cancel
-          </GlassButton>
-          <GlassButton
+          </Button>
+          <Button
             type="submit"
             loading={busy}
             leftIcon={<FaFloppyDisk size={13} />}
             className="flex-1"
           >
             {busy ? 'Saving…' : 'Save changes'}
-          </GlassButton>
+          </Button>
         </div>
       </form>
     </Modal>

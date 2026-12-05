@@ -3,234 +3,131 @@ export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
-      screens: {
-        xs: '420px',
-      },
+      screens: { xs: '420px' },
 
       colors: {
-        /* PRIMARY — deep teal (used as the single accent colour) */
-        hydro: {
-          50:  '#E7F6F7',
-          100: '#C5E9EC',
-          200: '#92D6DC',
-          300: '#4DB9C3',
-          400: '#1699A6',
-          500: '#0A7F8B',
-          600: '#086A74',
-          700: '#07555D',
-          800: '#054148',
-          900: '#032E33',
-          DEFAULT: '#0A7F8B',
-          light:   '#0E98A6',
-          dark:    '#07555D',
+        /* SURFACES — cool-leaning near-black canvas with subtle slate-blue elevation */
+        canvas:  '#080B0F',
+        surface: '#111720',
+        raised:  '#171F2A',
+
+        /* FOREGROUND — text on dark */
+        fg: {
+          DEFAULT: '#ECEFF3',
+          2:       '#B7C0CB',
+          muted:   '#8B95A2',
+          subtle:  '#646E7B',
+          faint:   '#464F5B',
         },
 
-        /* SECONDARY — aqua (focus rings, info chips) */
-        aqua: {
-          50:  '#E6F9FC',
-          100: '#C3F0F7',
-          200: '#92E2EF',
-          300: '#5FD2E5',
-          400: '#36C3DB',
-          500: '#22B8CF',
-          600: '#1596AB',
-          700: '#12788A',
-          800: '#0F5C6B',
-          900: '#0B3F4A',
-          DEFAULT: '#22B8CF',
-          light:   '#5FD2E5',
-          dark:    '#1596AB',
+        /* LINES — neutral hairline borders */
+        line: {
+          DEFAULT: 'rgba(255, 255, 255, 0.07)',
+          strong:  'rgba(255, 255, 255, 0.11)',
         },
 
-        mint: {
-          50:  '#F0FCF9',
-          100: '#D6F7EF',
-          200: '#B2EFE1',
-          300: '#8BE9D8',
-          400: '#7FE7D6',
-          500: '#4DD9C2',
-          600: '#2DC2AA',
-          700: '#1F9A87',
-          800: '#167265',
-          900: '#0E4A42',
-          DEFAULT: '#7FE7D6',
-          light:   '#A0EFE2',
-          dark:    '#4DD9C2',
+        /* FILLS — barely-there cool tint for sunken wells and hover states */
+        fill: {
+          1: 'rgba(148, 184, 218, 0.03)',
+          2: 'rgba(148, 184, 218, 0.06)',
+          3: 'rgba(148, 184, 218, 0.10)',
         },
 
-        /* INK — neutral text / border greys */
-        ink: {
-          50:  '#F6F8FA',
-          100: '#EBEFF3',
-          200: '#DCE3EA',
-          300: '#C0CBD6',
-          400: '#8D9BAA',
-          500: '#5F6F80',
-          600: '#46566A',
-          700: '#2F3E51',
-          800: '#1C2B3D',
-          900: '#0F1C2B',
-          DEFAULT: '#0F1C2B',
+        /* BRAND — teal. Used sparingly: primary actions, active nav, live data */
+        teal: {
+          50:  '#E6FBFD',
+          100: '#C3F4F8',
+          200: '#8DE8F0',
+          300: '#53D6E3',
+          400: '#22BFD0',
+          500: '#0FA3B5',
+          600: '#0B8494',
+          700: '#0B6773',
+          800: '#0B4F59',
+          900: '#0A3A42',
+          DEFAULT: '#22BFD0',
+          soft: 'rgba(34, 191, 208, 0.11)',
+          line: 'rgba(34, 191, 208, 0.30)',
         },
 
-        /* STATUS — monitoring convention
-           sea = normal (green) · sand = warning (amber)
-           coral = leak / critical (red) · fog = offline (grey) */
-        coral: {
-          50:  '#FEF2F1',
-          100: '#FCE0DD',
-          200: '#F8C2BC',
-          300: '#F19C93',
-          400: '#E8776B',
-          500: '#D9534A',
-          600: '#BC3F37',
-          700: '#982F2A',
-          800: '#742420',
-          900: '#4F1815',
-          DEFAULT: '#D9534A',
-        },
-        sand: {
-          50:  '#FFF8EB',
-          100: '#FDEDC9',
-          200: '#F9DA97',
-          300: '#F2C35F',
-          400: '#E8AC37',
-          500: '#D4951C',
-          600: '#B07714',
-          700: '#8A5C11',
-          800: '#6A4610',
-          900: '#47300B',
-          DEFAULT: '#D4951C',
-        },
-        sea: {
-          50:  '#ECF8F1',
-          100: '#D0EFDE',
-          200: '#A3DEBF',
-          300: '#72C99D',
-          400: '#47B27C',
-          500: '#2F9A64',
-          600: '#237D50',
-          700: '#1D6340',
-          800: '#174C33',
-          900: '#103625',
-          DEFAULT: '#2F9A64',
-        },
-        fog: {
-          50:  '#F4F6F8',
-          100: '#E6EAEE',
-          200: '#CDD5DC',
-          300: '#AAB6C1',
-          400: '#8896A3',
-          500: '#6B7A88',
-          600: '#546270',
-          700: '#3F4B57',
-          800: '#2D3741',
-          900: '#1E252C',
-          DEFAULT: '#6B7A88',
-        },
-
-        /* CANVAS — base tone under the glass mesh background (see index.css) */
-        canvas: {
-          DEFAULT: '#F3F6F9',
-          soft:    '#F8FAFC',
-          deep:    '#E8EDF2',
-        },
+        /* STATUS — ok (green) · warn (amber) · leak (red) · off (grey)
+           DEFAULT = solid fill, fg = readable text, soft = tinted bg, line = tinted border */
+        ok:   { DEFAULT: '#34C77B', fg: '#6FE0A2', soft: 'rgba(52, 199, 123, 0.11)',  line: 'rgba(52, 199, 123, 0.30)' },
+        warn: { DEFAULT: '#E8A93B', fg: '#F4C46B', soft: 'rgba(232, 169, 59, 0.11)',  line: 'rgba(232, 169, 59, 0.32)' },
+        leak: { DEFAULT: '#EF5B52', fg: '#FF8F86', soft: 'rgba(239, 91, 82, 0.12)',   line: 'rgba(239, 91, 82, 0.36)' },
+        off:  { DEFAULT: '#6B7684', fg: '#9AA4B0', soft: 'rgba(138, 150, 164, 0.10)', line: 'rgba(138, 150, 164, 0.24)' },
       },
 
       fontFamily: {
-        sans: [
-          '"Plus Jakarta Sans"',
-          'ui-sans-serif',
-          'system-ui',
-          '-apple-system',
-          'Segoe UI',
-          'Roboto',
-          'sans-serif',
-        ],
+        sans: ['Geist', 'Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
 
-      /* Soft glass radii. Cards use `rounded-lg`; icon tiles / notices use 2xl+.
-         Small controls (buttons, inputs, nav items) use `md`.
-         In browsers that support CSS `corner-shape`, index.css turns the
-         lg-and-up radii into a gentle squircle. */
+      /* Softly rounded: controls 8 px, cards 14 px, hero panels 24 px+ */
       borderRadius: {
-        md:  '8px',
-        lg:  '16px',
-        xl:  '12px',
-        '2xl': '20px',
+        md: '8px',
+        lg: '14px',
+        xl: '12px',
+        '2xl': '18px',
         '3xl': '24px',
-        '4xl': '28px',
+        '4xl': '32px',
       },
 
-      /* Soft teal-tinted elevation for floating glass. Names are kept so
-         existing classes keep compiling. */
+      /* Restrained elevation — mostly borders, shadows only for floating layers */
       boxShadow: {
-        'glass-sm': '0 2px 10px -3px rgba(7, 85, 93, 0.16)',
-        glass:      '0 8px 30px -10px rgba(7, 85, 93, 0.22)',
-        'glass-lg': '0 18px 48px -14px rgba(7, 85, 93, 0.32)',
-        brand:      '0 6px 16px -6px rgba(10, 127, 139, 0.55)',
-        'brand-lg': '0 14px 32px -10px rgba(10, 127, 139, 0.55)',
-        alert:      '0 6px 16px -6px rgba(217, 83, 74, 0.5)',
-        hydro:      '0 6px 16px -6px rgba(10, 127, 139, 0.55)',
-        'hydro-lg': '0 14px 32px -10px rgba(10, 127, 139, 0.55)',
-        glow:       '0 0 0 3px rgba(10, 127, 139, 0.18)',
+        e1: '0 1px 2px rgba(0, 0, 0, 0.5)',
+        e2: '0 8px 24px -8px rgba(0, 0, 0, 0.6)',
+        e3: '0 24px 56px -16px rgba(0, 0, 0, 0.75)',
+        teal: '0 0 0 1px rgba(34, 191, 208, 0.35), 0 8px 24px -10px rgba(34, 191, 208, 0.55)',
+        'teal-lg': '0 0 0 1px rgba(34, 191, 208, 0.4), 0 18px 48px -14px rgba(34, 191, 208, 0.6)',
+        leak: '0 0 0 1px rgba(239, 91, 82, 0.4), 0 10px 40px -12px rgba(239, 91, 82, 0.55)',
       },
 
-      backgroundImage: {
-        'hydro-gradient': 'linear-gradient(135deg, #0E98A6 0%, #0A7F8B 55%, #086A74 100%)',
-        'aqua-mint':      'linear-gradient(135deg, #E6F9FC 0%, #D6F7EF 100%)',
-        'glass-sheen':    'none',
-      },
-
-      transitionTimingFunction: {
-        'out-expo': 'cubic-bezier(0.16, 1, 0.3, 1)',
-      },
+      transitionTimingFunction: { 'out-expo': 'cubic-bezier(0.16, 1, 0.3, 1)' },
 
       keyframes: {
         'pulse-alert': {
-          '0%, 100%': { boxShadow: '0 0 0 0 rgba(217, 83, 74, 0.35)' },
-          '50%':      { boxShadow: '0 0 0 6px rgba(217, 83, 74, 0)' },
+          '0%, 100%': { boxShadow: '0 0 0 0 rgba(239, 91, 82, 0.45)' },
+          '50%':      { boxShadow: '0 0 0 6px rgba(239, 91, 82, 0)' },
         },
-        'fade-in': {
-          '0%':   { opacity: '0' },
-          '100%': { opacity: '1' },
+        'leak-glow': {
+          '0%, 100%': { boxShadow: '0 0 0 1px rgba(239, 91, 82, 0.30), 0 10px 36px -14px rgba(239, 91, 82, 0.30)' },
+          '50%':      { boxShadow: '0 0 0 1px rgba(239, 91, 82, 0.55), 0 10px 44px -10px rgba(239, 91, 82, 0.55)' },
         },
-        'fade-in-up': {
-          '0%':   { opacity: '0', transform: 'translateY(4px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        'scale-in': {
-          '0%':   { opacity: '0', transform: 'scale(0.98)' },
-          '100%': { opacity: '1', transform: 'scale(1)' },
-        },
-        'slide-in-left': {
-          '0%':   { transform: 'translateX(-100%)' },
-          '100%': { transform: 'translateX(0)' },
-        },
-        'toast-in': {
-          '0%':   { opacity: '0', transform: 'translateY(8px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
+        'fade-in':      { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+        'fade-in-up':   { '0%': { opacity: '0', transform: 'translateY(8px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+        'scale-in':     { '0%': { opacity: '0', transform: 'scale(0.98)' }, '100%': { opacity: '1', transform: 'scale(1)' } },
+        'slide-in-left':{ '0%': { transform: 'translateX(-100%)' }, '100%': { transform: 'translateX(0)' } },
+        'toast-in':     { '0%': { opacity: '0', transform: 'translateY(8px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
         /* Water surface: the wave SVG is 200% wide, so -50% is a seamless loop */
-        wave: {
-          '0%':   { transform: 'translateX(0)' },
-          '100%': { transform: 'translateX(-50%)' },
+        wave:    { '0%': { transform: 'translateX(0)' }, '100%': { transform: 'translateX(-50%)' } },
+        shimmer: { '0%': { backgroundPosition: '-200% 0' }, '100%': { backgroundPosition: '200% 0' } },
+        /* Flow lines: dashes travel along a path (use with stroke-dasharray) */
+        'flow-dash': { '0%': { strokeDashoffset: '48' }, '100%': { strokeDashoffset: '0' } },
+        /* Slow drifting glow behind the hero */
+        'glow-drift': {
+          '0%, 100%': { transform: 'translate3d(0, 0, 0) scale(1)' },
+          '50%':      { transform: 'translate3d(2%, -3%, 0) scale(1.08)' },
         },
-        shimmer: {
-          '0%':   { backgroundPosition: '-200% 0' },
-          '100%': { backgroundPosition: '200% 0' },
-        },
+        'live-ping': { '0%': { transform: 'scale(1)', opacity: '0.7' }, '100%': { transform: 'scale(2.6)', opacity: '0' } },
+        'rise-in':   { '0%': { opacity: '0', transform: 'translateY(24px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
       },
       animation: {
         'pulse-alert':   'pulse-alert 2.2s ease-out infinite',
+        'leak-glow':     'leak-glow 2.4s ease-in-out infinite',
         'fade-in':       'fade-in 0.2s ease-out both',
-        'fade-in-up':    'fade-in-up 0.25s ease-out both',
+        'fade-in-up':    'fade-in-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) both',
         'scale-in':      'scale-in 0.18s ease-out both',
         'slide-in-left': 'slide-in-left 0.25s cubic-bezier(0.16, 1, 0.3, 1) both',
         'toast-in':      'toast-in 0.2s ease-out both',
         wave:            'wave 7s linear infinite',
         'wave-slow':     'wave 12s linear infinite reverse',
         shimmer:         'shimmer 1.8s linear infinite',
+        'flow-dash':     'flow-dash 1.6s linear infinite',
+        'flow-dash-slow':'flow-dash 3.2s linear infinite',
+        'glow-drift':    'glow-drift 14s ease-in-out infinite',
+        'live-ping':     'live-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite',
+        'rise-in':       'rise-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both',
       },
     },
   },

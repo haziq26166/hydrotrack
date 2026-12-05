@@ -4,7 +4,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useDevices } from '@/hooks/useDevices';
 import { useAlertAcknowledge, useAllAlerts } from '@/hooks/useAlerts';
 import { TopBar } from '@/components/layout/Navigation';
-import { GlassCard, GlassButton } from '@/components/ui/Glass';
+import { Card, Button } from '@/components/ui/Primitives';
 import { Toast } from '@/components/ui/Feedback';
 import { DeviceCombobox } from '@/components/devices/DeviceCombobox';
 import { getAlertTone, getAlertIcon } from '@/lib/alerts';
@@ -123,7 +123,7 @@ export default function Alerts() {
             ]}
           />
 
-          <GlassButton
+          <Button
             variant="primary"
             className="sm:ml-auto"
             leftIcon={<FaCheckDouble size={11} />}
@@ -132,14 +132,14 @@ export default function Alerts() {
             onClick={() => ack.acknowledgeMany(pendingInView)}
           >
             {pendingInView.length > 0 ? `Acknowledge all (${pendingInView.length})` : 'Acknowledge all'}
-          </GlassButton>
+          </Button>
         </div>
       </div>
 
       {/* ============================================================
           RESULTS
           ============================================================ */}
-      <GlassCard padded={false} className="overflow-hidden">
+      <Card padded={false} className="overflow-hidden">
         {visible.length === 0 ? (
           deviceFiltered.length > 0 ? (
             <EmptyState
@@ -161,7 +161,7 @@ export default function Alerts() {
         ) : (
           <>
             {/* ---- Phones: stacked rows ---- */}
-            <ul className="divide-y divide-ink-100 md:hidden">
+            <ul className="divide-y divide-line md:hidden">
               {shown.map((a) => {
                 const tone = getAlertTone(a.type);
                 const Icon = getAlertIcon(a.type);
@@ -172,7 +172,7 @@ export default function Alerts() {
                   >
                     <div className="flex items-start justify-between gap-3">
                       <Badge tone={tone} Icon={Icon}>{a.type}</Badge>
-                      <p className="shrink-0 text-right font-mono text-[11px] leading-tight text-ink-500">
+                      <p className="shrink-0 text-right font-mono text-[11px] leading-tight text-fg-muted">
                         {a.date || '—'}
                         <br />
                         {a.time || '—'}
@@ -180,12 +180,12 @@ export default function Alerts() {
                     </div>
                     <div className="mt-2 flex items-end justify-between gap-3">
                       <div className="min-w-0">
-                        <p className="truncate text-[13px] font-semibold text-ink-800">{a.deviceName}</p>
-                        <code className="font-mono text-[11px] text-ink-500">{a.deviceId}</code>
+                        <p className="truncate text-[13px] font-semibold text-fg">{a.deviceName}</p>
+                        <code className="font-mono text-[11px] text-fg-muted">{a.deviceId}</code>
                       </div>
-                      <p className="shrink-0 text-base font-bold tabular-nums text-ink-900">
+                      <p className="shrink-0 text-base font-bold tabular-nums text-fg">
                         {a.flowRate.toFixed(1)}
-                        <span className="ml-1 text-xs font-medium text-ink-400">LPM</span>
+                        <span className="ml-1 text-xs font-medium text-fg-subtle">LPM</span>
                       </p>
                     </div>
                     <div className="mt-2 flex items-center justify-between gap-3">
@@ -205,7 +205,7 @@ export default function Alerts() {
             {/* ---- Tablet / desktop: table ---- */}
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full text-[13px]">
-                <thead className="border-b border-ink-200 bg-ink-50">
+                <thead className="border-b border-line-strong bg-fill-2">
                   <tr>
                     {['When', 'Alert', 'Flow rate', 'Device', 'Status'].map((h) => (
                       <th key={h} scope="col" className="th">{h}</th>
@@ -215,31 +215,31 @@ export default function Alerts() {
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-ink-100">
+                <tbody className="divide-y divide-line">
                   {shown.map((a) => {
                     const tone = getAlertTone(a.type);
                     const Icon = getAlertIcon(a.type);
                     return (
                       <tr
                         key={`${a.deviceId}:${a.id}`}
-                        className={`transition-colors hover:bg-ink-50 ${a.acknowledged ? 'opacity-70' : ''}`}
+                        className={`transition-colors hover:bg-fill-2 ${a.acknowledged ? 'opacity-70' : ''}`}
                       >
                         <td className="px-3 py-2 align-middle">
-                          <p className="font-mono text-xs font-semibold text-ink-700">{a.date || '—'}</p>
-                          <p className="font-mono text-[11px] text-ink-400">{a.time || '—'}</p>
+                          <p className="font-mono text-xs font-semibold text-fg-2">{a.date || '—'}</p>
+                          <p className="font-mono text-[11px] text-fg-subtle">{a.time || '—'}</p>
                         </td>
                         <td className="px-3 py-2 align-middle">
                           <Badge tone={tone} Icon={Icon}>{a.type}</Badge>
                         </td>
                         <td className="px-3 py-2 align-middle">
-                          <p className="font-semibold tabular-nums text-ink-800">
+                          <p className="font-semibold tabular-nums text-fg">
                             {a.flowRate.toFixed(1)}
-                            <span className="ml-1 text-xs font-medium text-ink-400">LPM</span>
+                            <span className="ml-1 text-xs font-medium text-fg-subtle">LPM</span>
                           </p>
                         </td>
                         <td className="px-3 py-2 align-middle">
-                          <p className="font-semibold text-ink-700">{a.deviceName}</p>
-                          <code className="font-mono text-[11px] text-ink-500">{a.deviceId}</code>
+                          <p className="font-semibold text-fg-2">{a.deviceName}</p>
+                          <code className="font-mono text-[11px] text-fg-muted">{a.deviceId}</code>
                         </td>
                         <td className="px-3 py-2 align-middle">
                           <AckStatus alert={a} />
@@ -260,21 +260,20 @@ export default function Alerts() {
             </div>
 
             {visible.length > shown.length && (
-              <div className="flex flex-col items-center gap-2 border-t border-ink-200 bg-ink-50 px-4 py-3">
-                <p className="text-xs text-ink-500">
+              <div className="flex flex-col items-center gap-2 border-t border-line-strong bg-fill-1 px-4 py-3">
+                <p className="text-xs text-fg-muted">
                   Showing {shown.length} of {visible.length}
                 </p>
-                <GlassButton variant="ghost" size="sm" onClick={() => setLimit((l) => l + PAGE_SIZE)}>
+                <Button variant="ghost" size="sm" onClick={() => setLimit((l) => l + PAGE_SIZE)}>
                   Show more
-                </GlassButton>
+                </Button>
               </div>
             )}
           </>
         )}
-      </GlassCard>
+      </Card>
 
       <Toast toast={ack.toast} onClose={ack.clearToast} />
     </>
   );
 }
-

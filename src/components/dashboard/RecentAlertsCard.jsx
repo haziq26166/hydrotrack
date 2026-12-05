@@ -1,15 +1,15 @@
 import { Link } from 'react-router-dom';
 import { FaBell, FaArrowRight, FaShieldHalved, FaCheck } from 'react-icons/fa6';
-import { GlassCard, GlassButton } from '@/components/ui/Glass';
+import { Card, Button } from '@/components/ui/Primitives';
 import { getAlertTone, getAlertIcon } from '@/lib/alerts';
 
 /* The Alerts page classifies by tone name; map those to the status palette. */
 const TONE = {
-  red:    { bg: 'bg-coral-100', fg: 'text-coral-600', chip: 'chip-leak' },
-  amber:  { bg: 'bg-sand-100',  fg: 'text-sand-700',  chip: 'chip-warn' },
-  violet: { bg: 'bg-hydro-100', fg: 'text-hydro-700', chip: 'chip-info' },
-  aqua:   { bg: 'bg-aqua-100',  fg: 'text-aqua-700',  chip: 'chip-info' },
-  slate:  { bg: 'bg-fog-100',   fg: 'text-fog-600',   chip: 'chip-offline' },
+  red:    { bg: 'bg-leak-soft', fg: 'text-leak-fg', chip: 'chip-leak' },
+  amber:  { bg: 'bg-warn-soft',  fg: 'text-warn-fg',  chip: 'chip-warn' },
+  violet: { bg: 'bg-teal-soft', fg: 'text-teal-300', chip: 'chip-info' },
+  aqua:   { bg: 'bg-teal-400',  fg: 'text-teal-300',  chip: 'chip-info' },
+  slate:  { bg: 'bg-off-soft',   fg: 'text-off-fg',   chip: 'chip-offline' },
 };
 
 /**
@@ -29,15 +29,15 @@ export function RecentAlertsCard({
   const unacknowledged = alerts.filter((a) => !a.acknowledged).length;
 
   return (
-    <GlassCard padded="md" className={className}>
+    <Card padded="md" className={className}>
       <div className="mb-3 flex items-start justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <span className="grid h-7 w-7 place-items-center rounded bg-hydro-50 text-hydro">
+          <span className="grid h-7 w-7 place-items-center rounded bg-teal-soft text-teal-400">
             <FaBell size={12} />
           </span>
           <div>
             <h3 className="section-title">Recent alerts</h3>
-            <p className="text-xs text-ink-500">
+            <p className="text-xs text-fg-muted">
               Latest {alerts.length || 5} events
               {unacknowledged > 0 && ` · ${unacknowledged} unacknowledged`}
             </p>
@@ -46,7 +46,7 @@ export function RecentAlertsCard({
 
         <Link
           to="/alerts"
-          className="inline-flex shrink-0 items-center gap-1.5 rounded px-2 py-1 text-xs font-semibold text-hydro transition-colors hover:bg-hydro-50 hover:text-hydro-700"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded px-2 py-1 text-xs font-semibold text-teal-400 transition-colors hover:bg-teal-soft hover:text-teal-200"
         >
           View all <FaArrowRight size={9} />
         </Link>
@@ -57,15 +57,15 @@ export function RecentAlertsCard({
           {[0, 1, 2].map((i) => <div key={i} className="skeleton h-11 w-full" />)}
         </div>
       ) : alerts.length === 0 ? (
-        <div className="rounded-md border border-dashed border-ink-200 bg-ink-50 px-4 py-8 text-center">
-          <span className="mx-auto grid h-9 w-9 place-items-center rounded-full bg-white text-sea-500 shadow-glass-sm">
+        <div className="rounded-md border border-dashed border-line-strong bg-fill-1 px-4 py-8 text-center">
+          <span className="mx-auto grid h-9 w-9 place-items-center rounded-full bg-fill-2 text-ok-fg shadow-e1">
             <FaShieldHalved size={15} />
           </span>
-          <p className="mt-2 text-[13px] font-semibold text-ink-800">No recent alerts</p>
-          <p className="mt-0.5 text-xs text-ink-500">This device is monitoring normally.</p>
+          <p className="mt-2 text-[13px] font-semibold text-fg">No recent alerts</p>
+          <p className="mt-0.5 text-xs text-fg-muted">This device is monitoring normally.</p>
         </div>
       ) : (
-        <ul className="divide-y divide-ink-100 rounded-md border border-ink-200">
+        <ul className="divide-y divide-line rounded-md border border-line-strong">
           {alerts.map((a) => {
             const tone = TONE[getAlertTone(a.type)] ?? TONE.slate;
             const Icon = getAlertIcon(a.type);
@@ -75,7 +75,7 @@ export function RecentAlertsCard({
               <li
                 key={a.key}
                 className={[
-                  'flex items-center gap-3 px-3 py-2 transition-colors hover:bg-ink-50',
+                  'flex items-center gap-3 px-3 py-2 transition-colors hover:bg-fill-2',
                   a.acknowledged ? 'opacity-70' : '',
                 ].join(' ')}
               >
@@ -86,11 +86,11 @@ export function RecentAlertsCard({
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-x-2">
                     <span className={`chip ${tone.chip}`}>{a.type}</span>
-                    <span className="text-xs font-semibold text-ink-700">
+                    <span className="text-xs font-semibold text-fg-2">
                       {a.flowRate.toFixed(1)} LPM
                     </span>
                   </div>
-                  <p className="mt-0.5 font-mono text-[11px] text-ink-500">{when}</p>
+                  <p className="mt-0.5 font-mono text-[11px] text-fg-muted">{when}</p>
                 </div>
 
                 <div className="shrink-0">
@@ -101,7 +101,7 @@ export function RecentAlertsCard({
                     </span>
                   ) : (
                     onAcknowledge && (
-                      <GlassButton
+                      <Button
                         variant="primary"
                         size="sm"
                         loading={isPending(a)}
@@ -110,7 +110,7 @@ export function RecentAlertsCard({
                         aria-label={`Acknowledge ${a.type} on ${a.deviceName}`}
                       >
                         Ack
-                      </GlassButton>
+                      </Button>
                     )
                   )}
                 </div>
@@ -119,6 +119,6 @@ export function RecentAlertsCard({
           })}
         </ul>
       )}
-    </GlassCard>
+    </Card>
   );
 }

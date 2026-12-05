@@ -4,7 +4,7 @@ import { FaEnvelope, FaPaperPlane } from 'react-icons/fa6';
 import { auth, sendPasswordResetEmail } from '@/services/firebase';
 import { AuthShell, authLinkCls } from '@/components/layout/AuthShell';
 import { FloatingInput } from '@/components/ui/Form';
-import { GlassButton } from '@/components/ui/Glass';
+import { Button } from '@/components/ui/Primitives';
 import { Notice } from '@/components/ui/Feedback';
 
 /**
@@ -101,14 +101,14 @@ export default function ForgotPassword() {
           onChange={(e) => setEmail(e.target.value)}
         />
 
-        <GlassButton
+        <Button
           type="submit"
           loading={busy}
           leftIcon={<FaPaperPlane size={13} />}
           fullWidth
         >
           {busy ? 'Sending…' : 'Send reset link'}
-        </GlassButton>
+        </Button>
       </form>
     </AuthShell>
   );

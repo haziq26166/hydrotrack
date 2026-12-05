@@ -7,7 +7,7 @@ import { ensureUserMirror, authErrorMessage, signInWithGoogle, LOGIN_ERRORS } fr
 import { useAuth } from '@/context/AuthContext';
 import { AuthShell, authLinkCls } from '@/components/layout/AuthShell';
 import { FloatingInput } from '@/components/ui/Form';
-import { GlassButton } from '@/components/ui/Glass';
+import { Button } from '@/components/ui/Primitives';
 import { Notice } from '@/components/ui/Feedback';
 
 export default function Login() {
@@ -96,23 +96,23 @@ export default function Login() {
         <div className="flex justify-end">
           <Link
             to="/forgot-password"
-            className="rounded-md text-xs font-semibold text-ink-500 transition-colors hover:text-hydro focus-visible:outline-none focus-visible:underline"
+            className="rounded-md text-xs font-semibold text-fg-muted transition-colors hover:text-teal-400 focus-visible:outline-none focus-visible:underline"
           >
             Forgot password?
           </Link>
         </div>
 
-        <GlassButton type="submit" loading={busy} fullWidth>
+        <Button type="submit" loading={busy} fullWidth>
           {busy ? 'Signing in…' : 'Sign In'}
-        </GlassButton>
+        </Button>
 
         <div className="flex items-center gap-4 py-1">
-          <div className="h-px flex-1 bg-ink-200/70" />
-          <span className="text-xs font-semibold text-ink-400">or</span>
-          <div className="h-px flex-1 bg-ink-200/70" />
+          <div className="h-px flex-1 bg-fill-3" />
+          <span className="text-xs font-semibold text-fg-subtle">or</span>
+          <div className="h-px flex-1 bg-fill-3" />
         </div>
 
-        <GlassButton
+        <Button
           type="button"
           variant="google"
           disabled={busy}
@@ -121,7 +121,7 @@ export default function Login() {
           fullWidth
         >
           Continue with Google
-        </GlassButton>
+        </Button>
       </form>
     </AuthShell>
   );

@@ -10,27 +10,27 @@ import {
 
 const TONES = {
   leak: {
-    shell: 'border-coral-200 bg-coral-50',
-    icon: 'bg-coral-500 text-white',
-    title: 'text-coral-800',
-    text: 'text-coral-700',
-    link: 'text-coral-700 hover:bg-coral-100',
+    shell: 'border-leak-line bg-leak-soft animate-leak-glow',
+    icon: 'bg-leak text-white',
+    title: 'text-leak-fg',
+    text: 'text-leak-fg',
+    link: 'text-leak-fg hover:bg-leak-soft',
     role: 'alert',
   },
   warn: {
-    shell: 'border-sand-200 bg-sand-50',
-    icon: 'bg-sand-500 text-white',
-    title: 'text-sand-800',
-    text: 'text-sand-700',
-    link: 'text-sand-700 hover:bg-sand-100',
+    shell: 'border-warn-line bg-warn-soft',
+    icon: 'bg-warn text-white',
+    title: 'text-warn-fg',
+    text: 'text-warn-fg',
+    link: 'text-warn-fg hover:bg-warn-soft',
     role: 'status',
   },
   offline: {
-    shell: 'border-fog-200 bg-fog-50',
-    icon: 'bg-fog-400 text-white',
-    title: 'text-fog-800',
-    text: 'text-fog-600',
-    link: 'text-fog-700 hover:bg-fog-100',
+    shell: 'border-off-line bg-off-soft',
+    icon: 'bg-off text-white',
+    title: 'text-off-fg',
+    text: 'text-off-fg',
+    link: 'text-off-fg hover:bg-off-soft',
     role: 'status',
   },
 };
@@ -128,7 +128,7 @@ function Bar({ tone, Icon, title, message, onDismiss, pulse = false, showAlertsL
           type="button"
           onClick={onDismiss}
           aria-label="Dismiss alert banner"
-          className={`grid h-7 w-7 shrink-0 place-items-center rounded transition-colors hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hydro/40 ${t.text}`}
+          className={`grid h-7 w-7 shrink-0 place-items-center rounded transition-colors hover:bg-fill-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400/40 ${t.text}`}
         >
           <FaXmark size={12} />
         </button>

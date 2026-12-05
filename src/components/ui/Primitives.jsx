@@ -1,13 +1,13 @@
 /**
- * Glass surfaces
+ * Primitives
  *
- * GlassButton (all buttons) and GlassCard (all panels).
+ * Button (all buttons) and Card (all panels).
  */
 
 import { FaCircleNotch } from 'react-icons/fa6';
 
 /* ============================================================
-   GlassButton
+   Button
    ============================================================ */
 
 /**
@@ -15,10 +15,10 @@ import { FaCircleNotch } from 'react-icons/fa6';
  *
  * Variants
  *   primary   — solid teal (default)
- *   ghost     — white with border
- *   google    — white with border (login / register)
- *   outline   — transparent with white border (on dark surfaces)
- *   aqua      — soft aqua accent
+ *   ghost     — neutral, bordered
+ *   google    — neutral, bordered, full width (login / register)
+ *   outline   — transparent with a hairline border
+ *   aqua      — soft teal accent
  *   danger    — red for destructive actions
  *
  * Sizes
@@ -28,11 +28,11 @@ import { FaCircleNotch } from 'react-icons/fa6';
  *   icon      — 36 px square, icon-only (pass aria-label!)
  */
 const VARIANT_CLS = {
-  primary: 'btn-hydro',
-  ghost:   'btn-glass',
+  primary: 'btn-primary',
+  ghost:   'btn-secondary',
   google:  'btn-google',
-  outline: 'btn-hydro-outline',
-  aqua:    'btn-aqua-ghost',
+  outline: 'btn-outline',
+  aqua:    'btn-soft',
   danger:  'btn-danger',
 };
 
@@ -43,7 +43,7 @@ const SIZE_CLS = {
   icon: '!h-9 !w-9 !p-0 shrink-0',
 };
 
-export function GlassButton({
+export function Button({
   variant = 'primary',
   size = 'md',
   type = 'button',
@@ -79,27 +79,26 @@ export function GlassButton({
 }
 
 /* ============================================================
-   GlassCard
+   Card
    ============================================================ */
 
 /**
- * Frosted-glass panel (translucent fill, backdrop blur, soft edge, squircle-ish corners).
- * The component name is kept so existing imports keep working.
+ * Flat panel: a hairline border over a barely-lit fill, softly rounded corners.
  *
  * variant   default | strong | soft            → surface style
  *           ok | warn | leak | offline | aqua  → tinted status panel
  * padded    true (p-4) | false | 'sm' | 'md' | 'lg'
- * interactive  edge brightens and shadow deepens on hover (for clickable panels)
+ * interactive  border brightens on hover (for clickable panels)
  */
 const VARIANTS = {
-  default: 'glass',
-  strong:  'glass',
-  soft:    'glass-soft',
-  ok:      'glass-ok',
-  warn:    'glass-warn',
-  leak:    'glass-leak',
-  offline: 'glass-offline',
-  aqua:    'glass-aqua',
+  default: 'panel',
+  strong:  'panel-raised',
+  soft:    'panel-quiet',
+  ok:      'panel-ok',
+  warn:    'panel-warn',
+  leak:    'panel-leak',
+  offline: 'panel-offline',
+  aqua:    'panel-info',
 };
 
 const PADDING = {
@@ -108,7 +107,7 @@ const PADDING = {
   lg: 'p-6',
 };
 
-export function GlassCard({
+export function Card({
   as: Tag = 'div',
   variant = 'default',
   padded = true,
@@ -126,7 +125,7 @@ export function GlassCard({
         'rounded-lg',
         VARIANTS[variant] ?? VARIANTS.default,
         paddingCls,
-        interactive ? 'transition-[box-shadow,border-color] duration-150 hover:border-white hover:shadow-glass-lg' : '',
+        interactive ? 'transition-[box-shadow,border-color] duration-150 hover:border-line-strong hover:bg-fill-1' : '',
         className,
       ].join(' ')}
       {...rest}

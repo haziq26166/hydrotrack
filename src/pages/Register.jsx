@@ -14,7 +14,7 @@ import {
 import { useAuth } from '@/context/AuthContext';
 import { AuthShell, authLinkCls } from '@/components/layout/AuthShell';
 import { FloatingInput, PasswordStrength, usePasswordRules } from '@/components/ui/Form';
-import { GlassButton } from '@/components/ui/Glass';
+import { Button } from '@/components/ui/Primitives';
 import { Notice, FieldError } from '@/components/ui/Feedback';
 
 export default function Register() {
@@ -197,7 +197,7 @@ export default function Register() {
         </div>
 
         {/* ---------- Submit ---------- */}
-        <GlassButton
+        <Button
           type="submit"
           loading={busy}
           disabled={!canSubmit || googleBusy}
@@ -205,17 +205,17 @@ export default function Register() {
           fullWidth
         >
           {busy ? 'Creating account…' : 'Sign Up'}
-        </GlassButton>
+        </Button>
 
         {/* ---------- Divider ---------- */}
         <div className="flex items-center gap-4 py-1">
-          <div className="h-px flex-1 bg-ink-200/70" />
-          <span className="text-xs font-semibold text-ink-400">or</span>
-          <div className="h-px flex-1 bg-ink-200/70" />
+          <div className="h-px flex-1 bg-fill-3" />
+          <span className="text-xs font-semibold text-fg-subtle">or</span>
+          <div className="h-px flex-1 bg-fill-3" />
         </div>
 
         {/* ---------- Google ---------- */}
-        <GlassButton
+        <Button
           type="button"
           variant="google"
           disabled={busy || googleBusy}
@@ -224,7 +224,7 @@ export default function Register() {
           fullWidth
         >
           {googleBusy ? 'Signing up…' : 'Continue with Google'}
-        </GlassButton>
+        </Button>
       </form>
     </AuthShell>
   );

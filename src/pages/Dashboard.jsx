@@ -16,7 +16,7 @@ import { useDeviceFleet, useDefaultDevice } from '@/hooks/useDevices';
 import { useUsageHistory } from '@/hooks/useUsageHistory';
 import { useRecentAlerts, useAlertAcknowledge } from '@/hooks/useAlerts';
 import { TopBar } from '@/components/layout/Navigation';
-import { GlassButton } from '@/components/ui/Glass';
+import { Button } from '@/components/ui/Primitives';
 import { StatTile, StatusChip, EmptyState } from '@/components/ui/Display';
 import { Toast } from '@/components/ui/Feedback';
 import { DeviceCombobox } from '@/components/devices/DeviceCombobox';
@@ -109,16 +109,16 @@ export default function Dashboard() {
           title="No devices yet"
           description="Link your first HydroTrack device to start monitoring water flow and receive leak alerts."
           action={(
-            <GlassButton leftIcon={<FaPlus size={11} />} onClick={openAddDevice}>
+            <Button leftIcon={<FaPlus size={11} />} onClick={openAddDevice}>
               Add your first device
-            </GlassButton>
+            </Button>
           )}
         />
       ) : (
         <div className="space-y-3">
           {usingFallback && !defaultLoading && (
-            <p className="flex items-center gap-2 rounded-md border border-aqua-200 bg-aqua-50 px-3 py-2 text-xs text-aqua-900">
-              <FaCircleInfo size={12} className="shrink-0 text-aqua-600" />
+            <p className="flex items-center gap-2 rounded-md border border-teal-line bg-teal-400 px-3 py-2 text-xs text-teal-300">
+              <FaCircleInfo size={12} className="shrink-0 text-teal-300" />
               <span>
                 No default device is set, so <strong>{selectedName}</strong> is shown.{' '}
                 <Link to="/devices" className="font-semibold underline underline-offset-2">
@@ -131,9 +131,9 @@ export default function Dashboard() {
           {othersNeedingAttention.length > 0 && (
             <Link
               to="/devices"
-              className="flex items-center gap-2 rounded-md border border-sand-200 bg-sand-50 px-3 py-2 text-xs font-medium text-sand-800 transition-colors hover:bg-sand-100"
+              className="flex items-center gap-2 rounded-md border border-warn-line bg-warn-soft px-3 py-2 text-xs font-medium text-warn-fg transition-colors hover:bg-warn-soft"
             >
-              <FaTriangleExclamation size={12} className="shrink-0 text-sand-500" />
+              <FaTriangleExclamation size={12} className="shrink-0 text-warn-fg" />
               <span className="flex-1">
                 {plural(othersNeedingAttention.length, 'other device')}{' '}
                 {othersNeedingAttention.length === 1 ? 'needs' : 'need'} attention

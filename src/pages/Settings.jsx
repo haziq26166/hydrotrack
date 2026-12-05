@@ -13,7 +13,7 @@ import { database, ref, onValue, update, get } from '@/services/firebase';
 import { useAuth } from '@/context/AuthContext';
 import { useDevices } from '@/hooks/useDevices';
 import { TopBar } from '@/components/layout/Navigation';
-import { GlassCard, GlassButton } from '@/components/ui/Glass';
+import { Card, Button } from '@/components/ui/Primitives';
 import { SwitchRow, NumberStepper } from '@/components/ui/Form';
 import { Notice, Toast } from '@/components/ui/Feedback';
 import {
@@ -177,13 +177,13 @@ export default function Settings() {
       <div className="space-y-5">
 
         {/* 1. GLOBAL NOTIFICATIONS */}
-        <GlassCard>
+        <Card>
           <SectionHeader
             icon={FaBell}
             title="Global notification preferences"
             subtitle="Manage how HydroTrack sends real-time system alerts to your account."
           />
-          <div className="mt-5 rounded-2xl border border-white/70 bg-white/40 p-4">
+          <div className="mt-5 rounded-2xl border border-line-strong bg-fill-1 p-4">
             <SwitchRow
               title="Receive email notifications"
               description="Send email when continuous leaks or high flow spikes are detected."
@@ -191,35 +191,35 @@ export default function Settings() {
               onChange={toggleEmail}
             />
           </div>
-        </GlassCard>
+        </Card>
 
         {/* 2. DEVICE SETTINGS */}
-        <GlassCard>
+        <Card>
           <SectionHeader
             icon={FaMicrochip}
             title="Device settings"
             subtitle="Alerts, off-hours and household size for each device."
             action={
               hasDevices && !editMode && (
-                <GlassButton
+                <Button
                   variant="ghost"
                   size="sm"
                   leftIcon={<FaPencil size={11} />}
                   onClick={() => setEditMode(true)}
                 >
                   Edit
-                </GlassButton>
+                </Button>
               )
             }
           />
 
           {!hasDevices ? (
-            <div className="mt-6 rounded-2xl border border-dashed border-ink-200 bg-white/30 p-10 text-center">
-              <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-white text-ink-300 shadow-glass-sm">
+            <div className="mt-6 rounded-2xl border border-dashed border-line-strong bg-fill-1 p-10 text-center">
+              <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-white text-fg-faint shadow-e1">
                 <FaMicrochip size={20} />
               </span>
-              <p className="mt-4 text-sm font-bold text-ink-800">No devices registered</p>
-              <p className="mt-1 text-xs text-ink-500">
+              <p className="mt-4 text-sm font-bold text-fg">No devices registered</p>
+              <p className="mt-1 text-xs text-fg-muted">
                 Link a device first to manage its alert settings.
               </p>
             </div>
@@ -253,10 +253,10 @@ export default function Settings() {
                 <SubSectionHeader icon={FaUsers} title="Household" />
                 <div className="flex items-center justify-between gap-4">
                   <div className="min-w-0">
-                    <p className={`text-sm font-semibold ${editMode ? 'text-ink-800' : 'text-ink-500'}`}>
+                    <p className={`text-sm font-semibold ${editMode ? 'text-fg' : 'text-fg-muted'}`}>
                       People in this household
                     </p>
-                    <p className="mt-0.5 text-xs leading-relaxed text-ink-500">
+                    <p className="mt-0.5 text-xs leading-relaxed text-fg-muted">
                       Number of people who use water at this location.
                     </p>
                   </div>
@@ -304,22 +304,22 @@ export default function Settings() {
 
               {/* ---- Actions ---- */}
               {editMode && (
-                <div className="mt-6 flex justify-end gap-3 border-t border-white/70 pt-5">
-                  <GlassButton variant="ghost" onClick={cancelEdit} disabled={saving}>
+                <div className="mt-6 flex justify-end gap-3 border-t border-line-strong pt-5">
+                  <Button variant="ghost" onClick={cancelEdit} disabled={saving}>
                     Cancel
-                  </GlassButton>
-                  <GlassButton
+                  </Button>
+                  <Button
                     type="submit"
                     loading={saving}
                     leftIcon={<FaFloppyDisk size={13} />}
                   >
                     {saving ? 'Saving…' : 'Save settings'}
-                  </GlassButton>
+                  </Button>
                 </div>
               )}
             </form>
           )}
-        </GlassCard>
+        </Card>
       </div>
 
       <Toast toast={toast} onClose={() => setToast(null)} />

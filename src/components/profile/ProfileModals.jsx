@@ -7,7 +7,7 @@
 import { useEffect, useState } from 'react';
 import { FaUser, FaFloppyDisk, FaLock } from 'react-icons/fa6';
 import { FloatingInput, PasswordStrength, usePasswordRules } from '@/components/ui/Form';
-import { GlassButton } from '@/components/ui/Glass';
+import { Button } from '@/components/ui/Primitives';
 import { Modal } from '@/components/ui/Modal';
 import { Notice, FieldError } from '@/components/ui/Feedback';
 import { useAuth } from '@/context/AuthContext';
@@ -93,17 +93,17 @@ export function EditNameModal({ open, onClose, onSaved }) {
         />
 
         <div className="flex justify-end gap-2 pt-1">
-          <GlassButton variant="ghost" onClick={onClose} disabled={busy}>
+          <Button variant="ghost" onClick={onClose} disabled={busy}>
             Cancel
-          </GlassButton>
-          <GlassButton
+          </Button>
+          <Button
             type="submit"
             loading={busy}
             disabled={!canSave}
             leftIcon={<FaFloppyDisk size={12} />}
           >
             {busy ? 'Saving…' : 'Save'}
-          </GlassButton>
+          </Button>
         </div>
       </form>
     </Modal>
@@ -226,17 +226,17 @@ export function ChangePasswordModal({ open, onClose, onSaved }) {
         </div>
 
         <div className="flex justify-end gap-2 pt-1">
-          <GlassButton variant="ghost" onClick={onClose} disabled={busy}>
+          <Button variant="ghost" onClick={onClose} disabled={busy}>
             Cancel
-          </GlassButton>
-          <GlassButton
+          </Button>
+          <Button
             type="submit"
             loading={busy}
             disabled={!canSubmit}
             leftIcon={<FaLock size={11} />}
           >
             {busy ? 'Updating…' : 'Update password'}
-          </GlassButton>
+          </Button>
         </div>
       </form>
     </Modal>

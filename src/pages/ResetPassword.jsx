@@ -11,7 +11,7 @@ import {
 import { auth, verifyPasswordResetCode, confirmPasswordReset } from '@/services/firebase';
 import { AuthShell, authLinkCls } from '@/components/layout/AuthShell';
 import { FloatingInput, PasswordStrength, usePasswordRules } from '@/components/ui/Form';
-import { GlassButton } from '@/components/ui/Glass';
+import { Button } from '@/components/ui/Primitives';
 import { Spinner, Notice, FieldError } from '@/components/ui/Feedback';
 import { authErrorMessage, resetLinkMessage, RESET_LINK_ERROR_CODES } from '@/lib/auth';
 
@@ -134,7 +134,7 @@ useEffect(() => {
       {phase === 'verifying' && (
         <div className="grid place-items-center gap-4 py-8">
           <Spinner label="Checking your reset link" />
-          <p className="text-sm text-ink-500">One moment…</p>
+          <p className="text-sm text-fg-muted">One moment…</p>
         </div>
       )}
 
@@ -144,13 +144,13 @@ useEffect(() => {
           {error && <Notice tone="error">{error}</Notice>}
 
           {/* Which account is being reset */}
-          <div className="glass-soft flex items-center gap-3 rounded-2xl px-4 py-3">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-hydro-50 text-hydro">
+          <div className="panel-quiet flex items-center gap-3 rounded-2xl px-4 py-3">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-teal-soft text-teal-400">
               <FaEnvelope size={13} />
             </span>
             <div className="min-w-0">
               <p className="kpi-label">Resetting password for</p>
-              <p className="truncate text-sm font-semibold text-ink-800">{email}</p>
+              <p className="truncate text-sm font-semibold text-fg">{email}</p>
             </div>
           </div>
 
@@ -209,7 +209,7 @@ useEffect(() => {
             {confirmError && <FieldError>{confirmError}</FieldError>}
           </div>
 
-          <GlassButton
+          <Button
             type="submit"
             loading={busy}
             disabled={!canSubmit}
@@ -217,21 +217,21 @@ useEffect(() => {
             fullWidth
           >
             {busy ? 'Updating…' : 'Reset password'}
-          </GlassButton>
+          </Button>
         </form>
       )}
 
       {/* ---------------- SUCCESS ---------------- */}
       {phase === 'success' && (
         <div className="py-2 text-center" role="status">
-          <span className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-sea-50 text-sea-500">
+          <span className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-ok-soft text-ok-fg">
             <FaCircleCheck size={28} />
           </span>
-          <p className="mx-auto mt-5 max-w-xs text-sm leading-relaxed text-ink-600">
+          <p className="mx-auto mt-5 max-w-xs text-sm leading-relaxed text-fg-2">
             Your password has been changed. For your security, use the new password the
             next time you sign in.
           </p>
-          <Link to="/login" className="btn-hydro mt-6 w-full">
+          <Link to="/login" className="btn-primary mt-6 w-full">
             Continue to sign in <FaArrowRight size={12} />
           </Link>
         </div>
@@ -240,15 +240,15 @@ useEffect(() => {
       {/* ---------------- INVALID LINK ---------------- */}
       {phase === 'invalid' && (
         <div className="space-y-5 text-center">
-          <span className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-coral-50 text-coral-500">
+          <span className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-leak-soft text-leak-fg">
             <FaLinkSlash size={26} />
           </span>
           <Notice tone="error" className="text-left">{reason}</Notice>
           <div className="space-y-3">
-            <Link to="/forgot-password" className="btn-hydro w-full">
+            <Link to="/forgot-password" className="btn-primary w-full">
               Request a new link
             </Link>
-            <Link to="/login" className="btn-glass w-full">
+            <Link to="/login" className="btn-secondary w-full">
               Back to sign in
             </Link>
           </div>
@@ -262,7 +262,7 @@ useEffect(() => {
             This page only handles password reset links. If you were trying to verify an
             email address or change your account details, open HydroTrack and sign in instead.
           </Notice>
-          <Link to="/login" className="btn-hydro w-full">Go to sign in</Link>
+          <Link to="/login" className="btn-primary w-full">Go to sign in</Link>
         </div>
       )}
     </AuthShell>

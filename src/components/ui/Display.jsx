@@ -6,7 +6,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { FaCheck } from 'react-icons/fa6';
-import { GlassCard } from '@/components/ui/Glass';
+import { Card } from '@/components/ui/Primitives';
 import { prefersReducedMotion } from '@/hooks/useMediaQuery';
 
 /* ============================================================
@@ -112,10 +112,10 @@ export function StatTile({
   className = '',
 }) {
   return (
-    <GlassCard padded="md" className={`flex flex-col ${className}`}>
+    <Card padded="md" className={`flex flex-col ${className}`}>
       <div className="flex items-center gap-2">
         {Icon && (
-          <span className="grid h-6 w-6 shrink-0 place-items-center rounded bg-hydro-50 text-hydro">
+          <span className="grid h-6 w-6 shrink-0 place-items-center rounded bg-teal-soft text-teal-400">
             <Icon size={11} />
           </span>
         )}
@@ -129,15 +129,15 @@ export function StatTile({
               value={value}
               decimals={decimals}
               duration={600}
-              className="text-2xl font-bold tracking-tight text-ink-900"
+              className="text-2xl font-bold tracking-tight text-fg"
             />
             {unit && <span className="kpi-unit">{unit}</span>}
           </>
         )}
       </div>
 
-      {sub && <p className="mt-1 min-h-[1rem] text-xs text-ink-500">{sub}</p>}
-    </GlassCard>
+      {sub && <p className="mt-1 min-h-[1rem] text-xs text-fg-muted">{sub}</p>}
+    </Card>
   );
 }
 
@@ -154,11 +154,11 @@ export function StatTile({
    info    neutral / informative  (aqua)
    ============================================================ */
 const STATUS = {
-  ok:      { chip: 'chip-ok',      dot: 'bg-sea-500',   label: 'Normal' },
-  warn:    { chip: 'chip-warn',    dot: 'bg-sand-500',  label: 'Warning' },
-  leak:    { chip: 'chip-leak',    dot: 'bg-coral-500', label: 'Leak detected' },
-  offline: { chip: 'chip-offline', dot: 'bg-fog-400',   label: 'Offline' },
-  info:    { chip: 'chip-info',    dot: 'bg-aqua-500',  label: 'Info' },
+  ok:      { chip: 'chip-ok',      dot: 'bg-ok',   label: 'Normal' },
+  warn:    { chip: 'chip-warn',    dot: 'bg-warn',  label: 'Warning' },
+  leak:    { chip: 'chip-leak',    dot: 'bg-leak', label: 'Leak detected' },
+  offline: { chip: 'chip-offline', dot: 'bg-off',   label: 'Offline' },
+  info:    { chip: 'chip-info',    dot: 'bg-teal-400',  label: 'Info' },
 };
 
 /**
@@ -231,17 +231,17 @@ export function StepProgress({ steps, current }) {
                 className={[
                   'grid h-8 w-8 place-items-center rounded-full text-xs font-bold transition-colors duration-200',
                   done
-                    ? 'bg-hydro text-white'
+                    ? 'bg-teal-500 text-white'
                     : active
-                      ? 'bg-hydro text-white ring-4 ring-aqua/30'
-                      : 'border border-ink-200 bg-white/80 text-ink-400',
+                      ? 'bg-teal-500 text-white ring-4 ring-teal-400/30'
+                      : 'border border-line-strong bg-raised text-fg-subtle',
                 ].join(' ')}
               >
                 {done ? <FaCheck size={11} /> : i + 1}
               </span>
               <span
                 className={`text-[11px] font-semibold ${
-                  active || done ? 'text-ink-800' : 'text-ink-400'
+                  active || done ? 'text-fg' : 'text-fg-subtle'
                 }`}
               >
                 {label}
@@ -252,7 +252,7 @@ export function StepProgress({ steps, current }) {
               <span
                 aria-hidden="true"
                 className={`mx-2 mb-5 h-0.5 flex-1 rounded-full transition-colors duration-200 ${
-                  done ? 'bg-hydro' : 'bg-ink-200'
+                  done ? 'bg-teal-500' : 'bg-fill-3'
                 }`}
               />
             )}
@@ -275,29 +275,29 @@ const WAVE_PATH =
 /* Full class strings so Tailwind's JIT can see them. */
 const WATER_TONES = {
   water: {
-    body:  'from-aqua-300/70 to-hydro-400/80',
-    front: 'text-aqua-300/70',
-    back:  'text-aqua-200/60',
+    body:  'from-teal-300/55 to-teal-500/70',
+    front: 'text-teal-300/60',
+    back:  'text-teal-200/35',
   },
   ok: {
-    body:  'from-sea-300/70 to-sea-500/80',
-    front: 'text-sea-300/70',
-    back:  'text-sea-200/60',
+    body:  'from-ok-fg/45 to-ok/65',
+    front: 'text-ok-fg/55',
+    back:  'text-ok-fg/30',
   },
   warn: {
-    body:  'from-sand-300/70 to-sand-500/80',
-    front: 'text-sand-300/70',
-    back:  'text-sand-200/60',
+    body:  'from-warn-fg/45 to-warn/65',
+    front: 'text-warn-fg/55',
+    back:  'text-warn-fg/30',
   },
   leak: {
-    body:  'from-coral-300/70 to-coral-500/80',
-    front: 'text-coral-300/70',
-    back:  'text-coral-200/60',
+    body:  'from-leak-fg/45 to-leak/70',
+    front: 'text-leak-fg/55',
+    back:  'text-leak-fg/30',
   },
   offline: {
-    body:  'from-fog-200/70 to-fog-300/80',
-    front: 'text-fog-200/70',
-    back:  'text-fog-100/60',
+    body:  'from-off-fg/30 to-off/45',
+    front: 'text-off-fg/40',
+    back:  'text-off-fg/20',
   },
 };
 
@@ -369,14 +369,14 @@ export function WaterFill({ level = 0, tone = 'water', animated = true, classNam
  *   variant      brand   – big hero tile with action (first-time empty state)
  *                muted   – small grey icon (filters returned no results)
  *                success – green tick (nothing wrong to show)
- *   card         wrap in a GlassCard (true) or render bare (false)
+ *   card         wrap in a Card (true) or render bare (false)
  *   iconSize     override the variant's default icon size
  */
 const EMPTY_VARIANTS = {
   brand: {
     padded: 'lg',
     wrap:   'py-14',
-    box:    'h-12 w-12 rounded-lg bg-hydro text-white',
+    box:    'h-12 w-12 rounded-lg bg-teal-500 text-white',
     icon:   20,
     title:  'mt-4 text-base',
     text:   'mx-auto mt-1.5 max-w-sm text-[13px] leading-relaxed',
@@ -384,7 +384,7 @@ const EMPTY_VARIANTS = {
   muted: {
     padded: true,
     wrap:   'py-12',
-    box:    'h-10 w-10 rounded-full bg-ink-50 text-ink-400',
+    box:    'h-10 w-10 rounded-full bg-fill-1 text-fg-subtle',
     icon:   16,
     title:  'mt-3 text-sm',
     text:   'mt-1 text-xs',
@@ -392,7 +392,7 @@ const EMPTY_VARIANTS = {
   success: {
     padded: true,
     wrap:   'py-12',
-    box:    'h-12 w-12 rounded-full bg-sea-50 text-sea-500',
+    box:    'h-12 w-12 rounded-full bg-ok-soft text-ok-fg',
     icon:   20,
     title:  'mt-3 text-sm',
     text:   'mx-auto mt-1 max-w-sm text-xs leading-relaxed',
@@ -410,8 +410,8 @@ export function EmptyState({
       <span className={`mx-auto grid place-items-center ${v.box}`}>
         <Icon size={iconSize ?? v.icon} />
       </span>
-      <h3 className={`${v.title} font-semibold text-ink-900`}>{title}</h3>
-      <p className={`${v.text} text-ink-500`}>{description}</p>
+      <h3 className={`${v.title} font-semibold text-fg`}>{title}</h3>
+      <p className={`${v.text} text-fg-muted`}>{description}</p>
       {action && <div className="mt-5 flex justify-center">{action}</div>}
     </>
   );
@@ -419,8 +419,59 @@ export function EmptyState({
   if (!card) return <div className={`${v.wrap} text-center`}>{body}</div>;
 
   return (
-    <GlassCard padded={variant === 'brand' ? 'lg' : undefined} className={`${v.wrap} text-center`}>
+    <Card padded={variant === 'brand' ? 'lg' : undefined} className={`${v.wrap} text-center`}>
       {body}
-    </GlassCard>
+    </Card>
+  );
+}
+
+
+/* ============================================================
+   FlowPipe
+   ============================================================ */
+
+const PIPE_COLOR = {
+  water:   '#22BFD0',
+  ok:      '#34C77B',
+  warn:    '#E8A93B',
+  leak:    '#EF5B52',
+  offline: '#6B7684',
+};
+
+/**
+ * A thin pipe with dashes travelling along it. The faster the water
+ * flows, the faster the dashes move; offline or zero flow freezes them.
+ *
+ *   flow   litres per minute
+ *   tone   water | ok | warn | leak | offline
+ */
+export function FlowPipe({ flow = 0, tone = 'water', className = '' }) {
+  const lpm = Number(flow) || 0;
+  const active = lpm > 0.05 && tone !== 'offline';
+  const color = PIPE_COLOR[tone] ?? PIPE_COLOR.water;
+  const seconds = Math.max(0.45, 3 - (Math.min(lpm, 12) / 12) * 2.5);
+
+  return (
+    <svg
+      aria-hidden="true"
+      className={`block h-2 w-full ${className}`}
+      preserveAspectRatio="none"
+    >
+      <line x1="0" x2="100%" y1="4" y2="4" stroke={color} strokeOpacity="0.16" strokeWidth="2" strokeLinecap="round" />
+      {active && (
+        <line
+          x1="0"
+          x2="100%"
+          y1="4"
+          y2="4"
+          stroke={color}
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeDasharray="6 10"
+          className="animate-flow-dash"
+          style={{ animationDuration: `${seconds}s` }}
+        />
+      )}
+    </svg>
   );
 }

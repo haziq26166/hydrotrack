@@ -30,22 +30,22 @@ export function FloatingInput({
   const inputType  = isPassword ? (show ? 'text' : 'password') : type;
 
   const borderCls = error
-    ? 'border-coral-300 focus:border-coral-500 focus:ring-2 focus:ring-coral-200/70'
-    : 'border-ink-200 focus:border-hydro focus:ring-2 focus:ring-hydro/20';
+    ? 'border-leak-line focus:border-leak-line focus:ring-2 focus:ring-leak-line'
+    : 'border-line-strong focus:border-teal-400 focus:ring-2 focus:ring-teal-400/20';
 
   const iconColor = disabled
-    ? 'text-ink-300'
+    ? 'text-fg-faint'
     : error
-      ? 'text-coral-400 peer-focus:text-coral-600'
-      : 'text-ink-400 peer-focus:text-hydro';
+      ? 'text-leak-fg peer-focus:text-leak-fg'
+      : 'text-fg-subtle peer-focus:text-teal-400';
 
   const labelColor = disabled
-    ? 'text-ink-400'
+    ? 'text-fg-subtle'
     : error
-      ? 'text-coral-600'
-      : 'text-ink-500';
+      ? 'text-leak-fg'
+      : 'text-fg-muted';
 
-  const labelFocusColor = error ? 'peer-focus:text-coral-600' : 'peer-focus:text-hydro';
+  const labelFocusColor = error ? 'peer-focus:text-leak-fg' : 'peer-focus:text-teal-400';
 
   return (
     <div className={`relative ${className}`}>
@@ -56,11 +56,11 @@ export function FloatingInput({
         placeholder=" "
         aria-invalid={error || undefined}
         className={[
-          'peer h-11 w-full rounded-md border bg-white',
-          'px-3 pt-4 pb-1 text-[13px] text-ink-900',
+          'peer h-11 w-full rounded-md border bg-fill-1',
+          'px-3 pt-4 pb-1 text-[13px] text-fg',
           'outline-none transition-colors duration-150',
-          'disabled:bg-ink-50 disabled:text-ink-500 disabled:cursor-not-allowed',
-          'disabled:focus:ring-0 disabled:focus:border-ink-200',
+          'disabled:bg-fill-1 disabled:text-fg-muted disabled:cursor-not-allowed',
+          'disabled:focus:ring-0 disabled:focus:border-line-strong',
           borderCls,
           Icon ? 'pl-9' : '',
           isPassword ? 'pr-10' : '',
@@ -100,7 +100,7 @@ export function FloatingInput({
           onClick={() => setShow((s) => !s)}
           tabIndex={-1}
           aria-label={show ? 'Hide password' : 'Show password'}
-          className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1.5 text-ink-400 transition-colors hover:text-hydro"
+          className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1.5 text-fg-subtle transition-colors hover:text-teal-400"
         >
           {show ? <FaEyeSlash size={13} /> : <FaEye size={13} />}
         </button>
@@ -114,11 +114,11 @@ export function FloatingInput({
    ============================================================ */
 
 const BTN =
-  'grid shrink-0 place-items-center border border-ink-200 bg-white/80 text-ink-700 ' +
-  'transition-colors hover:border-hydro/40 hover:bg-hydro-50 hover:text-hydro-700 ' +
-  'focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-aqua/30 ' +
-  'disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-ink-200 ' +
-  'disabled:hover:bg-white/80 disabled:hover:text-ink-700';
+  'grid shrink-0 place-items-center border border-line-strong bg-raised text-fg-2 ' +
+  'transition-colors hover:border-teal-400/40 hover:bg-teal-soft hover:text-teal-200 ' +
+  'focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-400/30 ' +
+  'disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-line-strong ' +
+  'disabled:hover:bg-raised disabled:hover:text-fg-2';
 
 /**
  * Number stepper:  [ − ]  4  [ + ]
@@ -184,20 +184,20 @@ export function NumberStepper({
         aria-disabled={disabled || undefined}
         onKeyDown={onKeyDown}
         className={[
-          'rounded-xl text-center outline-none focus-visible:ring-4 focus-visible:ring-aqua/30',
+          'rounded-xl text-center outline-none focus-visible:ring-4 focus-visible:ring-teal-400/30',
           compact ? 'min-w-[3rem] px-1' : 'min-w-[5rem] px-2 py-1',
           disabled ? 'opacity-60' : '',
         ].join(' ')}
       >
         <span
-          className={`block font-extrabold tabular-nums text-ink-900 ${
+          className={`block font-extrabold tabular-nums text-fg ${
             compact ? 'text-lg' : 'text-4xl leading-none'
           }`}
         >
           {value}
         </span>
         {unit && !compact && (
-          <span className="mt-1 block text-xs font-semibold text-ink-500">{unit}</span>
+          <span className="mt-1 block text-xs font-semibold text-fg-muted">{unit}</span>
         )}
       </div>
 
@@ -234,9 +234,9 @@ export function Switch({ checked, onChange, disabled = false, ...aria }) {
       className={[
         'relative inline-flex h-6 w-11 shrink-0 items-center rounded-full',
         'transition-colors duration-200',
-        'focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-aqua/30',
+        'focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-400/30',
         disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer',
-        checked ? 'bg-hydro' : 'bg-ink-200',
+        checked ? 'bg-teal-500' : 'bg-fill-3',
       ].join(' ')}
       {...aria}
     >
@@ -259,11 +259,11 @@ export function SwitchRow({ title, description, checked, onChange, disabled = fa
   return (
     <div className="flex items-start justify-between gap-4">
       <div className="min-w-0">
-        <p id={titleId} className={`text-sm font-semibold ${disabled ? 'text-ink-500' : 'text-ink-800'}`}>
+        <p id={titleId} className={`text-sm font-semibold ${disabled ? 'text-fg-muted' : 'text-fg'}`}>
           {title}
         </p>
         {description && (
-          <p id={descId} className="mt-0.5 text-xs leading-relaxed text-ink-500">{description}</p>
+          <p id={descId} className="mt-0.5 text-xs leading-relaxed text-fg-muted">{description}</p>
         )}
       </div>
       <Switch
@@ -293,7 +293,7 @@ export function SegmentedControl({ options, value, onChange, label, className = 
     <div
       role="group"
       aria-label={label}
-      className={`inline-flex items-center gap-0.5 rounded-md border border-white/80 bg-white/45 p-0.5 shadow-glass-sm backdrop-blur-md ${className}`}
+      className={`inline-flex items-center gap-0.5 rounded-md border border-line-strong bg-fill-1 p-0.5 shadow-e1 backdrop-blur-md ${className}`}
     >
       {options.map((o) => (
         <button
@@ -303,10 +303,10 @@ export function SegmentedControl({ options, value, onChange, label, className = 
           onClick={() => onChange(o.id)}
           className={[
             'h-7 rounded px-3 text-xs font-semibold transition-colors duration-150',
-            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hydro/40',
+            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400/40',
             value === o.id
-              ? 'bg-white/90 text-hydro-700 shadow-glass-sm'
-              : 'text-ink-500 hover:text-ink-800',
+              ? 'bg-raised text-teal-300 shadow-e1'
+              : 'text-fg-muted hover:text-fg',
           ].join(' ')}
         >
           {o.label}
@@ -391,19 +391,19 @@ export function PasswordStrength({ checks, score }) {
 
   /* Muted status palette: coral → sand → mint → sea */
   const styles = {
-    empty:  { bar: 'bg-ink-200',   text: 'text-ink-500',   label: '—' },
-    weak:   { bar: 'bg-coral-400', text: 'text-coral-600', label: 'Weak' },
-    fair:   { bar: 'bg-sand-400',  text: 'text-sand-700',  label: 'Fair' },
-    good:   { bar: 'bg-mint-600',  text: 'text-mint-800',  label: 'Good' },
-    strong: { bar: 'bg-sea-500',   text: 'text-sea-700',   label: 'Strong' },
+    empty:  { bar: 'bg-fill-3',   text: 'text-fg-muted',   label: '—' },
+    weak:   { bar: 'bg-leak', text: 'text-leak-fg', label: 'Weak' },
+    fair:   { bar: 'bg-warn',  text: 'text-warn-fg',  label: 'Fair' },
+    good:   { bar: 'bg-ok',  text: 'text-ok-fg',  label: 'Good' },
+    strong: { bar: 'bg-ok',   text: 'text-ok-fg',   label: 'Strong' },
   }[tone];
 
   return (
-    <div className="glass-soft rounded-2xl p-4 text-sm">
+    <div className="panel-quiet rounded-2xl p-4 text-sm">
 
       {/* ---- Header ---- */}
       <div className="flex items-center justify-between">
-        <span className="font-semibold text-ink-700">Password Strength</span>
+        <span className="font-semibold text-fg-2">Password Strength</span>
         <span className={`font-bold tabular-nums ${styles.text}`}>
           {score}% · {styles.label}
         </span>
@@ -411,7 +411,7 @@ export function PasswordStrength({ checks, score }) {
 
       {/* ---- Progress bar ---- */}
       <div
-        className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-ink-100"
+        className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-fill-2"
         role="progressbar"
         aria-valuemin={0}
         aria-valuemax={100}
@@ -425,18 +425,18 @@ export function PasswordStrength({ checks, score }) {
       </div>
 
       {/* ---- Requirements list ---- */}
-      <p className="mt-3 font-semibold text-ink-700">Password Requirements:</p>
+      <p className="mt-3 font-semibold text-fg-2">Password Requirements:</p>
       <ul className="mt-2 space-y-1">
         {CHECKS.map(({ key, label }) => {
           const ok = checks[key];
           return (
             <li key={key} className="flex items-center gap-2">
               {ok ? (
-                <FaCheck size={10} className="shrink-0 text-sea-500" />
+                <FaCheck size={10} className="shrink-0 text-ok-fg" />
               ) : (
-                <FaCircle size={5} className="shrink-0 text-ink-300" />
+                <FaCircle size={5} className="shrink-0 text-fg-faint" />
               )}
-              <span className={ok ? 'text-sea-700' : 'text-ink-600'}>
+              <span className={ok ? 'text-ok-fg' : 'text-fg-2'}>
                 {label}
               </span>
             </li>
@@ -445,7 +445,7 @@ export function PasswordStrength({ checks, score }) {
       </ul>
 
       {/* ---- Caution text ---- */}
-      <p className="mt-3 text-xs leading-relaxed text-ink-500">
+      <p className="mt-3 text-xs leading-relaxed text-fg-muted">
         Avoid passwords that you use with other websites or that might be easy
         for someone else to guess.
       </p>

@@ -45,9 +45,9 @@ export function DashboardLayout() {
       {/* Mobile: top bar + slide-in drawer (hidden from md up) */}
       <MobileNav onAddDevice={openAddDevice} leak={leak} />
 
-      {/* Desktop: floating glass sidebar, inset 12 px from the edges (hidden below md) */}
+      {/* Desktop: flat full-height rail (hidden below md) */}
       <div className="hidden shrink-0 md:block">
-        <div className="sticky top-0 z-20 h-screen p-3 pr-0">
+        <div className="sticky top-0 z-20 h-screen">
           <Sidebar
             collapsed={collapsed}
             onToggle={toggleCollapsed}
@@ -57,8 +57,8 @@ export function DashboardLayout() {
         </div>
       </div>
 
-      <main className="min-w-0 flex-1 px-3 pb-8 pt-4 md:px-6 md:py-5">
-        <div key={location.pathname} className="page-enter mx-auto max-w-[1400px]">
+      <main className="min-w-0 flex-1 px-4 pb-16 pt-6 md:px-10 md:py-10">
+        <div key={location.pathname} className="page-enter mx-auto max-w-[1240px]">
           <Outlet context={{ openAddDevice, leak }} />
         </div>
       </main>

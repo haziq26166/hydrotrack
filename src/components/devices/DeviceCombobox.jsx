@@ -107,7 +107,7 @@ export function DeviceCombobox({
 
   return (
     <div ref={rootRef} className="relative">
-      <FaMagnifyingGlass size={13} className="hydro-input-icon" />
+      <FaMagnifyingGlass size={13} className="field-icon" />
 
       <input
         ref={inputRef}
@@ -126,12 +126,12 @@ export function DeviceCombobox({
         onClick={() => { if (!open) openList(); }}
         onChange={(e) => { setQuery(e.target.value); setActive(0); setOpen(true); }}
         onKeyDown={onKeyDown}
-        className="hydro-input !pl-9 !pr-9"
+        className="field !pl-9 !pr-9"
       />
 
       <FaChevronDown
         size={10}
-        className={`pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-ink-400 transition-transform ${
+        className={`pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-fg-subtle transition-transform ${
           open ? 'rotate-180' : ''
         }`}
       />
@@ -141,10 +141,10 @@ export function DeviceCombobox({
           id={listId}
           role="listbox"
           aria-label={label}
-          className="absolute left-0 right-0 z-30 mt-1 max-h-64 overflow-y-auto glass-strong rounded-md p-1"
+          className="absolute left-0 right-0 z-30 mt-1 max-h-64 overflow-y-auto panel-raised rounded-md p-1"
         >
           {filtered.length === 0 ? (
-            <li className="px-2.5 py-2 text-[13px] text-ink-500">
+            <li className="px-2.5 py-2 text-[13px] text-fg-muted">
               No devices match “{query.trim()}”.
             </li>
           ) : (
@@ -162,13 +162,13 @@ export function DeviceCombobox({
                   onMouseDown={(e) => { e.preventDefault(); choose(d); }}
                   className={[
                     'flex cursor-pointer items-center justify-between gap-3 rounded px-2.5 py-1.5 text-[13px]',
-                    isActive ? 'bg-hydro-50 text-hydro-700' : 'text-ink-800',
+                    isActive ? 'bg-teal-soft text-teal-300' : 'text-fg',
                     isSelected ? 'font-semibold' : 'font-medium',
                   ].join(' ')}
                 >
                   <span className="truncate">{d.name}</span>
                   {d.id !== 'ALL' && (
-                    <span className="shrink-0 font-mono text-[11px] text-ink-400">{d.id}</span>
+                    <span className="shrink-0 font-mono text-[11px] text-fg-subtle">{d.id}</span>
                   )}
                 </li>
               );

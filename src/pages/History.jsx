@@ -13,7 +13,7 @@ import { useDeviceSubscriptions, useDevices, useDefaultDevice } from '@/hooks/us
 import { dateKeyFromParts, monthKeyPrefix } from '@/lib/format';
 import { useAuth } from '@/context/AuthContext';
 import { TopBar } from '@/components/layout/Navigation';
-import { GlassCard } from '@/components/ui/Glass';
+import { Card } from '@/components/ui/Primitives';
 import { StatTile } from '@/components/ui/Display';
 import { SegmentedControl } from '@/components/ui/Form';
 import { DeviceCombobox } from '@/components/devices/DeviceCombobox';
@@ -21,14 +21,14 @@ import { DeviceCombobox } from '@/components/devices/DeviceCombobox';
 ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip, Legend);
 
 /* Chart.js draws on <canvas>, so it can't inherit CSS — set the font here. */
-ChartJS.defaults.font.family = '"Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif';
+ChartJS.defaults.font.family = 'Geist, Inter, ui-sans-serif, system-ui, sans-serif';
 
 /* Palette (mirrors tailwind.config.js) */
-const BAR       = '#92D6DC';   /* hydro-200 */
-const BAR_HOVER = '#4DB9C3';   /* hydro-300 */
-const BAR_NOW   = '#0A7F8B';   /* hydro-500 — current day / month */
-const TICK      = '#8D9BAA';   /* ink-400 */
-const GRID      = '#EBEFF3';   /* ink-100 */
+const BAR       = 'rgba(34, 191, 208, 0.28)';   /* teal, muted */
+const BAR_HOVER = 'rgba(34, 191, 208, 0.65)';   /* teal, hover */
+const BAR_NOW   = '#22BFD0';                    /* teal-400 — current day / month */
+const TICK      = '#646E7B';                    /* fg-subtle */
+const GRID      = 'rgba(255, 255, 255, 0.06)';  /* hairline */
 
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
@@ -131,7 +131,11 @@ export default function History() {
     plugins: {
       legend: { display: false },
       tooltip: {
-        backgroundColor: 'rgba(15, 28, 43, 0.95)',
+        backgroundColor: 'rgba(20, 23, 27, 0.96)',
+        borderColor: 'rgba(255, 255, 255, 0.14)',
+        borderWidth: 1,
+        titleColor: '#ECEFF3',
+        bodyColor: '#B7C0CB',
         padding: 8,
         cornerRadius: 4,
         displayColors: false,
@@ -223,22 +227,22 @@ export default function History() {
       {/* ============================================================
           CHART
           ============================================================ */}
-      <GlassCard padded="md">
+      <Card padded="md">
         <div className="mb-3 flex items-center justify-between gap-3">
           <div className="min-w-0">
             <h2 className="section-title">{title}</h2>
-            <p className="mt-0.5 text-xs text-ink-500">{subtitle}</p>
+            <p className="mt-0.5 text-xs text-fg-muted">{subtitle}</p>
           </div>
           <span className="chip chip-info shrink-0">Liters (L)</span>
         </div>
 
         {!hasAnyData ? (
-          <div className="rounded-md border border-dashed border-ink-200 bg-ink-50 py-12 text-center">
-            <span className="mx-auto grid h-10 w-10 place-items-center rounded-full bg-white text-ink-300 shadow-glass-sm">
+          <div className="rounded-md border border-dashed border-line-strong bg-fill-1 py-12 text-center">
+            <span className="mx-auto grid h-10 w-10 place-items-center rounded-full bg-fill-2 text-fg-faint shadow-e1">
               <FaChartColumn size={16} />
             </span>
-            <p className="mt-2 text-[13px] font-semibold text-ink-800">No data for this period</p>
-            <p className="mt-0.5 text-xs text-ink-500">
+            <p className="mt-2 text-[13px] font-semibold text-fg">No data for this period</p>
+            <p className="mt-0.5 text-xs text-fg-muted">
               Data will appear once the sensor starts reporting.
             </p>
           </div>
@@ -247,7 +251,7 @@ export default function History() {
             <Bar data={chartData} options={chartOptions} />
           </div>
         )}
-      </GlassCard>
+      </Card>
     </>
   );
 }

@@ -1,11 +1,11 @@
 /**
  * Public layout
  *
- * Navbar + page shell for the public pages (Welcome).
+ * Sticky top bar + page shell for the public pages (Welcome, auth).
  */
 
 import { FaDroplet } from 'react-icons/fa6';
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { Link, Outlet } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 
 /* ============================================================
@@ -15,52 +15,38 @@ import { useAuth } from '@/context/AuthContext';
 export function PublicNavbar() {
   const { user } = useAuth();
 
-  /* Pill links: only background + text colour change between states. */
-  const linkCls = ({ isActive }) =>
-    [
-      'rounded-xl px-3 py-2 text-sm font-semibold transition-colors duration-200',
-      isActive
-        ? 'bg-white/90 text-hydro-700 shadow-glass-sm'
-        : 'text-ink-500 hover:bg-white/60 hover:text-hydro-700',
-    ].join(' ');
-
   return (
-    <header className="sticky top-0 z-40 pt-safe">
-      <div className="px-3 pt-3 sm:px-6">
-        <div className="glass mx-auto flex h-14 max-w-6xl items-center justify-between rounded-2xl px-2.5 sm:px-3">
+    <header className="sticky top-0 z-40 border-b border-line bg-canvas/70 pt-safe backdrop-blur-xl">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
 
-          {/* ---------- Brand ---------- */}
-          <Link to="/" className="group flex items-center gap-2.5 rounded-xl p-1 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-aqua/30">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-hydro-gradient text-white shadow-brand transition-transform duration-200 group-hover:scale-105">
-              <FaDroplet size={15} />
-            </span>
-            <span className="hidden text-lg font-extrabold tracking-tight text-ink-900 xs:inline">
-              HydroTrack
-            </span>
-          </Link>
+        {/* ---------- Brand ---------- */}
+        <Link
+          to="/"
+          className="group flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300/50"
+        >
+          <span className="grid h-8 w-8 place-items-center rounded-md bg-teal-400 text-[#04181B] transition-transform duration-200 group-hover:scale-105">
+            <FaDroplet size={14} />
+          </span>
+          <span className="text-base font-semibold tracking-tight text-fg">HydroTrack</span>
+        </Link>
 
-          {/* ---------- Nav ---------- */}
-          <nav aria-label="Main navigation" className="flex items-center gap-1 sm:gap-1.5">
-            <NavLink to="/" end className={linkCls}>
-              Home
-            </NavLink>
-
-            {user ? (
-              <Link to="/dashboard" className="btn-hydro !px-4 !py-2 text-sm">
-                Dashboard
+        {/* ---------- Actions ---------- */}
+        <nav aria-label="Main navigation" className="flex items-center gap-2">
+          {user ? (
+            <Link to="/dashboard" className="btn-primary !h-9">
+              Dashboard
+            </Link>
+          ) : (
+            <>
+              <Link to="/login" className="btn-ghost !h-9">
+                Sign In
               </Link>
-            ) : (
-              <>
-                <NavLink to="/login" className={linkCls}>
-                  Sign In
-                </NavLink>
-                <Link to="/register" className="btn-hydro !px-4 !py-2 text-sm">
-                  Register
-                </Link>
-              </>
-            )}
-          </nav>
-        </div>
+              <Link to="/register" className="btn-primary !h-9">
+                Sign Up
+              </Link>
+            </>
+          )}
+        </nav>
       </div>
     </header>
   );
@@ -72,15 +58,20 @@ export function PublicNavbar() {
 
 export function PublicLayout() {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="relative flex min-h-screen flex-col overflow-x-clip">
       <PublicNavbar />
 
       <main className="flex-1">
         <Outlet />
       </main>
 
-      <footer className="px-4 pb-6 pt-2 text-center text-xs text-ink-400 pb-safe">
-        © {new Date().getFullYear()} HydroTrack · Real-time water monitoring
+      <footer className="border-t border-line px-4 py-8 pb-safe">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 text-sm text-fg-subtle sm:flex-row">
+          <span className="inline-flex items-center gap-2 text-fg-muted">
+            <FaDroplet size={12} className="text-teal-400" /> HydroTrack
+          </span>
+          <span>© {new Date().getFullYear()} HydroTrack · Real-time water monitoring</span>
+        </div>
       </footer>
     </div>
   );

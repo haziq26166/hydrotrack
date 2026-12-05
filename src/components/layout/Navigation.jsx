@@ -21,7 +21,7 @@ import {
   FaXmark,
 } from 'react-icons/fa6';
 import { NavLink, Link, useLocation } from 'react-router-dom';
-import { GlassButton } from '@/components/ui/Glass';
+import { Button } from '@/components/ui/Primitives';
 import { StatusDot } from '@/components/ui/Display';
 import { useAuth } from '@/context/AuthContext';
 
@@ -62,7 +62,7 @@ function Tip({ show, children }) {
   return (
     <span
       role="tooltip"
-      className="pointer-events-none absolute left-full top-1/2 z-50 ml-2 -translate-y-1/2 whitespace-nowrap rounded bg-ink-900 px-2 py-1 text-[11px] font-semibold text-white opacity-0 shadow-glass-lg transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
+      className="pointer-events-none absolute left-full top-1/2 z-50 ml-2 -translate-y-1/2 whitespace-nowrap rounded-md border border-line-strong bg-raised px-2 py-1 text-xs font-medium text-fg opacity-0 shadow-e2 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
     >
       {children}
     </span>
@@ -125,11 +125,11 @@ export function SidebarContent({
           BRAND
           ============================================================ */}
       <div className={`flex h-9 items-center ${collapsed ? 'justify-center' : 'gap-2.5 px-1'} mb-3`}>
-        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-hydro text-white">
+        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-teal-400 text-[#04181B]">
           <FaDroplet size={14} />
         </span>
         {!collapsed && (
-          <span className="min-w-0 flex-1 truncate text-[15px] font-bold tracking-tight text-ink-900">
+          <span className="min-w-0 flex-1 truncate text-[15px] font-bold tracking-tight text-fg">
             HydroTrack
           </span>
         )}
@@ -142,15 +142,15 @@ export function SidebarContent({
       <div className={collapsed ? 'group relative flex justify-center pb-3' : 'pb-3'}>
         {collapsed ? (
           <>
-            <GlassButton size="icon" aria-label="Add device" onClick={handleAdd}>
+            <Button size="icon" aria-label="Add device" onClick={handleAdd}>
               <FaPlus size={12} />
-            </GlassButton>
+            </Button>
             <Tip show>Add Device</Tip>
           </>
         ) : (
-          <GlassButton fullWidth leftIcon={<FaPlus size={11} />} onClick={handleAdd}>
+          <Button fullWidth leftIcon={<FaPlus size={11} />} onClick={handleAdd}>
             Add Device
-          </GlassButton>
+          </Button>
         )}
       </div>
 
@@ -164,9 +164,9 @@ export function SidebarContent({
         {NAV_GROUPS.map((group, gi) => (
           <div key={group.label}>
             {collapsed ? (
-              gi > 0 && <div className="mx-2 my-2 h-px bg-ink-200" />
+              gi > 0 && <div className="mx-2 my-2 h-px bg-fill-3" />
             ) : (
-              <p className={`px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-wider text-ink-400 ${gi === 0 ? 'pt-0' : 'pt-4'}`}>
+              <p className={`px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-wider text-fg-subtle ${gi === 0 ? 'pt-0' : 'pt-4'}`}>
                 {group.label}
               </p>
             )}
@@ -199,7 +199,7 @@ export function SidebarContent({
                           <StatusDot
                             status={dotStatus}
                             pulse={dotStatus === 'leak'}
-                            className="rounded-full ring-2 ring-white"
+                            className="rounded-full ring-2 ring-canvas"
                           />
                         </span>
                         <span className="sr-only">{dotText}</span>
@@ -221,12 +221,12 @@ export function SidebarContent({
       {/* ============================================================
           USER BLOCK
           ============================================================ */}
-      <div className="mt-2 border-t border-ink-200 pt-2">
+      <div className="mt-2 border-t border-line-strong pt-2">
         {collapsed ? (
           <div className="flex flex-col items-center gap-1.5">
             <span
               title={displayName}
-              className="grid h-8 w-8 place-items-center rounded-full bg-hydro-50 text-xs font-bold text-hydro-700"
+              className="grid h-8 w-8 place-items-center rounded-full bg-teal-soft text-xs font-bold text-teal-300"
             >
               {initial}
             </span>
@@ -234,7 +234,7 @@ export function SidebarContent({
               <button
                 onClick={signOutUser}
                 aria-label="Sign out"
-                className="grid h-8 w-8 place-items-center rounded-md text-ink-400 transition-colors hover:bg-coral-50 hover:text-coral-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hydro/40"
+                className="grid h-8 w-8 place-items-center rounded-md text-fg-subtle transition-colors hover:bg-leak-soft hover:text-leak-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400/40"
               >
                 <FaRightFromBracket size={13} />
               </button>
@@ -243,20 +243,20 @@ export function SidebarContent({
           </div>
         ) : (
           <div className="flex items-center gap-2.5 rounded-md p-1.5">
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-hydro-50 text-xs font-bold text-hydro-700">
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-teal-soft text-xs font-bold text-teal-300">
               {initial}
             </span>
 
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[13px] font-semibold text-ink-800">{displayName}</p>
-              <p className="truncate text-[11px] text-ink-500">{email}</p>
+              <p className="truncate text-[13px] font-semibold text-fg">{displayName}</p>
+              <p className="truncate text-[11px] text-fg-muted">{email}</p>
             </div>
 
             <button
               onClick={signOutUser}
               title="Sign out"
               aria-label="Sign out"
-              className="grid h-8 w-8 shrink-0 place-items-center rounded-md text-ink-400 transition-colors hover:bg-coral-50 hover:text-coral-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hydro/40"
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-md text-fg-subtle transition-colors hover:bg-leak-soft hover:text-leak-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400/40"
             >
               <FaRightFromBracket size={13} />
             </button>
@@ -272,7 +272,7 @@ export function SidebarContent({
    ============================================================ */
 
 /**
- * Desktop sidebar (md and up) — a floating glass panel. Collapses to an icon rail.
+ * Desktop sidebar (md and up) — a flat, full-height rail. Collapses to icons.
  * The parent (DashboardLayout) owns the `collapsed` state and persists it.
  */
 export function Sidebar({ collapsed, onToggle, onAddDevice, leak }) {
@@ -280,9 +280,9 @@ export function Sidebar({ collapsed, onToggle, onAddDevice, leak }) {
     <aside
       aria-label="Sidebar"
       className={[
-        'glass relative flex h-full flex-col rounded-2xl px-2 py-3',
+        'relative flex h-full flex-col border-r border-line bg-surface px-3 py-4',
         'transition-[width] duration-200 ease-out',
-        collapsed ? 'w-14' : 'w-56',
+        collapsed ? 'w-[68px]' : 'w-60',
       ].join(' ')}
     >
       {/* Collapse / expand handle, straddling the right edge */}
@@ -291,7 +291,7 @@ export function Sidebar({ collapsed, onToggle, onAddDevice, leak }) {
         onClick={onToggle}
         aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         aria-expanded={!collapsed}
-        className="absolute -right-3 top-[18px] z-10 grid h-6 w-6 place-items-center rounded-full border border-white/80 bg-white/80 text-ink-500 shadow-glass-sm backdrop-blur-md transition-colors hover:text-hydro-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hydro/40"
+        className="absolute -right-3 top-[22px] z-10 grid h-6 w-6 place-items-center rounded-full border border-line-strong bg-raised text-fg-muted transition-colors hover:text-teal-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400/40"
       >
         {collapsed ? <FaAngleRight size={10} /> : <FaAngleLeft size={10} />}
       </button>
@@ -381,9 +381,9 @@ export function MobileNav({ onAddDevice, leak }) {
       {/* ============================================================
           TOP BAR
           ============================================================ */}
-      <div className="sticky top-0 z-30 pt-safe md:hidden">
-       <div className="px-3 pt-3">
-        <div className="glass flex h-12 items-center justify-between rounded-2xl px-2">
+      <div className="sticky top-0 z-30 border-b border-line bg-canvas/85 pt-safe backdrop-blur-md md:hidden">
+       <div className="px-3">
+        <div className="flex h-14 items-center justify-between">
           <button
             ref={toggleRef}
             type="button"
@@ -391,7 +391,7 @@ export function MobileNav({ onAddDevice, leak }) {
             aria-label="Open navigation menu"
             aria-expanded={open}
             aria-controls="mobile-drawer"
-            className="relative grid h-9 w-9 place-items-center rounded-md text-ink-700 transition-colors hover:bg-ink-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hydro/40"
+            className="relative grid h-9 w-9 place-items-center rounded-md text-fg-2 transition-colors hover:bg-fill-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400/40"
           >
             <FaBars size={16} />
             {dotStatus && (
@@ -399,25 +399,25 @@ export function MobileNav({ onAddDevice, leak }) {
                 <StatusDot
                   status={dotStatus}
                   pulse={dotStatus === 'leak'}
-                  className="rounded-full ring-2 ring-white"
+                  className="rounded-full ring-2 ring-canvas"
                 />
               </span>
             )}
           </button>
 
           <Link to="/dashboard" className="flex items-center gap-2">
-            <span className="grid h-7 w-7 place-items-center rounded-md bg-hydro text-white">
+            <span className="grid h-7 w-7 place-items-center rounded-md bg-teal-400 text-[#04181B]">
               <FaDroplet size={12} />
             </span>
-            <span className="text-[15px] font-bold tracking-tight text-ink-900">HydroTrack</span>
+            <span className="text-[15px] font-bold tracking-tight text-fg">HydroTrack</span>
           </Link>
 
           <Link
             to="/profile"
             aria-label="Profile"
-            className="grid h-9 w-9 place-items-center rounded-md transition-colors hover:bg-ink-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hydro/40"
+            className="grid h-9 w-9 place-items-center rounded-md transition-colors hover:bg-fill-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400/40"
           >
-            <span className="grid h-7 w-7 place-items-center rounded-full bg-hydro-50 text-xs font-bold text-hydro-700">
+            <span className="grid h-7 w-7 place-items-center rounded-full bg-teal-soft text-xs font-bold text-teal-300">
               {initial}
             </span>
           </Link>
@@ -432,7 +432,7 @@ export function MobileNav({ onAddDevice, leak }) {
         createPortal(
           <div className="fixed inset-0 z-50 md:hidden">
             <div
-              className="absolute inset-0 bg-ink-900/25 backdrop-blur-sm animate-fade-in"
+              className="absolute inset-0 bg-black/60 backdrop-blur-sm animate-fade-in"
               onClick={close}
               aria-hidden="true"
             />
@@ -450,7 +450,7 @@ export function MobileNav({ onAddDevice, leak }) {
                 paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))',
               }}
             >
-             <div className="glass-strong flex h-full w-full flex-col rounded-2xl px-2 py-3">
+             <div className="flex h-full w-full flex-col rounded-2xl border border-line-strong bg-surface px-3 py-4 shadow-e3">
               <SidebarContent
                 onNavigate={close}
                 onAddDevice={onAddDevice}
@@ -460,7 +460,7 @@ export function MobileNav({ onAddDevice, leak }) {
                     type="button"
                     onClick={close}
                     aria-label="Close navigation menu"
-                    className="grid h-8 w-8 shrink-0 place-items-center rounded-md text-ink-400 transition-colors hover:bg-ink-100 hover:text-ink-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hydro/40"
+                    className="grid h-8 w-8 shrink-0 place-items-center rounded-md text-fg-subtle transition-colors hover:bg-fill-3 hover:text-fg-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400/40"
                   >
                     <FaXmark size={14} />
                   </button>
@@ -489,16 +489,16 @@ export function MobileNav({ onAddDevice, leak }) {
  */
 export function TopBar({ title, icon: Icon, subtitle, actions, className = '' }) {
   return (
-    <div className={`mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 ${className}`}>
+    <div className={`mb-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 ${className}`}>
       <div className="flex min-w-0 items-center gap-2.5">
         {Icon && (
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-hydro-50 text-hydro">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md border border-teal-line bg-teal-soft text-teal-300">
             <Icon size={14} />
           </span>
         )}
         <div className="min-w-0">
-          <h1 className="truncate text-lg font-semibold leading-6 text-ink-900">{title}</h1>
-          {subtitle && <p className="text-xs text-ink-500">{subtitle}</p>}
+          <h1 className="truncate text-2xl font-semibold leading-8 tracking-tight text-fg">{title}</h1>
+          {subtitle && <p className="mt-0.5 text-sm text-fg-muted">{subtitle}</p>}
         </div>
       </div>
 

@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import {
-  FaChartLine,
   FaBell,
   FaChartColumn,
   FaArrowRight,
@@ -9,30 +8,115 @@ import {
 } from 'react-icons/fa6';
 import { useAuth } from '@/context/AuthContext';
 import { HeroPreview } from '@/components/welcome/HeroPreview';
+import { FlowPipe } from '@/components/ui/Display';
+import { Reveal } from '@/components/ui/Reveal';
+
+const CAPABILITIES = [
+  'Live flow',
+  'Leak alerts',
+  'Email notifications',
+  'Usage history',
+  'Multiple devices',
+  'ESP32 + YF-S401',
+];
+
+const STEPS = [
+  { n: '01', title: 'Install the sensor',      desc: 'A YF-S401 in-line flow meter connects to an ESP32 microcontroller.' },
+  { n: '02', title: 'Connect to Wi-Fi',        desc: 'Enter your credentials once via the captive portal — it reconnects automatically.' },
+  { n: '03', title: 'Link it to your account', desc: 'Enter the device ID in the dashboard and give it a friendly name.' },
+  { n: '04', title: 'Watch and relax',         desc: 'Live metrics, usage history, and email alerts — all from one place.' },
+];
+
+/* ---------- small illustrative visuals for the feature rows ---------- */
+
+function LiveVisual() {
+  return (
+    <div className="rounded-2xl border border-line bg-surface p-6">
+      <div className="flex items-center justify-between">
+        <span className="kpi-label">Live flow</span>
+        <span className="chip chip-ok">
+          <span className="relative flex h-1.5 w-1.5">
+            <span className="absolute inset-0 animate-live-ping rounded-full bg-ok" />
+            <span className="relative h-1.5 w-1.5 rounded-full bg-ok" />
+          </span>
+          Normal
+        </span>
+      </div>
+      <p className="mt-4 flex items-baseline gap-2">
+        <span className="text-6xl font-semibold tracking-tight text-fg">4.2</span>
+        <span className="text-sm text-fg-subtle">LPM</span>
+      </p>
+      <FlowPipe flow={5} tone="water" className="mt-6" />
+    </div>
+  );
+}
+
+function AlertVisual() {
+  const rows = [
+    { chip: 'chip-leak', label: 'Leak detected', note: 'Continuous flow · 14:02' },
+    { chip: 'chip-warn', label: 'High flow',     note: '11.8 LPM · 09:41' },
+    { chip: 'chip-info', label: 'Off-hours use', note: '02:17' },
+  ];
+  return (
+    <div className="space-y-2.5 rounded-2xl border border-line bg-surface p-4">
+      {rows.map((r, i) => (
+        <div
+          key={r.label}
+          className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 ${
+            i === 0 ? 'border-leak-line bg-leak-soft animate-leak-glow' : 'border-line bg-fill-1'
+          }`}
+        >
+          <span className={`chip ${r.chip}`}>{r.label}</span>
+          <span className="font-mono text-[11px] text-fg-subtle">{r.note}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function BarsVisual() {
+  const bars = [38, 52, 31, 64, 47, 72, 58];
+  return (
+    <div className="rounded-2xl border border-line bg-surface p-6">
+      <div className="flex h-36 items-end gap-3">
+        {bars.map((h, i) => (
+          <div
+            key={i}
+            className={`flex-1 rounded-t-md ${
+              i === bars.length - 1
+                ? 'bg-teal-400 shadow-[0_0_24px_-4px_rgba(34,191,208,0.6)]'
+                : 'bg-teal-700/70'
+            }`}
+            style={{ height: `${h}%` }}
+          />
+        ))}
+      </div>
+      <div className="mt-3 flex justify-between font-mono text-[11px] text-fg-subtle">
+        {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => <span key={d}>{d}</span>)}
+      </div>
+    </div>
+  );
+}
 
 const FEATURES = [
   {
     Icon: FaGaugeHigh,
-    title: 'Real-Time Monitoring',
-    desc: 'Live flow readings every second from your in-line sensor — no polling, no refresh button.',
+    title: 'Real-time monitoring',
+    desc: 'Live flow readings every second from your in-line sensor — no polling, no refresh button. Watch the water move as it happens.',
+    Visual: LiveVisual,
   },
   {
     Icon: FaBell,
-    title: 'Instant Leak Alerts',
-    desc: 'High flow, continuous leaks, and off-hours usage trigger email alerts the moment they happen.',
+    title: 'Instant leak alerts',
+    desc: 'High flow, continuous leaks, and off-hours usage trigger email alerts the moment they happen, before a drip becomes a flood.',
+    Visual: AlertVisual,
   },
   {
     Icon: FaChartColumn,
-    title: 'Usage Analytics',
-    desc: 'Daily and monthly charts turn raw numbers into insights you can act on.',
+    title: 'Usage analytics',
+    desc: 'Daily and monthly charts turn raw numbers into insights you can act on, so you can see where every litre goes.',
+    Visual: BarsVisual,
   },
-];
-
-const STEPS = [
-  { n: 1, title: 'Install the sensor',      desc: 'A YF-S401 in-line flow meter connects to an ESP32 microcontroller.' },
-  { n: 2, title: 'Connect to Wi-Fi',        desc: 'Enter your credentials once via the captive portal — it reconnects automatically.' },
-  { n: 3, title: 'Link it to your account', desc: 'Enter the device ID in the dashboard and give it a friendly name.' },
-  { n: 4, title: 'Watch and relax',         desc: 'Live metrics, usage history, and email alerts — all from one place.' },
 ];
 
 export default function Welcome() {
@@ -43,143 +127,177 @@ export default function Welcome() {
   return (
     <>
       {/* ================= HERO ================= */}
-      <section className="mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:px-8 lg:pb-24 lg:pt-20">
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <section className="relative isolate overflow-hidden">
+        <div className="hero-glow" aria-hidden="true" />
+        <div className="grid-fade absolute inset-0 -z-10" aria-hidden="true" />
 
-          <div className="text-center lg:text-left animate-fade-in-up">
-            <span className="chip chip-info mb-6">
-              <span className="h-1.5 w-1.5 rounded-full bg-aqua-500" />
-              Real-time IoT water monitoring
+        <div className="mx-auto max-w-6xl px-4 pb-10 pt-20 text-center sm:px-6 sm:pt-28">
+          <span className="chip chip-info mb-8 animate-fade-in-up !px-3 !py-1 !text-xs">
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="absolute inset-0 animate-live-ping rounded-full bg-teal-400" />
+              <span className="relative h-1.5 w-1.5 rounded-full bg-teal-400" />
             </span>
+            Real-time IoT water monitoring
+          </span>
 
-            <h1 className="text-4xl font-extrabold tracking-tight text-ink-900 sm:text-5xl lg:text-6xl">
-              Know every drop.
-              <span className="block bg-gradient-to-r from-hydro-500 to-aqua-500 bg-clip-text text-transparent">
-                Catch every leak.
-              </span>
-            </h1>
+          <h1
+            className="mx-auto max-w-4xl animate-rise-in text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl"
+            style={{ animationDelay: '60ms' }}
+          >
+            <span className="text-gradient">Water monitoring</span>
+            <br />
+            <span className="text-gradient-teal">that never blinks.</span>
+          </h1>
 
-            <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-ink-600 lg:mx-0">
-              HydroTrack watches every drop flowing through your home — detecting
-              leaks, tracking daily usage, and alerting you the moment something
-              goes wrong.
-            </p>
+          <p
+            className="mx-auto mt-7 max-w-2xl animate-rise-in text-lg leading-relaxed text-fg-muted sm:text-xl"
+            style={{ animationDelay: '140ms' }}
+          >
+            HydroTrack streams live flow from a sensor on your pipe, flags leaks the second
+            they start, and turns daily usage into history you can actually read.
+          </p>
 
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-              <Link to={primaryTo} className="btn-hydro !px-6 !py-3.5">
-                {primaryLabel} <FaArrowRight size={13} />
+          <div
+            className="mt-10 flex animate-rise-in flex-wrap items-center justify-center gap-3"
+            style={{ animationDelay: '220ms' }}
+          >
+            <Link to={primaryTo} className="btn-primary !h-12 !px-7 !text-base">
+              {primaryLabel} <FaArrowRight size={13} />
+            </Link>
+            {!user && (
+              <Link to="/login" className="btn-outline !h-12 !px-7 !text-base">
+                Sign In
               </Link>
-              {!user && (
-                <Link to="/login" className="btn-glass !px-6 !py-3.5">
-                  Sign In
-                </Link>
-              )}
-            </div>
-
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-sm text-ink-500 lg:justify-start">
-              {['No credit card', 'Free to use', 'Setup in 2 minutes'].map((t) => (
-                <span key={t} className="inline-flex items-center gap-2">
-                  <FaCircleCheck className="text-sea-500" size={13} />
-                  {t}
-                </span>
-              ))}
-            </div>
+            )}
           </div>
 
-          <HeroPreview />
+          <div
+            className="mt-8 flex animate-rise-in flex-wrap items-center justify-center gap-x-7 gap-y-2 text-sm text-fg-subtle"
+            style={{ animationDelay: '280ms' }}
+          >
+            {['No credit card', 'Free to use', 'Setup in 2 minutes'].map((t) => (
+              <span key={t} className="inline-flex items-center gap-2">
+                <FaCircleCheck className="text-ok" size={13} />
+                {t}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* product preview */}
+        <div className="mx-auto max-w-5xl px-4 pb-24 sm:px-6">
+          <Reveal>
+            <HeroPreview />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ================= CAPABILITIES STRIP ================= */}
+      <section className="border-y border-line">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-10 gap-y-3 px-4 py-8 text-sm text-fg-subtle sm:px-6">
+          <span className="text-fg-muted">Everything you need to stay dry:</span>
+          {CAPABILITIES.map((c) => (
+            <span key={c} className="inline-flex items-center gap-2">
+              <span className="h-1 w-1 rounded-full bg-teal-400" />
+              {c}
+            </span>
+          ))}
         </div>
       </section>
 
       {/* ================= FEATURES ================= */}
-      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8 lg:pb-24">
-        <div className="mb-10 text-center">
-          <h2 className="text-3xl font-extrabold tracking-tight text-ink-900 sm:text-4xl">
-            Everything you need to stay dry
+      <section className="mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:py-32">
+        <Reveal className="mx-auto mb-20 max-w-2xl text-center">
+          <h2 className="text-gradient text-4xl font-semibold tracking-tight sm:text-5xl">
+            Unmatched clarity
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-ink-500">
-            Three core capabilities. Zero complexity.
+          <p className="mt-5 text-lg leading-relaxed text-fg-muted">
+            Three core capabilities. Zero complexity. Everything your water line has to say,
+            in one calm dashboard.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="grid gap-5 md:grid-cols-3">
-          {FEATURES.map(({ Icon, title, desc }) => (
+        <div className="space-y-24 lg:space-y-32">
+          {FEATURES.map(({ Icon, title, desc, Visual }, i) => (
             <div
               key={title}
-              className="glass-strong rounded-3xl p-7 transition-all duration-300 ease-out-expo hover:-translate-y-1 hover:shadow-glass-lg"
+              className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20"
             >
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-hydro-50 text-hydro">
-                <Icon size={20} />
-              </span>
-              <h3 className="mt-5 text-lg font-bold tracking-tight text-ink-900">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-600">{desc}</p>
+              <Reveal className={i % 2 === 1 ? 'lg:order-2' : ''}>
+                <span className="grid h-11 w-11 place-items-center rounded-xl border border-teal-line bg-teal-soft text-teal-300">
+                  <Icon size={18} />
+                </span>
+                <h3 className="mt-6 text-3xl font-semibold tracking-tight text-fg sm:text-4xl">
+                  {title}
+                </h3>
+                <p className="mt-4 max-w-md text-lg leading-relaxed text-fg-muted">{desc}</p>
+              </Reveal>
+
+              <Reveal delay={120}>
+                <Visual />
+              </Reveal>
             </div>
           ))}
         </div>
       </section>
 
       {/* ================= HOW IT WORKS ================= */}
-      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8 lg:pb-24">
-        <div className="glass-strong rounded-4xl p-8 sm:p-12">
-          <div className="mb-10 text-center">
-            <h2 className="text-3xl font-extrabold tracking-tight text-ink-900">How it works</h2>
-            <p className="mx-auto mt-3 max-w-xl text-ink-500">
+      <section className="border-t border-line">
+        <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:py-32">
+          <Reveal className="mb-16 max-w-2xl">
+            <h2 className="text-gradient text-4xl font-semibold tracking-tight sm:text-5xl">
+              How it works
+            </h2>
+            <p className="mt-5 text-lg text-fg-muted">
               Four steps from unboxing to full visibility.
             </p>
-          </div>
+          </Reveal>
 
-          <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {STEPS.map(({ n, title, desc }) => (
-              <li key={n}>
-                <span className="mb-4 grid h-11 w-11 place-items-center rounded-2xl bg-hydro-gradient text-lg font-extrabold 
-                text-white shadow-brand">
+          <ol className="relative grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+            {/* flowing pipe connecting the steps (desktop) */}
+            <div className="pointer-events-none absolute left-0 right-0 top-[11px] hidden lg:block" aria-hidden="true">
+              <FlowPipe flow={5} tone="water" />
+            </div>
+
+            {STEPS.map(({ n, title, desc }, i) => (
+              <Reveal as="li" key={n} delay={i * 90} className="relative">
+                <span className="relative z-10 inline-grid h-6 place-items-center bg-canvas pr-3 font-mono text-xs text-teal-300">
                   {n}
                 </span>
-                <h3 className="text-base font-bold text-ink-900">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-600">{desc}</p>
-              </li>
+                <h3 className="mt-6 text-lg font-semibold text-fg">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-fg-muted">{desc}</p>
+              </Reveal>
             ))}
           </ol>
         </div>
       </section>
 
       {/* ================= FINAL CTA ================= */}
-      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8 lg:pb-20">
-        <div className="relative overflow-hidden rounded-4xl bg-hydro-gradient p-10 text-center text-white shadow-brand-lg sm:p-16">
-          <svg aria-hidden className="pointer-events-none absolute inset-0 h-full w-full opacity-10">
-            <defs>
-              <pattern id="cta-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" strokeWidth="0.5" />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#cta-grid)" />
-          </svg>
-          <div aria-hidden className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-aqua/30 blur-3xl" />
+      <section className="mx-auto max-w-6xl px-4 pb-24 sm:px-6 lg:pb-32">
+        <Reveal className="relative isolate overflow-hidden rounded-4xl border border-line-strong bg-surface px-6 py-20 text-center sm:px-16">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 -top-36 -z-10 -ml-80 h-72 w-[40rem] animate-glow-drift rounded-full bg-teal-400/25 blur-3xl"
+          />
+          <div className="grid-fade absolute inset-0 -z-10 opacity-60" aria-hidden="true" />
 
-          <div className="relative">
-            <FaChartLine className="mx-auto mb-4 opacity-90" size={30} />
-            <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-              Ready to take control of your water usage?
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-white/80">
-              Create a free account and link your first device in under two minutes.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <Link
-                to={primaryTo}
-                className="inline-flex items-center gap-2 rounded-2xl bg-white px-6 py-3.5 text-sm font-bold 
-                text-hydro-700 shadow-glass transition-all duration-200 hover:-translate-y-px 
-                hover:bg-white/95 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40"
-              >
-                {primaryLabel} <FaArrowRight size={13} />
+          <h2 className="text-gradient mx-auto max-w-2xl text-4xl font-semibold tracking-tight sm:text-5xl">
+            Ready to take control of your water usage?
+          </h2>
+          <p className="mx-auto mt-5 max-w-xl text-lg text-fg-muted">
+            Create a free account and link your first device in under two minutes.
+          </p>
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+            <Link to={primaryTo} className="btn-primary !h-12 !px-7 !text-base">
+              {primaryLabel} <FaArrowRight size={13} />
+            </Link>
+            {!user && (
+              <Link to="/login" className="btn-outline !h-12 !px-7 !text-base">
+                Sign In
               </Link>
-              {!user && (
-                <Link to="/login" className="btn-hydro-outline !px-6 !py-3.5 text-sm">
-                  Sign In
-                </Link>
-              )}
-            </div>
+            )}
           </div>
-        </div>
+        </Reveal>
       </section>
     </>
   );

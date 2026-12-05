@@ -3,7 +3,7 @@ import { FaUser, FaPencil, FaArrowUpRightFromSquare } from 'react-icons/fa6';
 import { FcGoogle } from 'react-icons/fc';
 import { useAuth } from '@/context/AuthContext';
 import { TopBar } from '@/components/layout/Navigation';
-import { GlassCard, GlassButton } from '@/components/ui/Glass';
+import { Card, Button } from '@/components/ui/Primitives';
 import { StatusChip } from '@/components/ui/Display';
 import { Toast } from '@/components/ui/Feedback';
 import { EditNameModal, ChangePasswordModal } from '@/components/profile/ProfileModals';
@@ -13,10 +13,10 @@ function Row({ label, hint, action, children }) {
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
       <div className="w-36 shrink-0">
-        <p className="text-[13px] font-semibold text-ink-800">{label}</p>
-        {hint && <p className="mt-0.5 text-[11px] text-ink-400">{hint}</p>}
+        <p className="text-[13px] font-semibold text-fg">{label}</p>
+        {hint && <p className="mt-0.5 text-[11px] text-fg-subtle">{hint}</p>}
       </div>
-      <div className="min-w-0 flex-1 text-[13px] text-ink-700">{children}</div>
+      <div className="min-w-0 flex-1 text-[13px] text-fg-2">{children}</div>
       {action && <div className="shrink-0">{action}</div>}
     </div>
   );
@@ -39,15 +39,15 @@ export default function Profile() {
       {/* ============================================================
           IDENTITY
           ============================================================ */}
-      <GlassCard padded="md">
+      <Card padded="md">
         <div className="flex items-center gap-4">
-          <div className="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-hydro text-xl font-bold text-white">
+          <div className="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-teal-500 text-xl font-bold text-white">
             {shownName.charAt(0).toUpperCase()}
           </div>
 
           <div className="min-w-0 flex-1">
-            <h2 className="truncate text-base font-semibold text-ink-900">{shownName}</h2>
-            <p className="truncate text-[13px] text-ink-500">{user?.email}</p>
+            <h2 className="truncate text-base font-semibold text-fg">{shownName}</h2>
+            <p className="truncate text-[13px] text-fg-muted">{user?.email}</p>
             <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
               <StatusChip status="ok" label="Active" pulse />
               {isGoogle && (
@@ -58,28 +58,28 @@ export default function Profile() {
             </div>
           </div>
         </div>
-      </GlassCard>
+      </Card>
 
       {/* ============================================================
           ACCOUNT DETAILS — each editable item opens its own modal
           ============================================================ */}
-      <GlassCard padded={false} className="mt-3 overflow-hidden">
-        <div className="border-b border-ink-200 bg-ink-50 px-4 py-2.5">
+      <Card padded={false} className="mt-3 overflow-hidden">
+        <div className="border-b border-line-strong bg-fill-1 px-4 py-2.5">
           <h3 className="section-title">Account details</h3>
         </div>
 
-        <div className="divide-y divide-ink-100">
+        <div className="divide-y divide-line">
           <Row
             label="Name"
             action={
-              <GlassButton
+              <Button
                 variant="ghost"
                 size="sm"
                 leftIcon={<FaPencil size={10} />}
                 onClick={() => setNameOpen(true)}
               >
                 Edit
-              </GlassButton>
+              </Button>
             }
           >
             <span className="font-medium">{shownName}</span>
@@ -97,24 +97,24 @@ export default function Profile() {
                   href="https://myaccount.google.com/security"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-glass !h-7 !px-2.5 text-xs"
+                  className="btn-secondary !h-7 !px-2.5 text-xs"
                 >
                   Manage <FaArrowUpRightFromSquare size={9} />
                 </a>
               ) : (
-                <GlassButton
+                <Button
                   variant="ghost"
                   size="sm"
                   leftIcon={<FaPencil size={10} />}
                   onClick={() => setPwOpen(true)}
                 >
                   Edit
-                </GlassButton>
+                </Button>
               )
             }
           >
             {isGoogle ? (
-              <span className="text-ink-500">Managed by your Google account</span>
+              <span className="text-fg-muted">Managed by your Google account</span>
             ) : (
               <span className="tracking-widest">••••••••••</span>
             )}
@@ -130,7 +130,7 @@ export default function Profile() {
             )}
           </Row>
         </div>
-      </GlassCard>
+      </Card>
 
       {/* ============================================================
           MODALS

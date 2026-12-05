@@ -7,7 +7,7 @@
 import { useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { FaXmark, FaTriangleExclamation } from 'react-icons/fa6';
-import { GlassButton } from '@/components/ui/Glass';
+import { Button } from '@/components/ui/Primitives';
 
 /* ============================================================
    Modal
@@ -103,7 +103,7 @@ export function Modal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[60] grid place-items-center overflow-y-auto bg-ink-900/25 p-4 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-[60] grid place-items-center overflow-y-auto bg-black/60 p-4 backdrop-blur-sm animate-fade-in"
       onMouseDown={(e) => {
         if (closeOnBackdrop && e.target === e.currentTarget) onClose?.();
       }}
@@ -116,7 +116,7 @@ export function Modal({
         aria-describedby={description ? descId : undefined}
         tabIndex={-1}
         className={[
-          'glass-strong relative my-auto w-full rounded-lg outline-none animate-scale-in',
+          'panel-raised relative my-auto w-full rounded-lg outline-none animate-scale-in',
           SIZES[size] ?? SIZES.md,
           className,
         ].join(' ')}
@@ -126,21 +126,21 @@ export function Modal({
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="absolute right-3 top-3 grid h-7 w-7 place-items-center rounded text-ink-400 transition-colors hover:bg-ink-100 hover:text-ink-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hydro/40"
+            className="absolute right-3 top-3 grid h-7 w-7 place-items-center rounded text-fg-subtle transition-colors hover:bg-fill-3 hover:text-fg-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400/40"
           >
             <FaXmark size={14} />
           </button>
         )}
 
         {(title || description) && (
-          <header className="border-b border-ink-100 px-5 pb-3 pt-4 pr-12">
+          <header className="border-b border-line px-5 pb-3 pt-4 pr-12">
             {title && (
-              <h2 id={titleId} className="text-[15px] font-semibold text-ink-900">
+              <h2 id={titleId} className="text-[15px] font-semibold text-fg">
                 {title}
               </h2>
             )}
             {description && (
-              <p id={descId} className="mt-0.5 text-xs text-ink-500">
+              <p id={descId} className="mt-0.5 text-xs text-fg-muted">
                 {description}
               </p>
             )}
@@ -150,7 +150,7 @@ export function Modal({
         <div className="px-5 py-4">{children}</div>
 
         {footer && (
-          <footer className="flex flex-col-reverse gap-2 border-t border-ink-100 bg-ink-50/60 px-5 py-3 sm:flex-row sm:justify-end">
+          <footer className="flex flex-col-reverse gap-2 border-t border-line bg-fill-1 px-5 py-3 sm:flex-row sm:justify-end">
             {footer}
           </footer>
         )}
@@ -184,30 +184,30 @@ export function ConfirmDialog({
     <Modal open={open} onClose={onCancel} size="sm" hideClose>
       <div className="pt-2 text-center">
         {danger && (
-          <div className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-coral-100 text-coral-600">
+          <div className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-leak-soft text-leak-fg">
             <FaTriangleExclamation size={20} />
           </div>
         )}
-        <h3 className="text-lg font-bold text-ink-900">{title}</h3>
-        <p className="mt-2 text-sm leading-relaxed text-ink-500">{message}</p>
+        <h3 className="text-lg font-bold text-fg">{title}</h3>
+        <p className="mt-2 text-sm leading-relaxed text-fg-muted">{message}</p>
 
         <div className="mt-6 flex gap-3">
-          <GlassButton
+          <Button
             variant="ghost"
             className="flex-1"
             onClick={onCancel}
             disabled={loading}
           >
             {cancelLabel}
-          </GlassButton>
-          <GlassButton
+          </Button>
+          <Button
             variant={danger ? 'danger' : 'primary'}
             className="flex-1"
             onClick={onConfirm}
             loading={loading}
           >
             {confirmLabel}
-          </GlassButton>
+          </Button>
         </div>
       </div>
     </Modal>

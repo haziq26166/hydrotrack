@@ -14,7 +14,7 @@ import { database, ref, set, update } from '@/services/firebase';
 import { useAuth } from '@/context/AuthContext';
 import { useDeviceFleet, useDefaultDevice } from '@/hooks/useDevices';
 import { TopBar } from '@/components/layout/Navigation';
-import { GlassCard, GlassButton } from '@/components/ui/Glass';
+import { Card, Button } from '@/components/ui/Primitives';
 import { ConfirmDialog } from '@/components/ui/Modal';
 import { Toast } from '@/components/ui/Feedback';
 import { EditDeviceModal } from '@/components/devices/DeviceModals';
@@ -95,7 +95,7 @@ export default function Devices() {
           type="button"
           onClick={() => setAsDefault(d.id)}
           title="Set as default device"
-          className="h-7 rounded px-2 text-xs font-semibold text-ink-600 transition-colors hover:bg-hydro-50 hover:text-hydro-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hydro/40"
+          className="h-7 rounded px-2 text-xs font-semibold text-fg-2 transition-colors hover:bg-teal-soft hover:text-teal-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400/40"
         >
           Set default
         </button>
@@ -108,7 +108,7 @@ export default function Devices() {
             onClick={() => setEditTarget({ id: d.id, name: d.name })}
             aria-label={`Edit ${d.name}`}
             title="Edit"
-            className="grid h-7 w-7 place-items-center rounded text-ink-500 transition-colors hover:bg-ink-100 hover:text-hydro-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hydro/40"
+            className="grid h-7 w-7 place-items-center rounded text-fg-muted transition-colors hover:bg-fill-3 hover:text-teal-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400/40"
           >
             <FaPencil size={11} />
           </button>
@@ -117,7 +117,7 @@ export default function Devices() {
             onClick={() => setDeleteTarget({ id: d.id, name: d.name })}
             aria-label={`Unlink ${d.name}`}
             title="Unlink"
-            className="grid h-7 w-7 place-items-center rounded text-ink-500 transition-colors hover:bg-coral-50 hover:text-coral-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hydro/40"
+            className="grid h-7 w-7 place-items-center rounded text-fg-muted transition-colors hover:bg-leak-soft hover:text-leak-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400/40"
           >
             <FaTrashCan size={11} />
           </button>
@@ -139,30 +139,30 @@ export default function Devices() {
           ============================================================ */}
       <div className="mb-3 space-y-2">
         <div className="relative">
-          <FaMagnifyingGlass size={13} className="hydro-input-icon" />
+          <FaMagnifyingGlass size={13} className="field-icon" />
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by device name or ID…"
             aria-label="Search devices"
-            className="hydro-input !pl-9"
+            className="field !pl-9"
           />
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <GlassButton leftIcon={<FaPlus size={11} />} onClick={openAddDevice}>
+          <Button leftIcon={<FaPlus size={11} />} onClick={openAddDevice}>
             Add Device
-          </GlassButton>
+          </Button>
 
-          <GlassButton
+          <Button
             variant="ghost"
             aria-pressed={editorMode}
             onClick={() => setEditorMode((m) => !m)}
-            className={editorMode ? '!border-hydro/40 !bg-hydro-50 !text-hydro-700' : ''}
+            className={editorMode ? '!border-teal-400/40 !bg-teal-soft !text-teal-300' : ''}
           >
             {editorMode ? 'Done' : 'Manage'}
-          </GlassButton>
+          </Button>
         </div>
       </div>
 
@@ -170,9 +170,9 @@ export default function Devices() {
           TABLE
           ============================================================ */}
       {loading ? (
-        <GlassCard padded={false} className="space-y-px overflow-hidden" aria-busy="true">
+        <Card padded={false} className="space-y-px overflow-hidden" aria-busy="true">
           {[0, 1, 2, 3, 4].map((i) => <div key={i} className="skeleton h-11 !rounded-none" />)}
-        </GlassCard>
+        </Card>
       ) : visible.length === 0 ? (
         list.length > 0 ? (
           <EmptyState
@@ -188,24 +188,24 @@ export default function Devices() {
             title="No devices linked yet"
             description="Link your HydroTrack hardware to start receiving live flow readings and alerts."
             action={(
-              <GlassButton leftIcon={<FaPlus size={11} />} onClick={openAddDevice}>
+              <Button leftIcon={<FaPlus size={11} />} onClick={openAddDevice}>
                 Add your first device
-              </GlassButton>
+              </Button>
             )}
           />
         )
       ) : (
-        <GlassCard padded={false} className="overflow-hidden">
+        <Card padded={false} className="overflow-hidden">
           <DeviceTable devices={pageRows} defaultId={defaultId} renderActions={renderActions} />
 
           {/* ---- Pagination footer ---- */}
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-ink-200 bg-ink-50 px-3 py-2 text-xs text-ink-500">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line-strong bg-fill-1 px-3 py-2 text-xs text-fg-muted">
             <p>
               Showing{' '}
-              <span className="font-semibold text-ink-800">
+              <span className="font-semibold text-fg">
                 {start + 1}–{Math.min(start + pageSize, visible.length)}
               </span>{' '}
-              of <span className="font-semibold text-ink-800">{visible.length}</span>
+              of <span className="font-semibold text-fg">{visible.length}</span>
             </p>
 
             <div className="flex items-center gap-3">
@@ -215,14 +215,14 @@ export default function Devices() {
                   value={pageSize}
                   onChange={(e) => setPageSize(Number(e.target.value))}
                   aria-label="Rows per page"
-                  className="h-7 rounded border border-ink-200 bg-white px-1.5 text-xs font-semibold text-ink-700 focus:outline-none focus:ring-2 focus:ring-hydro/20"
+                  className="h-7 rounded border border-line-strong bg-raised px-1.5 text-xs font-semibold text-fg-2 focus:outline-none focus:ring-2 focus:ring-teal-400/20"
                 >
                   {PAGE_SIZES.map((n) => <option key={n} value={n}>{n}</option>)}
                 </select>
               </label>
 
               <div className="flex items-center gap-1">
-                <GlassButton
+                <Button
                   variant="ghost"
                   size="icon"
                   className="!h-7 !w-7"
@@ -231,11 +231,11 @@ export default function Devices() {
                   onClick={() => setPage(safePage - 1)}
                 >
                   <FaChevronLeft size={10} />
-                </GlassButton>
-                <span className="min-w-[4.5rem] text-center font-semibold tabular-nums text-ink-700">
+                </Button>
+                <span className="min-w-[4.5rem] text-center font-semibold tabular-nums text-fg-2">
                   {safePage} / {pageCount}
                 </span>
-                <GlassButton
+                <Button
                   variant="ghost"
                   size="icon"
                   className="!h-7 !w-7"
@@ -244,11 +244,11 @@ export default function Devices() {
                   onClick={() => setPage(safePage + 1)}
                 >
                   <FaChevronRight size={10} />
-                </GlassButton>
+                </Button>
               </div>
             </div>
           </div>
-        </GlassCard>
+        </Card>
       )}
 
       <EditDeviceModal

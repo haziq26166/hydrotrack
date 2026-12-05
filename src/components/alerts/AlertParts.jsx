@@ -3,7 +3,7 @@
  * FilterSelect, AckStatus, AckAction and the Badge pill.
  */
 import { FaChevronDown, FaCheck, FaCircleExclamation, FaRotateLeft } from 'react-icons/fa6';
-import { GlassButton } from '@/components/ui/Glass';
+import { Button } from '@/components/ui/Primitives';
 import { formatDateTime } from '@/lib/format';
 
 /* ============================================================
@@ -17,7 +17,7 @@ export function FilterSelect({ label, value, onChange, options }) {
         value={value}
         onChange={(e) => onChange(e.target.value)}
         aria-label={label}
-        className="hydro-input w-auto cursor-pointer appearance-none !pr-8"
+        className="field w-auto cursor-pointer appearance-none !pr-8"
       >
         {options.map(([v, text]) => (
           <option key={v} value={v}>{text}</option>
@@ -25,7 +25,7 @@ export function FilterSelect({ label, value, onChange, options }) {
       </select>
       <FaChevronDown
         size={10}
-        className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-ink-400"
+        className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-fg-subtle"
       />
     </div>
   );
@@ -45,7 +45,7 @@ export function AckStatus({ alert }) {
           <FaCheck size={9} />
           Acknowledged
         </span>
-        {when && <p className="mt-0.5 font-mono text-[11px] text-ink-400">{when}</p>}
+        {when && <p className="mt-0.5 font-mono text-[11px] text-fg-subtle">{when}</p>}
       </div>
     );
   }
@@ -62,7 +62,7 @@ export function AckStatus({ alert }) {
 export function AckAction({ alert, pending, onAcknowledge, onUndo }) {
   if (alert.acknowledged) {
     return (
-      <GlassButton
+      <Button
         variant="ghost"
         size="sm"
         loading={pending}
@@ -71,12 +71,12 @@ export function AckAction({ alert, pending, onAcknowledge, onUndo }) {
         aria-label={`Mark ${alert.type} on ${alert.deviceName} as unacknowledged`}
       >
         Undo
-      </GlassButton>
+      </Button>
     );
   }
 
   return (
-    <GlassButton
+    <Button
       variant="primary"
       size="sm"
       loading={pending}
@@ -85,7 +85,7 @@ export function AckAction({ alert, pending, onAcknowledge, onUndo }) {
       aria-label={`Acknowledge ${alert.type} on ${alert.deviceName}`}
     >
       Acknowledge
-    </GlassButton>
+    </Button>
   );
 }
 
