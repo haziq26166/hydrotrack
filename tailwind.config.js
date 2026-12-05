@@ -6,56 +6,122 @@ export default {
       screens: { xs: '420px' },
 
       colors: {
-        /* SURFACES — cool-leaning near-black canvas with subtle slate-blue elevation */
-        canvas:  '#080B0F',
-        surface: '#111720',
-        raised:  '#171F2A',
+        /* Full custom ramps (hex values so Tailwind /opacity modifiers like /20 work) */
+        'prussian-blue': {
+          50:  '#ebeefa',
+          100: '#d6def5',
+          200: '#aebdea',
+          300: '#859ce0',
+          400: '#5d7bd5',
+          500: '#345acb',
+          600: '#2a48a2',
+          700: '#1f367a',
+          800: '#152451',
+          900: '#0a1229',
+          950: '#070d1c',
+        },
+        'space-indigo': {
+          50:  '#edf0f7',
+          100: '#dbe0f0',
+          200: '#b8c2e0',
+          300: '#94a3d1',
+          400: '#7085c2',
+          500: '#4d66b3',
+          600: '#3d528f',
+          700: '#2e3d6b',
+          800: '#1f2947',
+          900: '#0f1424',
+          950: '#0b0e19',
+        },
+        'dusk-blue': {
+          50:  '#eef2f6',
+          100: '#dee5ed',
+          200: '#bdcadb',
+          300: '#9cb0c9',
+          400: '#7a96b8',
+          500: '#597ca6',
+          600: '#476385',
+          700: '#364a63',
+          800: '#243142',
+          900: '#121921',
+          950: '#0c1117',
+        },
+        'tropical-teal': {
+          50:  '#edf8f8',
+          100: '#daf1f0',
+          200: '#b6e2e2',
+          300: '#91d4d3',
+          400: '#6cc6c4',
+          500: '#47b8b6',
+          600: '#399391',
+          700: '#2b6e6d',
+          800: '#1d4949',
+          900: '#0e2524',
+          950: '#0a1a19',
+        },
+        'neon-ice': {
+          50:  '#e5fffb',
+          100: '#ccfff7',
+          200: '#99fff0',
+          300: '#66ffe8',
+          400: '#33ffe0',
+          500: '#00ffd9',
+          600: '#00ccad',
+          700: '#009982',
+          800: '#006657',
+          900: '#00332b',
+          950: '#00241e',
+        },
 
-        /* FOREGROUND — text on dark */
+        /* Semantic dark-mode surfaces anchored by space-indigo & prussian-blue */
+        canvas:  '#0b0e19',
+        surface: '#0f1424',
+        raised:  '#152451',
+
+        /* Foreground hierarchy */
         fg: {
-          DEFAULT: '#ECEFF3',
-          2:       '#B7C0CB',
-          muted:   '#8B95A2',
-          subtle:  '#646E7B',
-          faint:   '#464F5B',
+          DEFAULT: '#edf0f7',
+          2:       '#dbe0f0',
+          muted:   '#b8c2e0',
+          subtle:  '#94a3d1',
+          faint:   '#7085c2',
         },
 
-        /* LINES — neutral hairline borders */
+        /* Hairline borders */
         line: {
-          DEFAULT: 'rgba(255, 255, 255, 0.07)',
-          strong:  'rgba(255, 255, 255, 0.11)',
+          DEFAULT: 'rgba(184, 194, 224, 0.12)',
+          strong:  'rgba(184, 194, 224, 0.20)',
         },
 
-        /* FILLS — barely-there cool tint for sunken wells and hover states */
+        /* Subtle fills */
         fill: {
-          1: 'rgba(148, 184, 218, 0.03)',
-          2: 'rgba(148, 184, 218, 0.06)',
-          3: 'rgba(148, 184, 218, 0.10)',
+          1: 'rgba(112, 133, 194, 0.05)',
+          2: 'rgba(112, 133, 194, 0.10)',
+          3: 'rgba(112, 133, 194, 0.16)',
         },
 
-        /* BRAND — teal. Used sparingly: primary actions, active nav, live data */
+        /* Primary brand alias: neon-ice + tropical-teal blend */
         teal: {
-          50:  '#E6FBFD',
-          100: '#C3F4F8',
-          200: '#8DE8F0',
-          300: '#53D6E3',
-          400: '#22BFD0',
-          500: '#0FA3B5',
-          600: '#0B8494',
-          700: '#0B6773',
-          800: '#0B4F59',
-          900: '#0A3A42',
-          DEFAULT: '#22BFD0',
-          soft: 'rgba(34, 191, 208, 0.11)',
-          line: 'rgba(34, 191, 208, 0.30)',
+          50:  '#e5fffb',
+          100: '#ccfff7',
+          200: '#99fff0',
+          300: '#66ffe8',
+          400: '#33ffe0',
+          500: '#00ffd9',
+          600: '#00ccad',
+          700: '#2b6e6d',
+          800: '#1d4949',
+          900: '#0e2524',
+          DEFAULT: '#00ffd9',
+          soft: 'rgba(0, 255, 217, 0.12)',
+          line: 'rgba(0, 255, 217, 0.34)',
         },
 
-        /* STATUS — ok (green) · warn (amber) · leak (red) · off (grey)
-           DEFAULT = solid fill, fg = readable text, soft = tinted bg, line = tinted border */
-        ok:   { DEFAULT: '#34C77B', fg: '#6FE0A2', soft: 'rgba(52, 199, 123, 0.11)',  line: 'rgba(52, 199, 123, 0.30)' },
-        warn: { DEFAULT: '#E8A93B', fg: '#F4C46B', soft: 'rgba(232, 169, 59, 0.11)',  line: 'rgba(232, 169, 59, 0.32)' },
-        leak: { DEFAULT: '#EF5B52', fg: '#FF8F86', soft: 'rgba(239, 91, 82, 0.12)',   line: 'rgba(239, 91, 82, 0.36)' },
-        off:  { DEFAULT: '#6B7684', fg: '#9AA4B0', soft: 'rgba(138, 150, 164, 0.10)', line: 'rgba(138, 150, 164, 0.24)' },
+        /* Distinct semantic status palette */
+        ok:   { DEFAULT: '#34C77B', fg: '#6FE0A2', soft: 'rgba(52, 199, 123, 0.12)',  line: 'rgba(52, 199, 123, 0.32)' },
+        warn: { DEFAULT: '#E8A93B', fg: '#F4C46B', soft: 'rgba(232, 169, 59, 0.12)',  line: 'rgba(232, 169, 59, 0.34)' },
+        leak: { DEFAULT: '#EF5B52', fg: '#FF8F86', soft: 'rgba(239, 91, 82, 0.14)',   line: 'rgba(239, 91, 82, 0.38)' },
+        off:  { DEFAULT: '#7a96b8', fg: '#bdcadb', soft: 'rgba(122, 150, 184, 0.12)', line: 'rgba(122, 150, 184, 0.26)' },
       },
 
       fontFamily: {
@@ -63,7 +129,6 @@ export default {
         mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
 
-      /* Softly rounded: controls 8 px, cards 14 px, hero panels 24 px+ */
       borderRadius: {
         md: '8px',
         lg: '14px',
@@ -73,13 +138,12 @@ export default {
         '4xl': '32px',
       },
 
-      /* Restrained elevation — mostly borders, shadows only for floating layers */
       boxShadow: {
-        e1: '0 1px 2px rgba(0, 0, 0, 0.5)',
-        e2: '0 8px 24px -8px rgba(0, 0, 0, 0.6)',
-        e3: '0 24px 56px -16px rgba(0, 0, 0, 0.75)',
-        teal: '0 0 0 1px rgba(34, 191, 208, 0.35), 0 8px 24px -10px rgba(34, 191, 208, 0.55)',
-        'teal-lg': '0 0 0 1px rgba(34, 191, 208, 0.4), 0 18px 48px -14px rgba(34, 191, 208, 0.6)',
+        e1: '0 1px 2px rgba(7, 13, 28, 0.55)',
+        e2: '0 8px 24px -8px rgba(7, 13, 28, 0.70)',
+        e3: '0 24px 56px -16px rgba(7, 13, 28, 0.85)',
+        teal: '0 0 0 1px rgba(0, 255, 217, 0.35), 0 8px 24px -10px rgba(0, 255, 217, 0.45)',
+        'teal-lg': '0 0 0 1px rgba(0, 255, 217, 0.45), 0 18px 48px -14px rgba(0, 255, 217, 0.55)',
         leak: '0 0 0 1px rgba(239, 91, 82, 0.4), 0 10px 40px -12px rgba(239, 91, 82, 0.55)',
       },
 
@@ -99,12 +163,9 @@ export default {
         'scale-in':     { '0%': { opacity: '0', transform: 'scale(0.98)' }, '100%': { opacity: '1', transform: 'scale(1)' } },
         'slide-in-left':{ '0%': { transform: 'translateX(-100%)' }, '100%': { transform: 'translateX(0)' } },
         'toast-in':     { '0%': { opacity: '0', transform: 'translateY(8px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
-        /* Water surface: the wave SVG is 200% wide, so -50% is a seamless loop */
         wave:    { '0%': { transform: 'translateX(0)' }, '100%': { transform: 'translateX(-50%)' } },
         shimmer: { '0%': { backgroundPosition: '-200% 0' }, '100%': { backgroundPosition: '200% 0' } },
-        /* Flow lines: dashes travel along a path (use with stroke-dasharray) */
         'flow-dash': { '0%': { strokeDashoffset: '48' }, '100%': { strokeDashoffset: '0' } },
-        /* Slow drifting glow behind the hero */
         'glow-drift': {
           '0%, 100%': { transform: 'translate3d(0, 0, 0) scale(1)' },
           '50%':      { transform: 'translate3d(2%, -3%, 0) scale(1.08)' },

@@ -1,12 +1,9 @@
 // ============================================================================
 // email-templates.mjs — every email the dispatcher sends
-// ----------------------------------------------------------------------------
-//   • buildAlertEmailHtml / buildAlertEmailText     leak & usage alert emails
-//   • buildPasswordResetHtml / buildPasswordResetText  password reset email
-// `esc()` (HTML escaping) is shared by both.
+// Styled with Prussian Blue, Space Indigo, Dusk Blue, Tropical Teal & Neon Ice
+// while keeping distinct semantic status accents (leak red / ok green).
 // ============================================================================
 
-/* Escape text before putting it into HTML. */
 export function esc(value) {
   return String(value ?? '').replace(/[&<>"']/g, (c) => ({
     '&': '&amp;',
@@ -16,16 +13,6 @@ export function esc(value) {
     "'": '&#39;',
   }[c]));
 }
-
-/* ============================================================
-   ALERT EMAIL
-   ============================================================ */
-
-/* ============================================================
-   Email templates for HydroTrack ALERT notifications.
-   ============================================================ */
-
-/* Escape untrusted values before inserting into HTML. */
 
 export function buildAlertEmailHtml({ name, deviceId, type, date, time, flowRate }) {
   const n  = esc(name);
@@ -37,38 +24,41 @@ export function buildAlertEmailHtml({ name, deviceId, type, date, time, flowRate
 
   return `<!DOCTYPE html>
 <html>
-<body style="font-family:Inter,Arial,sans-serif;background:#F8FAFC;padding:24px;margin:0;">
-  <div style="max-width:560px;margin:0 auto;background:#FFFFFF;border-radius:16px;
-              padding:32px;box-shadow:0 4px 15px rgba(0,0,0,0.05);">
-    <h2 style="color:#0F172A;margin:0 0 12px 0;font-size:20px;">HydroTrack Alert</h2>
-    <p style="color:#475569;margin:0 0 16px 0;">Hi ${n},</p>
-    <p style="color:#475569;margin:0 0 20px 0;line-height:1.5;">
-      A <strong style="color:#EF4444;">${t}</strong> was detected on device
-      <code style="background:#F1F5F9;padding:2px 6px;border-radius:4px;font-size:13px;">${id}</code>.
+<body style="font-family:Inter,Arial,sans-serif;background:#0b0e19;padding:24px;margin:0;color:#edf0f7;">
+  <div style="max-width:560px;margin:0 auto;background:#0f1424;border:1px solid rgba(184,194,224,0.18);
+              border-radius:16px;padding:32px;box-shadow:0 18px 38px -14px rgba(7,13,28,0.85);">
+    <p style="color:#33ffe0;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin:0 0 8px 0;">
+      HydroTrack Monitoring
+    </p>
+    <h2 style="color:#edf0f7;margin:0 0 12px 0;font-size:20px;">HydroTrack Alert</h2>
+    <p style="color:#b8c2e0;margin:0 0 16px 0;">Hi ${n},</p>
+    <p style="color:#b8c2e0;margin:0 0 20px 0;line-height:1.5;">
+      A <strong style="color:#FF8F86;">${t}</strong> was detected on device
+      <code style="background:#152451;color:#99fff0;padding:2px 6px;border-radius:4px;font-size:13px;">${id}</code>.
     </p>
 
-    <table style="width:100%;border-collapse:collapse;margin:20px 0;">
+    <table style="width:100%;border-collapse:collapse;margin:20px 0;border-top:1px solid rgba(184,194,224,0.12);border-bottom:1px solid rgba(184,194,224,0.12);">
       <tr>
-        <td style="padding:8px 0;color:#64748B;font-size:14px;">Date</td>
-        <td style="padding:8px 0;color:#0F172A;font-weight:600;font-size:14px;">${d}</td>
+        <td style="padding:10px 0;color:#94a3d1;font-size:14px;">Date</td>
+        <td style="padding:10px 0;color:#edf0f7;font-weight:600;font-size:14px;text-align:right;">${d}</td>
       </tr>
       <tr>
-        <td style="padding:8px 0;color:#64748B;font-size:14px;">Time</td>
-        <td style="padding:8px 0;color:#0F172A;font-weight:600;font-size:14px;">${tm}</td>
+        <td style="padding:10px 0;color:#94a3d1;font-size:14px;">Time</td>
+        <td style="padding:10px 0;color:#edf0f7;font-weight:600;font-size:14px;text-align:right;">${tm}</td>
       </tr>
       <tr>
-        <td style="padding:8px 0;color:#64748B;font-size:14px;">Flow Rate</td>
-        <td style="padding:8px 0;color:#0F172A;font-weight:600;font-size:14px;">${fr} LPM</td>
+        <td style="padding:10px 0;color:#94a3d1;font-size:14px;">Flow Rate</td>
+        <td style="padding:10px 0;color:#00ffd9;font-weight:600;font-size:14px;text-align:right;">${fr} LPM</td>
       </tr>
     </table>
 
-    <p style="color:#475569;font-size:13px;margin:20px 0 0 0;line-height:1.5;">
+    <p style="color:#b8c2e0;font-size:13px;margin:20px 0 0 0;line-height:1.5;">
       Open your HydroTrack dashboard to view the full alert history.
     </p>
 
-    <hr style="border:none;border-top:1px solid #E2E8F0;margin:28px 0 16px 0;"/>
+    <hr style="border:none;border-top:1px solid rgba(184,194,224,0.14);margin:28px 0 16px 0;"/>
 
-    <p style="color:#94A3B8;font-size:12px;margin:0;line-height:1.5;">
+    <p style="color:#7085c2;font-size:12px;margin:0;line-height:1.5;">
       You are receiving this because email notifications are enabled in your
       HydroTrack settings. You can turn them off on the Settings page.
     </p>
@@ -92,39 +82,32 @@ Open your HydroTrack dashboard to view the full alert history.
 `;
 }
 
-/* ============================================================
-   PASSWORD RESET EMAIL
-   ============================================================ */
-
-/* ============================================================
-   Email templates for HydroTrack PASSWORD RESET.
-   ============================================================ */
-
-/* Escape untrusted values before inserting into HTML. */
-
 export function buildPasswordResetHtml(resetUrl) {
   const url = esc(resetUrl);
   return `<!DOCTYPE html>
 <html>
-<body style="font-family:Inter,Arial,sans-serif;background:#F8FAFC;padding:24px;margin:0;">
-  <div style="max-width:560px;margin:0 auto;background:#FFFFFF;border-radius:16px;padding:32px;
-  box-shadow:0 4px 15px rgba(0,0,0,0.05);">
-    <h2 style="color:#0F172A;margin:0 0 12px 0;font-size:20px;">Reset your HydroTrack password</h2>
-    <p style="color:#475569;margin:0 0 20px 0;line-height:1.5;">
+<body style="font-family:Inter,Arial,sans-serif;background:#0b0e19;padding:24px;margin:0;color:#edf0f7;">
+  <div style="max-width:560px;margin:0 auto;background:#0f1424;border:1px solid rgba(184,194,224,0.18);
+              border-radius:16px;padding:32px;box-shadow:0 18px 38px -14px rgba(7,13,28,0.85);">
+    <p style="color:#33ffe0;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin:0 0 8px 0;">
+      HydroTrack Account Security
+    </p>
+    <h2 style="color:#edf0f7;margin:0 0 12px 0;font-size:20px;">Reset your HydroTrack password</h2>
+    <p style="color:#b8c2e0;margin:0 0 20px 0;line-height:1.5;">
       We received a request to reset the password for your account. Click the button below to choose a new one.
     </p>
     <p style="margin:24px 0;">
-      <a href="${url}" style="display:inline-block;background:#0EA5E9;color:#FFFFFF;text-decoration:none;
-      font-weight:600;padding:12px 24px;border-radius:12px;">
+      <a href="${url}" style="display:inline-block;background:#00ffd9;color:#00241e;text-decoration:none;
+      font-weight:700;padding:12px 24px;border-radius:12px;">
         Reset password
       </a>
     </p>
-    <p style="color:#64748B;font-size:13px;margin:0 0 8px 0;line-height:1.5;">
+    <p style="color:#94a3d1;font-size:13px;margin:0 0 8px 0;line-height:1.5;">
       Or paste this link into your browser:
     </p>
-    <p style="color:#0EA5E9;font-size:12px;word-break:break-all;margin:0 0 20px 0;">${url}</p>
-    <hr style="border:none;border-top:1px solid #E2E8F0;margin:24px 0 16px 0;"/>
-    <p style="color:#94A3B8;font-size:12px;margin:0;line-height:1.5;">
+    <p style="color:#33ffe0;font-size:12px;word-break:break-all;margin:0 0 20px 0;">${url}</p>
+    <hr style="border:none;border-top:1px solid rgba(184,194,224,0.14);margin:24px 0 16px 0;"/>
+    <p style="color:#7085c2;font-size:12px;margin:0;line-height:1.5;">
       This link can be used once and expires soon. If you didn't request this, you can safely ignore this email.
     </p>
   </div>

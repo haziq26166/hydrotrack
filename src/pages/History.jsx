@@ -19,16 +19,13 @@ import { SegmentedControl } from '@/components/ui/Form';
 import { DeviceCombobox } from '@/components/devices/DeviceCombobox';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip, Legend);
-
-/* Chart.js draws on <canvas>, so it can't inherit CSS — set the font here. */
 ChartJS.defaults.font.family = 'Geist, Inter, ui-sans-serif, system-ui, sans-serif';
 
-/* Palette (mirrors tailwind.config.js) */
-const BAR       = 'rgba(34, 191, 208, 0.28)';   /* teal, muted */
-const BAR_HOVER = 'rgba(34, 191, 208, 0.65)';   /* teal, hover */
-const BAR_NOW   = '#22BFD0';                    /* teal-400 — current day / month */
-const TICK      = '#646E7B';                    /* fg-subtle */
-const GRID      = 'rgba(255, 255, 255, 0.06)';  /* hairline */
+const BAR       = 'rgba(71, 184, 182, 0.34)';   /* tropical-teal-500 muted */
+const BAR_HOVER = 'rgba(51, 255, 224, 0.65)';   /* neon-ice-400 hover */
+const BAR_NOW   = '#00ffd9';                    /* neon-ice-500 current day/month */
+const TICK      = '#94a3d1';                    /* space-indigo-300 */
+const GRID      = 'rgba(184, 194, 224, 0.10)';  /* space-indigo-200 hairline */
 
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
@@ -37,10 +34,9 @@ export default function History() {
   const { devices } = useDevices(user.uid);
   const { defaultId } = useDefaultDevice(user.uid);
 
-  const [deviceFilter, setDeviceFilter]       = useState(null);   /* null = not chosen yet */
-  const [viewMode, setViewMode]               = useState('daily');
+  const [deviceFilter, setDeviceFilter] = useState(null);
+  const [viewMode, setViewMode]         = useState('daily');
 
-  /* Opens on the default device; the user can switch to any device or "All devices". */
   const activeFilter =
     deviceFilter && (deviceFilter === 'ALL' || devices[deviceFilter])
       ? deviceFilter
@@ -131,11 +127,11 @@ export default function History() {
     plugins: {
       legend: { display: false },
       tooltip: {
-        backgroundColor: 'rgba(20, 23, 27, 0.96)',
-        borderColor: 'rgba(255, 255, 255, 0.14)',
+        backgroundColor: 'rgba(15, 20, 36, 0.96)',
+        borderColor: 'rgba(184, 194, 224, 0.22)',
         borderWidth: 1,
-        titleColor: '#ECEFF3',
-        bodyColor: '#B7C0CB',
+        titleColor: '#edf0f7',
+        bodyColor: '#dbe0f0',
         padding: 8,
         cornerRadius: 4,
         displayColors: false,
@@ -171,9 +167,6 @@ export default function History() {
     <>
       <TopBar title="Usage History" icon={FaChartColumn} subtitle={`${title} · ${scopeLabel}`} />
 
-      {/* ============================================================
-          TOOLBAR — device search on top, time range one level below
-          ============================================================ */}
       <div className="mb-3 space-y-2">
         <DeviceCombobox
           label="Search and filter by device"
@@ -194,9 +187,6 @@ export default function History() {
         />
       </div>
 
-      {/* ============================================================
-          STAT ROW
-          ============================================================ */}
       <div className="mb-3 grid grid-cols-1 gap-3 md:grid-cols-3">
         <StatTile
           Icon={FaDroplet}
@@ -224,9 +214,6 @@ export default function History() {
         />
       </div>
 
-      {/* ============================================================
-          CHART
-          ============================================================ */}
       <Card padded="md">
         <div className="mb-3 flex items-center justify-between gap-3">
           <div className="min-w-0">

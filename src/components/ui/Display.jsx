@@ -1,31 +1,10 @@
-/**
- * Display components
- *
- * AnimatedNumber, StatTile (KPI card), StatusChip/StatusDot, StepProgress (wizard steps), WaterFill (water gauge).
- */
-
 import { useEffect, useRef, useState } from 'react';
 import { FaCheck } from 'react-icons/fa6';
 import { Card } from '@/components/ui/Primitives';
 import { prefersReducedMotion } from '@/hooks/useMediaQuery';
 
-/* ============================================================
-   AnimatedNumber
-   ============================================================ */
-
 const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
-/**
- * Count-up number. Counts from 0 on first render, then tweens smoothly
- * from the currently displayed value whenever `value` changes (ideal for
- * live sensor data). Jumps straight to the value when the user prefers
- * reduced motion.
- *
- *   value      number | null | undefined  → falls back to `fallback`
- *   decimals   fixed decimal places
- *   duration   tween length in ms
- *   prefix / suffix   plain text around the number
- */
 export function AnimatedNumber({
   value,
   decimals = 0,
@@ -86,21 +65,6 @@ export function AnimatedNumber({
   );
 }
 
-/* ============================================================
-   StatTile
-   ============================================================ */
-
-/**
- * Compact metric tile used on the Dashboard and History pages.
- *
- *   Icon       react-icons component
- *   label      small uppercase caption
- *   value      number (animated) — ignored when `children` is given
- *   unit       text after the number
- *   decimals   decimals shown for `value`
- *   sub        small caption under the value
- *   children   custom content in place of the number (e.g. a status chip)
- */
 export function StatTile({
   Icon,
   label,
@@ -115,7 +79,7 @@ export function StatTile({
     <Card padded="md" className={`flex flex-col ${className}`}>
       <div className="flex items-center gap-2">
         {Icon && (
-          <span className="grid h-6 w-6 shrink-0 place-items-center rounded bg-teal-soft text-teal-400">
+          <span className="grid h-6 w-6 shrink-0 place-items-center rounded bg-teal-soft text-neon-ice-400">
             <Icon size={11} />
           </span>
         )}
@@ -141,30 +105,14 @@ export function StatTile({
   );
 }
 
-/* ============================================================
-   StatusChip
-   ============================================================ */
-
-/* ============================================================
-   STATUS MODEL — shared across the whole app
-   ok      normal flow            (sea green)
-   warn    attention needed       (sand)
-   leak    leak detected          (dusty coral)
-   offline device not reporting   (cool fog gray)
-   info    neutral / informative  (aqua)
-   ============================================================ */
 const STATUS = {
-  ok:      { chip: 'chip-ok',      dot: 'bg-ok',   label: 'Normal' },
-  warn:    { chip: 'chip-warn',    dot: 'bg-warn',  label: 'Warning' },
-  leak:    { chip: 'chip-leak',    dot: 'bg-leak', label: 'Leak detected' },
-  offline: { chip: 'chip-offline', dot: 'bg-off',   label: 'Offline' },
-  info:    { chip: 'chip-info',    dot: 'bg-teal-400',  label: 'Info' },
+  ok:      { chip: 'chip-ok',      dot: 'bg-ok',         label: 'Normal' },
+  warn:    { chip: 'chip-warn',    dot: 'bg-warn',       label: 'Warning' },
+  leak:    { chip: 'chip-leak',    dot: 'bg-leak',       label: 'Leak detected' },
+  offline: { chip: 'chip-offline', dot: 'bg-off',        label: 'Offline' },
+  info:    { chip: 'chip-info',    dot: 'bg-neon-ice-400', label: 'Info' },
 };
 
-/**
- * Small status dot, optionally pulsing.
- * Used inside StatusChip and for the Dashboard nav-item leak indicator.
- */
 export function StatusDot({ status = 'ok', pulse = false, className = '' }) {
   const { dot } = STATUS[status] ?? STATUS.ok;
   return (
@@ -177,13 +125,6 @@ export function StatusDot({ status = 'ok', pulse = false, className = '' }) {
   );
 }
 
-/**
- * Pill-shaped status badge.
- *   status   ok | warn | leak | offline | info
- *   label    overrides the default text
- *   pulse    animate the dot (defaults to true for `leak`)
- *   dot      show the leading dot (default true)
- */
 export function StatusChip({
   status = 'ok',
   label,
@@ -203,16 +144,6 @@ export function StatusChip({
   );
 }
 
-/* ============================================================
-   StepProgress
-   ============================================================ */
-
-/**
- * Horizontal progress indicator for multi-step dialogs.
- *
- *   steps    array of short labels, e.g. ['Device ID', 'Name', 'Household']
- *   current  zero-based index of the active step
- */
 export function StepProgress({ steps, current }) {
   return (
     <ol className="flex items-center" aria-label="Progress">
@@ -231,9 +162,9 @@ export function StepProgress({ steps, current }) {
                 className={[
                   'grid h-8 w-8 place-items-center rounded-full text-xs font-bold transition-colors duration-200',
                   done
-                    ? 'bg-teal-500 text-white'
+                    ? 'bg-tropical-teal-500 text-tropical-teal-950'
                     : active
-                      ? 'bg-teal-500 text-white ring-4 ring-teal-400/30'
+                      ? 'bg-neon-ice-500 text-neon-ice-950 ring-4 ring-neon-ice-400/25'
                       : 'border border-line-strong bg-raised text-fg-subtle',
                 ].join(' ')}
               >
@@ -252,7 +183,7 @@ export function StepProgress({ steps, current }) {
               <span
                 aria-hidden="true"
                 className={`mx-2 mb-5 h-0.5 flex-1 rounded-full transition-colors duration-200 ${
-                  done ? 'bg-teal-500' : 'bg-fill-3'
+                  done ? 'bg-tropical-teal-500' : 'bg-fill-3'
                 }`}
               />
             )}
@@ -263,21 +194,14 @@ export function StepProgress({ steps, current }) {
   );
 }
 
-/* ============================================================
-   WaterFill
-   ============================================================ */
-
-/* One seamless wave period is 600 units; the SVG holds two (1200 wide)
-   and is shifted by -50% to loop without a visible seam. */
 const WAVE_PATH =
   'M0 20 C 100 0, 200 0, 300 20 S 500 40, 600 20 S 800 0, 900 20 S 1100 40, 1200 20 V40 H0 Z';
 
-/* Full class strings so Tailwind's JIT can see them. */
 const WATER_TONES = {
   water: {
-    body:  'from-teal-300/55 to-teal-500/70',
-    front: 'text-teal-300/60',
-    back:  'text-teal-200/35',
+    body:  'from-neon-ice-400/45 to-tropical-teal-500/65',
+    front: 'text-neon-ice-300/60',
+    back:  'text-tropical-teal-300/35',
   },
   ok: {
     body:  'from-ok-fg/45 to-ok/65',
@@ -301,15 +225,6 @@ const WATER_TONES = {
   },
 };
 
-/**
- * Animated water-level fill. Fills its parent's box (give it a size and
- * rounded corners via className) — the level rises with a smooth
- * transition and the surface gently waves.
- *
- *   level     0–100 (percent full)
- *   tone      water | ok | warn | leak | offline
- *   animated  set false to freeze the waves
- */
 export function WaterFill({ level = 0, tone = 'water', animated = true, className = '' }) {
   const raw = Number(level);
   const pct = Number.isFinite(raw) ? Math.max(0, Math.min(100, raw)) : 0;
@@ -327,7 +242,6 @@ export function WaterFill({ level = 0, tone = 'water', animated = true, classNam
       >
         {pct > 0 && (
           <>
-            {/* Back wave — slower, drifting the other way */}
             <svg
               aria-hidden="true"
               viewBox="0 0 1200 40"
@@ -337,7 +251,6 @@ export function WaterFill({ level = 0, tone = 'water', animated = true, classNam
               <path d={WAVE_PATH} />
             </svg>
 
-            {/* Front wave — sits flush on top of the body */}
             <svg
               aria-hidden="true"
               viewBox="0 0 1200 40"
@@ -355,28 +268,11 @@ export function WaterFill({ level = 0, tone = 'water', animated = true, classNam
   );
 }
 
-/* ============================================================
-   EmptyState
-   ============================================================ */
-
-/*
- * One component for every "nothing here yet" panel.
- *
- *   icon         react-icons component shown in the circle / tile
- *   title        heading
- *   description  one-line explanation
- *   action       optional button (e.g. "Add your first device")
- *   variant      brand   – big hero tile with action (first-time empty state)
- *                muted   – small grey icon (filters returned no results)
- *                success – green tick (nothing wrong to show)
- *   card         wrap in a Card (true) or render bare (false)
- *   iconSize     override the variant's default icon size
- */
 const EMPTY_VARIANTS = {
   brand: {
     padded: 'lg',
     wrap:   'py-14',
-    box:    'h-12 w-12 rounded-lg bg-teal-500 text-white',
+    box:    'h-12 w-12 rounded-lg bg-neon-ice-500 text-neon-ice-950',
     icon:   20,
     title:  'mt-4 text-base',
     text:   'mx-auto mt-1.5 max-w-sm text-[13px] leading-relaxed',
@@ -425,26 +321,14 @@ export function EmptyState({
   );
 }
 
-
-/* ============================================================
-   FlowPipe
-   ============================================================ */
-
 const PIPE_COLOR = {
-  water:   '#22BFD0',
+  water:   '#00ffd9',
   ok:      '#34C77B',
   warn:    '#E8A93B',
   leak:    '#EF5B52',
-  offline: '#6B7684',
+  offline: '#7a96b8',
 };
 
-/**
- * A thin pipe with dashes travelling along it. The faster the water
- * flows, the faster the dashes move; offline or zero flow freezes them.
- *
- *   flow   litres per minute
- *   tone   water | ok | warn | leak | offline
- */
 export function FlowPipe({ flow = 0, tone = 'water', className = '' }) {
   const lpm = Number(flow) || 0;
   const active = lpm > 0.05 && tone !== 'offline';
@@ -457,7 +341,7 @@ export function FlowPipe({ flow = 0, tone = 'water', className = '' }) {
       className={`block h-2 w-full ${className}`}
       preserveAspectRatio="none"
     >
-      <line x1="0" x2="100%" y1="4" y2="4" stroke={color} strokeOpacity="0.16" strokeWidth="2" strokeLinecap="round" />
+      <line x1="0" x2="100%" y1="4" y2="4" stroke={color} strokeOpacity="0.18" strokeWidth="2" strokeLinecap="round" />
       {active && (
         <line
           x1="0"

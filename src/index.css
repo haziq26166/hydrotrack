@@ -2,9 +2,73 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ============================================================
-   BASE — cool-leaning near-black canvas, restrained and airy
-   ============================================================ */
+:root {
+  /* Prussian Blue */
+  --color-prussian-blue-50: #ebeefa;
+  --color-prussian-blue-100: #d6def5;
+  --color-prussian-blue-200: #aebdea;
+  --color-prussian-blue-300: #859ce0;
+  --color-prussian-blue-400: #5d7bd5;
+  --color-prussian-blue-500: #345acb;
+  --color-prussian-blue-600: #2a48a2;
+  --color-prussian-blue-700: #1f367a;
+  --color-prussian-blue-800: #152451;
+  --color-prussian-blue-900: #0a1229;
+  --color-prussian-blue-950: #070d1c;
+
+  /* Space Indigo */
+  --color-space-indigo-50: #edf0f7;
+  --color-space-indigo-100: #dbe0f0;
+  --color-space-indigo-200: #b8c2e0;
+  --color-space-indigo-300: #94a3d1;
+  --color-space-indigo-400: #7085c2;
+  --color-space-indigo-500: #4d66b3;
+  --color-space-indigo-600: #3d528f;
+  --color-space-indigo-700: #2e3d6b;
+  --color-space-indigo-800: #1f2947;
+  --color-space-indigo-900: #0f1424;
+  --color-space-indigo-950: #0b0e19;
+
+  /* Dusk Blue */
+  --color-dusk-blue-50: #eef2f6;
+  --color-dusk-blue-100: #dee5ed;
+  --color-dusk-blue-200: #bdcadb;
+  --color-dusk-blue-300: #9cb0c9;
+  --color-dusk-blue-400: #7a96b8;
+  --color-dusk-blue-500: #597ca6;
+  --color-dusk-blue-600: #476385;
+  --color-dusk-blue-700: #364a63;
+  --color-dusk-blue-800: #243142;
+  --color-dusk-blue-900: #121921;
+  --color-dusk-blue-950: #0c1117;
+
+  /* Tropical Teal */
+  --color-tropical-teal-50: #edf8f8;
+  --color-tropical-teal-100: #daf1f0;
+  --color-tropical-teal-200: #b6e2e2;
+  --color-tropical-teal-300: #91d4d3;
+  --color-tropical-teal-400: #6cc6c4;
+  --color-tropical-teal-500: #47b8b6;
+  --color-tropical-teal-600: #399391;
+  --color-tropical-teal-700: #2b6e6d;
+  --color-tropical-teal-800: #1d4949;
+  --color-tropical-teal-900: #0e2524;
+  --color-tropical-teal-950: #0a1a19;
+
+  /* Neon Ice */
+  --color-neon-ice-50: #e5fffb;
+  --color-neon-ice-100: #ccfff7;
+  --color-neon-ice-200: #99fff0;
+  --color-neon-ice-300: #66ffe8;
+  --color-neon-ice-400: #33ffe0;
+  --color-neon-ice-500: #00ffd9;
+  --color-neon-ice-600: #00ccad;
+  --color-neon-ice-700: #009982;
+  --color-neon-ice-800: #006657;
+  --color-neon-ice-900: #00332b;
+  --color-neon-ice-950: #00241e;
+}
+
 @layer base {
   html, body, #root {
     @apply h-full;
@@ -12,7 +76,7 @@
 
   html {
     font-size: 16px;
-    background-color: #080B0F;
+    background-color: var(--color-space-indigo-950);
     color-scheme: dark;
     -webkit-text-size-adjust: 100%;
   }
@@ -30,36 +94,28 @@
   }
 
   ::selection {
-    background: rgba(34, 191, 208, 0.35);
-    color: #fff;
+    background: rgba(0, 255, 217, 0.25);
+    color: var(--color-neon-ice-50);
   }
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: #262B33 transparent;
+    scrollbar-color: var(--color-dusk-blue-800) transparent;
   }
   ::-webkit-scrollbar { width: 8px; height: 8px; }
   ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: #262B33; border-radius: 9999px; }
-  ::-webkit-scrollbar-thumb:hover { background: #3A424D; }
+  ::-webkit-scrollbar-thumb { background: var(--color-dusk-blue-800); border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-dusk-blue-700); }
 
-  /* Native controls (select popups, date pickers) follow the dark scheme */
-  select option { background-color: #171F2A; color: #ECEFF3; }
+  select option { background-color: var(--color-space-indigo-900); color: var(--color-space-indigo-50); }
   input:-webkit-autofill {
-    -webkit-text-fill-color: #ECEFF3;
-    -webkit-box-shadow: 0 0 0 1000px #171F2A inset;
-    caret-color: #ECEFF3;
+    -webkit-text-fill-color: var(--color-space-indigo-50);
+    -webkit-box-shadow: 0 0 0 1000px var(--color-space-indigo-900) inset;
+    caret-color: var(--color-space-indigo-50);
   }
 }
 
-/* ============================================================
-   COMPONENTS
-   ============================================================ */
 @layer components {
-
-  /* ---------- Panels ----------
-     Cool-leaning surface (#111720) over #080B0F canvas with a barely-there
-     cool gradient in the fill, neutral hairline border, and layered depth. */
   .panel,
   .panel-raised,
   .panel-quiet,
@@ -68,51 +124,49 @@
   .panel-leak,
   .panel-offline,
   .panel-info {
-    border: 1px solid rgba(255, 255, 255, 0.085);
-    background-color: #111720;
+    border: 1px solid rgba(184, 194, 224, 0.14);
+    background-color: var(--color-space-indigo-900);
     background-image: linear-gradient(
       180deg,
-      rgba(120, 175, 220, 0.045) 0%,
-      rgba(95, 150, 200, 0.015) 50%,
-      rgba(6, 10, 15, 0.14) 100%
+      rgba(112, 133, 194, 0.08) 0%,
+      rgba(31, 54, 122, 0.05) 55%,
+      rgba(11, 14, 25, 0.24) 100%
     );
     box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.075),
-      0 0 0 1px rgba(0, 0, 0, 0.45),
-      0 4px 12px -2px rgba(0, 0, 0, 0.55),
-      0 18px 38px -14px rgba(0, 0, 0, 0.78);
+      inset 0 1px 0 0 rgba(184, 194, 224, 0.12),
+      0 0 0 1px rgba(7, 13, 28, 0.65),
+      0 4px 12px -2px rgba(7, 13, 28, 0.7),
+      0 18px 38px -14px rgba(7, 13, 28, 0.85);
     transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
   }
 
   .panel:hover {
-    border-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(102, 255, 232, 0.24);
   }
 
   .panel-raised {
     @apply border-line-strong bg-raised shadow-e3;
-    background-color: rgba(23, 31, 42, 0.90);
+    background-color: rgba(15, 20, 36, 0.92);
     background-image: linear-gradient(
       180deg,
-      rgba(120, 175, 220, 0.05) 0%,
-      rgba(120, 175, 220, 0) 65%
+      rgba(52, 90, 203, 0.10) 0%,
+      rgba(11, 14, 25, 0.06) 65%
     );
     -webkit-backdrop-filter: blur(16px) saturate(140%);
     backdrop-filter: blur(16px) saturate(140%);
   }
   .panel-quiet   { background-color: transparent; background-image: none; box-shadow: none; @apply border-line; }
 
-  /* Status-tinted panels with a subtle cool undertone */
-  .panel-ok      { background-color: #0D1917; background-image: linear-gradient(180deg, rgba(110, 185, 210, 0.035), rgba(0, 0, 0, 0.10)); @apply border-ok-line; }
-  .panel-warn    { background-color: #181713; background-image: linear-gradient(180deg, rgba(115, 165, 210, 0.035), rgba(0, 0, 0, 0.10)); @apply border-warn-line; }
-  .panel-leak    { background-color: #1A1216; background-image: linear-gradient(180deg, rgba(120, 160, 215, 0.035), rgba(0, 0, 0, 0.12)); @apply border-leak-line; }
-  .panel-offline { background-color: #10151C; background-image: linear-gradient(180deg, rgba(120, 175, 220, 0.04), rgba(0, 0, 0, 0.10)); @apply border-off-line; }
-  .panel-info    { background-color: #0C181E; background-image: linear-gradient(180deg, rgba(120, 185, 225, 0.045), rgba(0, 0, 0, 0.10)); @apply border-teal-line; }
+  .panel-ok      { background-color: #0B1B1A; background-image: linear-gradient(180deg, rgba(0, 255, 217, 0.06), rgba(10, 26, 25, 0.16)); @apply border-ok-line; }
+  .panel-warn    { background-color: #1A1711; background-image: linear-gradient(180deg, rgba(232, 169, 59, 0.06), rgba(11, 14, 25, 0.14)); @apply border-warn-line; }
+  .panel-leak    { background-color: #1E1116; background-image: linear-gradient(180deg, rgba(239, 91, 82, 0.07), rgba(11, 14, 25, 0.16)); @apply border-leak-line; }
+  .panel-offline { background-color: var(--color-dusk-blue-950); background-image: linear-gradient(180deg, rgba(122, 150, 184, 0.06), rgba(11, 14, 25, 0.14)); @apply border-off-line; }
+  .panel-info    { background-color: var(--color-prussian-blue-950); background-image: linear-gradient(180deg, rgba(52, 90, 203, 0.12), rgba(7, 13, 28, 0.16)); @apply border-teal-line; }
 
-  /* ---------- Inputs ---------- */
   .field {
     @apply h-10 w-full rounded-md border border-line-strong bg-fill-1 px-3
            text-sm text-fg placeholder:text-fg-subtle
-           focus:border-teal-400 focus:bg-fill-2 focus:outline-none focus:ring-2 focus:ring-teal-400/20
+           focus:border-neon-ice-400 focus:bg-fill-2 focus:outline-none focus:ring-2 focus:ring-neon-ice-400/20
            disabled:cursor-not-allowed disabled:text-fg-subtle disabled:opacity-60
            transition-colors duration-150;
   }
@@ -120,7 +174,6 @@
     @apply pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-fg-subtle;
   }
 
-  /* ---------- Buttons ---------- */
   .btn-primary,
   .btn-outline,
   .btn-google,
@@ -130,20 +183,20 @@
   .btn-danger {
     @apply inline-flex h-10 select-none items-center justify-center gap-2 whitespace-nowrap rounded-md px-4
            text-sm font-medium transition-[background-color,border-color,color,box-shadow] duration-150
-           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300/50 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-ice-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas
            disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-primary {
-    @apply bg-teal-400 font-semibold text-[#04181B];
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12) inset, 0 8px 24px -12px rgba(34, 191, 208, 0.7);
+    @apply bg-neon-ice-500 font-semibold text-neon-ice-950;
+    box-shadow: 0 0 0 1px rgba(229, 255, 251, 0.25) inset, 0 8px 24px -10px rgba(0, 255, 217, 0.55);
   }
-  .btn-primary:hover:not(:disabled) { @apply bg-teal-300; }
+  .btn-primary:hover:not(:disabled) { @apply bg-neon-ice-400; }
 
   .btn-outline {
     @apply border border-line-strong text-fg;
   }
-  .btn-outline:hover:not(:disabled) { @apply bg-fill-2; }
+  .btn-outline:hover:not(:disabled) { @apply border-tropical-teal-500/50 bg-fill-2; }
 
   .btn-secondary,
   .btn-google {
@@ -157,29 +210,27 @@
   .btn-ghost:hover:not(:disabled) { @apply bg-fill-2 text-fg; }
 
   .btn-soft {
-    @apply border border-teal-line bg-teal-soft text-teal-200;
+    @apply border border-teal-line bg-teal-soft text-tropical-teal-200;
   }
-  .btn-soft:hover:not(:disabled) { background-color: rgba(34, 191, 208, 0.18); }
+  .btn-soft:hover:not(:disabled) { background-color: rgba(71, 184, 182, 0.22); }
 
   .btn-danger {
     @apply bg-leak font-semibold text-white;
   }
   .btn-danger:hover:not(:disabled) { background-color: #F27067; }
 
-  /* ---------- Navigation item (sidebar / drawer) ---------- */
   .nav-item {
     @apply relative flex h-9 items-center gap-3 rounded-md px-2.5 text-sm font-medium text-fg-muted
            transition-colors duration-150;
   }
   .nav-item:hover { @apply bg-fill-2 text-fg; }
-  .nav-item.active { @apply bg-fill-2 text-fg; }
-  .nav-item.active > svg:first-child { @apply text-teal-300; }
+  .nav-item.active { @apply bg-fill-2 text-neon-ice-200; }
+  .nav-item.active > svg:first-child { @apply text-neon-ice-400; }
   .nav-item.active::before {
     content: '';
-    @apply absolute -left-2 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-teal-400;
+    @apply absolute -left-2 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-neon-ice-400;
   }
 
-  /* ---------- Status chips ---------- */
   .chip {
     @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2 py-0.5
            text-[11px] font-medium leading-4;
@@ -188,9 +239,8 @@
   .chip-warn    { @apply border-warn-line bg-warn-soft text-warn-fg; }
   .chip-leak    { @apply border-leak-line bg-leak-soft text-leak-fg; }
   .chip-offline { @apply border-off-line  bg-off-soft  text-off-fg; }
-  .chip-info    { @apply border-teal-line bg-teal-soft text-teal-200; }
+  .chip-info    { @apply border-teal-line bg-teal-soft text-tropical-teal-200; }
 
-  /* ---------- Typographic helpers ---------- */
   .kpi-label {
     @apply text-xs font-medium uppercase tracking-wider text-fg-subtle;
   }
@@ -204,62 +254,54 @@
     @apply text-sm font-semibold text-fg;
   }
 
-  /* ---------- Table & list rows ----------
-     Zebra striping, written with :where() so it adds no specificity: status
-     tints (bg-leak-soft …) and hover states still win over it. */
   :where(tbody) > :where(tr):nth-child(even),
   :where(ul.divide-y) > :where(li):nth-child(even) {
-    background-color: rgba(148, 184, 218, 0.03);
+    background-color: rgba(112, 133, 194, 0.045);
   }
 
-  /* ---------- Table header cell ---------- */
   .th {
     @apply px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-fg-subtle;
   }
 
-  /* ---------- Skeleton shimmer ---------- */
   .skeleton {
     @apply rounded-md animate-shimmer;
-    background-image: linear-gradient(90deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.10) 50%, rgba(255,255,255,0.04) 100%);
+    background-image: linear-gradient(90deg, rgba(184,194,224,0.04) 0%, rgba(102,255,232,0.10) 50%, rgba(184,194,224,0.04) 100%);
     background-size: 200% 100%;
   }
 
-  /* ---------- Landing-page atmosphere ---------- */
-  /* One soft teal light, drifting very slowly behind the hero. */
   .hero-glow {
     @apply pointer-events-none absolute left-1/2 top-0 -z-10 h-[38rem] w-[70rem] max-w-none animate-glow-drift;
     margin-left: -35rem;
     background:
-      radial-gradient(closest-side, rgba(34, 191, 208, 0.20), transparent 70%),
-      radial-gradient(closest-side at 70% 40%, rgba(15, 163, 181, 0.12), transparent 70%);
-    filter: blur(20px);
+      radial-gradient(closest-side, rgba(0, 255, 217, 0.16), transparent 70%),
+      radial-gradient(closest-side at 70% 40%, rgba(52, 90, 203, 0.24), transparent 70%);
+    filter: blur(22px);
   }
-  /* Faint engineering grid that fades out toward the edges */
+
   .grid-fade {
     background-image:
-      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      linear-gradient(rgba(184,194,224,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(184,194,224,0.05) 1px, transparent 1px);
     background-size: 56px 56px;
     -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 30%, #000 30%, transparent 78%);
     mask-image: radial-gradient(ellipse 60% 55% at 50% 30%, #000 30%, transparent 78%);
   }
+
   .text-gradient {
-    background-image: linear-gradient(180deg, #FFFFFF 0%, #9FB0C0 100%);
+    background-image: linear-gradient(180deg, #edf0f7 0%, #94a3d1 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
+
   .text-gradient-teal {
-    background-image: linear-gradient(90deg, #8DE8F0 0%, #22BFD0 55%, #0FA3B5 100%);
+    background-image: linear-gradient(90deg, #99fff0 0%, #33ffe0 52%, #47b8b6 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 }
 
-/* ============================================================
-   UTILITIES
-   ============================================================ */
 @layer utilities {
   .no-scrollbar {
     -ms-overflow-style: none;
@@ -288,7 +330,6 @@
     @apply animate-fade-in-up;
   }
 
-  /* Scroll-reveal: add `data-reveal`; Reveal.jsx toggles `.is-visible`. */
   [data-reveal] {
     opacity: 0;
     transform: translateY(24px);
@@ -301,17 +342,11 @@
   }
 }
 
-/* A card that holds a focused control (e.g. an open dropdown) is lifted
-   above its neighbours. */
 :is(.panel, .panel-raised, .panel-quiet, .panel-ok, .panel-warn, .panel-leak, .panel-offline, .panel-info):focus-within {
   position: relative;
   z-index: 20;
 }
 
-/* ============================================================
-   SOFT CORNERS
-   A gentle squircle where `corner-shape` is supported (Chromium 139+).
-   ============================================================ */
 @supports (corner-shape: superellipse(1.4)) {
   .rounded-lg,
   .rounded-xl,
@@ -322,12 +357,9 @@
   }
 }
 
-/* ============================================================
-   ACCESSIBILITY
-   ============================================================ */
 @media (prefers-reduced-transparency: reduce) {
   .panel-raised {
-    background-color: #171F2A;
+    background-color: var(--color-space-indigo-900);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
