@@ -5,7 +5,6 @@ import {
   gaugeLevel,
   lastSeenLabel,
   WATER_TONE,
-  FLOW_FULL_SCALE_LPM,
 } from '@/lib/device';
 
 /**
@@ -60,7 +59,6 @@ export function LiveFlowCard({ device, className = '' }) {
             tone={WATER_TONE[device.status]}
             className="min-h-[8.5rem] w-24 flex-1 rounded-md border border-line-strong bg-fill-1"
           />
-          <p className="text-[11px] text-fg-subtle">0 – {FLOW_FULL_SCALE_LPM} LPM</p>
         </div>
       </div>
 
