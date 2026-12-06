@@ -152,11 +152,17 @@ export default function Dashboard() {
 
             <StatTile
               Icon={FaDroplet}
-              label="Today's usage"
+              label={selected.usageIsToday || selected.loading ? "Today's usage" : 'Last recorded usage'}
               value={selected.usage}
               decimals={1}
               unit="L"
-              sub="Since midnight"
+              sub={
+                selected.loading || selected.usageIsToday
+                  ? 'Since midnight'
+                  : selected.usageDate
+                    ? `As of ${selected.usageDate} · device offline`
+                    : 'No reading yet'
+              }
             />
             <StatTile
               Icon={FaCalendarWeek}

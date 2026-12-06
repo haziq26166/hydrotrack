@@ -110,7 +110,7 @@ function Bar({ tone, Icon, title, message, onDismiss, pulse = false, showAlertsL
       </span>
 
       <div className="min-w-0 flex-1">
-        <p className={`text-[13px] font-semibold ${t.title}`}>{title}</p>
+        <p className={`text-[14px] font-semibold ${t.title}`}>{title}</p>
         <p className={`text-xs leading-relaxed ${t.text}`}>{message}</p>
       </div>
 

@@ -13,10 +13,10 @@ function Row({ label, hint, action, children }) {
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
       <div className="w-36 shrink-0">
-        <p className="text-[13px] font-semibold text-fg">{label}</p>
-        {hint && <p className="mt-0.5 text-[11px] text-fg-subtle">{hint}</p>}
+        <p className="text-[14px] font-semibold text-fg">{label}</p>
+        {hint && <p className="mt-0.5 text-[12px] text-fg-subtle">{hint}</p>}
       </div>
-      <div className="min-w-0 flex-1 text-[13px] text-fg-2">{children}</div>
+      <div className="min-w-0 flex-1 text-[14px] text-fg-2">{children}</div>
       {action && <div className="shrink-0">{action}</div>}
     </div>
   );
@@ -47,7 +47,7 @@ export default function Profile() {
 
           <div className="min-w-0 flex-1">
             <h2 className="truncate text-base font-semibold text-fg">{shownName}</h2>
-            <p className="truncate text-[13px] text-fg-muted">{user?.email}</p>
+            <p className="truncate text-[14px] text-fg-muted">{user?.email}</p>
             <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
               <StatusChip status="ok" label="Active" pulse />
               {isGoogle && (

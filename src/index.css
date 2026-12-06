@@ -233,7 +233,7 @@
 
   .chip {
     @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2 py-0.5
-           text-[11px] font-medium leading-4;
+           text-[12px] font-medium leading-4;
   }
   .chip-ok      { @apply border-ok-line   bg-ok-soft   text-ok-fg; }
   .chip-warn    { @apply border-warn-line bg-warn-soft text-warn-fg; }

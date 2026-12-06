@@ -10,7 +10,7 @@ import {
   Legend,
 } from 'chart.js';
 import { useDeviceSubscriptions, useDevices, useDefaultDevice } from '@/hooks/useDevices';
-import { dateKeyFromParts, monthKeyPrefix } from '@/lib/format';
+import { dateKeyFromParts, monthKeyPrefix, myParts } from '@/lib/format';
 import { useAuth } from '@/context/AuthContext';
 import { TopBar } from '@/components/layout/Navigation';
 import { Card } from '@/components/ui/Primitives';
@@ -51,9 +51,8 @@ export default function History() {
   );
 
   const { labels, values, stats, title, subtitle, nowIndex } = useMemo(() => {
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = now.getMonth();
+    /* Malaysia calendar (UTC+8), independent of the browser's timezone */
+    const { year, month, day: today } = myParts();
     const ids = activeFilter === 'ALL' ? Object.keys(devices) : [activeFilter];
 
     const sumForDate = (dateStr) =>
@@ -63,13 +62,13 @@ export default function History() {
     let labels = [], values = [], nowIndex = -1;
 
     if (viewMode === 'daily') {
-      const days = new Date(year, month + 1, 0).getDate();
+      const days = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
       for (let d = 1; d <= days; d++) {
         const ds = dateKeyFromParts(year, month, d);
         labels.push(`${d}`);
         values.push(sumForDate(ds));
       }
-      nowIndex = now.getDate() - 1;
+      nowIndex = today - 1;
     } else {
       for (let m = 0; m < 12; m++) {
         const prefix = monthKeyPrefix(year, m);
@@ -92,7 +91,7 @@ export default function History() {
     const peak = values.length ? Math.max(...values) : 0;
 
     const title = viewMode === 'daily'
-      ? `${now.toLocaleString('default', { month: 'long' })} ${year}`
+      ? `${new Date(Date.UTC(year, month, 1)).toLocaleString('en-GB', { month: 'long', timeZone: 'UTC' })} ${year}`
       : `Year ${year}`;
     const subtitle = viewMode === 'daily'
       ? 'Daily consumption breakdown'
@@ -228,7 +227,7 @@ export default function History() {
             <span className="mx-auto grid h-10 w-10 place-items-center rounded-full bg-fill-2 text-fg-faint shadow-e1">
               <FaChartColumn size={16} />
             </span>
-            <p className="mt-2 text-[13px] font-semibold text-fg">No data for this period</p>
+            <p className="mt-2 text-[14px] font-semibold text-fg">No data for this period</p>
             <p className="mt-0.5 text-xs text-fg-muted">
               Data will appear once the sensor starts reporting.
             </p>

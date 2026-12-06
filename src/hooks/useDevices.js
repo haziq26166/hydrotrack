@@ -13,7 +13,8 @@
  */
 import { useEffect, useMemo, useState } from 'react';
 import { database, ref, onValue } from '@/services/firebase';
-import { getConnection, resolveStatus } from '@/lib/device';
+import { getConnection, resolveStatus, fromDeviceTime } from '@/lib/device';
+import { dateKeyMY, formatDateMY } from '@/lib/format';
 
 /* ============================================================
    GENERIC HELPER — one realtime listener per device
@@ -160,7 +161,9 @@ export function useDefaultDevice(uid) {
  *     rawStatus,                // NORMAL | ALERT | LEAK | …
  *     alertReason,              // 'High flow' | 'Water hammer' | … ('' when normal)
  *     status,                   // 'ok' | 'warn' | 'leak' | 'offline'
- *     flow, usage, peak }       // flow forced to 0 while offline (stale otherwise)
+ *     flow, usage, peak,        // flow forced to 0 while offline (stale otherwise)
+ *     usageDate,                // "5 Dec 2026" — the Malaysia day `usage` was recorded on
+ *     usageIsToday }            // false when `usage` is a leftover from an earlier day
  *
  * `summary` aggregates the fleet for the banner and KPI strip.
  */
@@ -191,6 +194,12 @@ export function useDeviceFleet(uid) {
       const isOnline = ready && conn.isOnline;
       const rawStatus = String(live?.leak_status ?? 'NORMAL').toUpperCase();
 
+      /* `todays_usage` only resets when the device itself rolls over at
+         midnight. While it is offline the last total stays in the database,
+         so check which Malaysia day the reading was actually taken on. */
+      const readAt = fromDeviceTime(live?.timestamp);
+      const usageIsToday = readAt > 0 && dateKeyMY(readAt) === dateKeyMY(t);
+
       return {
         id: d.id,
         name: d.name,
@@ -204,6 +213,8 @@ export function useDeviceFleet(uid) {
         status: resolveStatus(isOnline, rawStatus),
         flow: isOnline ? Number(live?.current_flow || 0) : 0,
         usage: Number(live?.todays_usage || 0),
+        usageDate: formatDateMY(readAt),
+        usageIsToday,
         peak: Number(live?.highest_flow_rate || 0),
       };
     });
@@ -219,7 +230,7 @@ export function useDeviceFleet(uid) {
       leakDevices: list.filter((d) => d.status === 'leak'),
       warnDevices: list.filter((d) => d.status === 'warn'),
       totalFlow: list.reduce((s, d) => s + d.flow, 0),
-      totalUsage: list.reduce((s, d) => s + d.usage, 0),
+      totalUsage: list.reduce((s, d) => s + (d.usageIsToday ? d.usage : 0), 0),
       connecting: list.some((d) => d.loading),
     };
   }, [list]);

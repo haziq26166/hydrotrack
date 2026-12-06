@@ -26,7 +26,39 @@ export function plural(n, singular, pluralForm = `${singular}s`) {
 export const dateKeyFromParts = (year, monthIndex, day) =>
   `${year}-${pad(monthIndex + 1)}-${pad(day)}`;
 
-export const dateKey = (d) => dateKeyFromParts(d.getFullYear(), d.getMonth(), d.getDate());
+/* ---- Malaysia time (UTC+8, no DST) ----
+   Every "which day is it?" decision uses Malaysia's calendar, whatever
+   timezone the viewer's browser happens to be set to — the firmware keys
+   its history records the same way. */
+export const MY_OFFSET_MS = 8 * 60 * 60 * 1000;
+
+/** Calendar parts of a real epoch-ms instant, as seen in Malaysia. */
+export function myParts(ts = Date.now()) {
+  const d = new Date(ts + MY_OFFSET_MS); // read with the getUTC* methods only
+  return {
+    year: d.getUTCFullYear(),
+    month: d.getUTCMonth(), // 0-based
+    day: d.getUTCDate(),
+    weekday: d.getUTCDay(),
+  };
+}
+
+/** "YYYY-MM-DD" of a real epoch-ms instant in Malaysia (empty when missing). */
+export function dateKeyMY(ts = Date.now()) {
+  if (!ts) return '';
+  const { year, month, day } = myParts(ts);
+  return dateKeyFromParts(year, month, day);
+}
+
+/** "5 Dec 2026" — a Malaysia calendar date for a real epoch-ms instant. */
+export function formatDateMY(ts) {
+  if (!ts) return '';
+  return new Date(ts).toLocaleDateString('en-GB', {
+    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kuala_Lumpur',
+  });
+}
+
+export const dateKey = (d) => dateKeyMY(d.getTime());
 
 /** "2026-03" — the prefix shared by every day key in that month. */
 export const monthKeyPrefix = (year, monthIndex) => `${year}-${pad(monthIndex + 1)}`;
@@ -35,7 +67,7 @@ export const monthKeyPrefix = (year, monthIndex) => `${year}-${pad(monthIndex + 
 export function formatDateTime(ts) {
   if (!ts) return '';
   try {
-    return new Date(ts).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+    return new Date(ts).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kuala_Lumpur' });
   } catch {
     return '';
   }

@@ -67,7 +67,7 @@ function AlertVisual() {
           }`}
         >
           <span className={`chip ${r.chip}`}>{r.label}</span>
-          <span className="font-mono text-[11px] text-fg-subtle">{r.note}</span>
+          <span className="font-mono text-[12px] text-fg-subtle">{r.note}</span>
         </div>
       ))}
     </div>
@@ -91,7 +91,7 @@ function BarsVisual() {
           />
         ))}
       </div>
-      <div className="mt-3 flex justify-between font-mono text-[11px] text-fg-subtle">
+      <div className="mt-3 flex justify-between font-mono text-[12px] text-fg-subtle">
         {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => <span key={d}>{d}</span>)}
       </div>
     </div>

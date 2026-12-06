@@ -144,7 +144,7 @@ export function DeviceCombobox({
           className="absolute left-0 right-0 z-30 mt-1 max-h-64 overflow-y-auto panel-raised rounded-md p-1"
         >
           {filtered.length === 0 ? (
-            <li className="px-2.5 py-2 text-[13px] text-fg-muted">
+            <li className="px-2.5 py-2 text-[14px] text-fg-muted">
               No devices match “{query.trim()}”.
             </li>
           ) : (
@@ -161,14 +161,14 @@ export function DeviceCombobox({
                   onMouseEnter={() => setActive(i)}
                   onMouseDown={(e) => { e.preventDefault(); choose(d); }}
                   className={[
-                    'flex cursor-pointer items-center justify-between gap-3 rounded px-2.5 py-1.5 text-[13px]',
+                    'flex cursor-pointer items-center justify-between gap-3 rounded px-2.5 py-1.5 text-[14px]',
                     isActive ? 'bg-teal-soft text-teal-300' : 'text-fg',
                     isSelected ? 'font-semibold' : 'font-medium',
                   ].join(' ')}
                 >
                   <span className="truncate">{d.name}</span>
                   {d.id !== 'ALL' && (
-                    <span className="shrink-0 font-mono text-[11px] text-fg-subtle">{d.id}</span>
+                    <span className="shrink-0 font-mono text-[12px] text-fg-subtle">{d.id}</span>
                   )}
                 </li>
               );

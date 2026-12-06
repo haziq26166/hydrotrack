@@ -32,7 +32,7 @@ export function LiveFlowCard({ device, className = '' }) {
         <div className="min-w-0">
           <p className="kpi-label">Live flow</p>
           <h2 className="mt-0.5 truncate text-sm font-semibold text-fg">{device.name}</h2>
-          <code className="font-mono text-[11px] text-fg-muted">{device.id}</code>
+          <code className="font-mono text-[12px] text-fg-muted">{device.id}</code>
         </div>
         <StatusChip status={info.chip} label={info.label} className="shrink-0" />
       </div>
@@ -60,7 +60,7 @@ export function LiveFlowCard({ device, className = '' }) {
             tone={WATER_TONE[device.status]}
             className="min-h-[8.5rem] w-24 flex-1 rounded-md border border-line-strong bg-fill-1"
           />
-          <p className="text-[10px] text-fg-subtle">0 – {FLOW_FULL_SCALE_LPM} LPM</p>
+          <p className="text-[11px] text-fg-subtle">0 – {FLOW_FULL_SCALE_LPM} LPM</p>
         </div>
       </div>
 

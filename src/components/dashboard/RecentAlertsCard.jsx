@@ -61,7 +61,7 @@ export function RecentAlertsCard({
           <span className="mx-auto grid h-9 w-9 place-items-center rounded-full bg-fill-2 text-ok-fg shadow-e1">
             <FaShieldHalved size={15} />
           </span>
-          <p className="mt-2 text-[13px] font-semibold text-fg">No recent alerts</p>
+          <p className="mt-2 text-[14px] font-semibold text-fg">No recent alerts</p>
           <p className="mt-0.5 text-xs text-fg-muted">This device is monitoring normally.</p>
         </div>
       ) : (
@@ -90,7 +90,7 @@ export function RecentAlertsCard({
                       {a.flowRate.toFixed(1)} LPM
                     </span>
                   </div>
-                  <p className="mt-0.5 font-mono text-[11px] text-fg-muted">{when}</p>
+                  <p className="mt-0.5 font-mono text-[12px] text-fg-muted">{when}</p>
                 </div>
 
                 <div className="shrink-0">

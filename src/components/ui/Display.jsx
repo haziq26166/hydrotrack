@@ -171,7 +171,7 @@ export function StepProgress({ steps, current }) {
                 {done ? <FaCheck size={11} /> : i + 1}
               </span>
               <span
-                className={`text-[11px] font-semibold ${
+                className={`text-[12px] font-semibold ${
                   active || done ? 'text-fg' : 'text-fg-subtle'
                 }`}
               >
@@ -275,7 +275,7 @@ const EMPTY_VARIANTS = {
     box:    'h-12 w-12 rounded-lg bg-neon-ice-500 text-neon-ice-950',
     icon:   20,
     title:  'mt-4 text-base',
-    text:   'mx-auto mt-1.5 max-w-sm text-[13px] leading-relaxed',
+    text:   'mx-auto mt-1.5 max-w-sm text-[14px] leading-relaxed',
   },
   muted: {
     padded: true,

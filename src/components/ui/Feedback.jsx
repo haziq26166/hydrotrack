@@ -98,7 +98,7 @@ export function Toast({ toast, onClose, duration = 3500 }) {
         ].join(' ')}
       >
         <Icon size={15} className={`shrink-0 ${icon}`} />
-        <span className="text-[13px] font-semibold">{toast.message}</span>
+        <span className="text-[14px] font-semibold">{toast.message}</span>
         <button
           onClick={onClose}
           aria-label="Dismiss notification"

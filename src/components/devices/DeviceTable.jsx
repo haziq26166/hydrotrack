@@ -16,7 +16,7 @@ export function DeviceTable({ devices, defaultId = null, renderActions }) {
     <>
       {/* ---------------- Tablet / desktop ---------------- */}
       <div className="hidden overflow-x-auto md:block">
-        <table className="w-full min-w-[760px] text-[13px]">
+        <table className="w-full min-w-[760px] text-[14px]">
           <thead className="border-b border-line-strong bg-fill-2">
             <tr>
               <th scope="col" className="th w-36">Status</th>
@@ -62,7 +62,10 @@ export function DeviceTable({ devices, defaultId = null, renderActions }) {
                   <td className={`px-3 text-right font-semibold tabular-nums ${offline ? 'text-fg-faint' : 'text-fg'}`}>
                     {d.flow.toFixed(1)}
                   </td>
-                  <td className="px-3 text-right font-semibold tabular-nums text-fg">
+                  <td
+                    className={`px-3 text-right font-semibold tabular-nums ${d.usageIsToday ? 'text-fg' : 'text-fg-faint'}`}
+                    title={d.usageIsToday || !d.usageDate ? undefined : `Last recorded on ${d.usageDate}`}
+                  >
                     {d.usage.toFixed(1)}
                   </td>
                   <td className="px-3 text-xs font-medium text-fg-muted">{lastSeenLabel(d)}</td>
@@ -99,11 +102,11 @@ export function DeviceTable({ devices, defaultId = null, renderActions }) {
                     <StatusDot status={info.chip === 'info' ? 'info' : d.status} pulse={d.status === 'leak'} />
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-[13px] font-semibold text-fg">
+                    <p className="truncate text-[14px] font-semibold text-fg">
                       {d.name}
                       {d.id === defaultId && <span className="chip chip-info ml-2">Default</span>}
                     </p>
-                    <code className="font-mono text-[11px] text-fg-muted">{d.id}</code>
+                    <code className="font-mono text-[12px] text-fg-muted">{d.id}</code>
                   </div>
                 </div>
                 <StatusChip status={info.chip} label={info.label} className="shrink-0" />
@@ -115,7 +118,7 @@ export function DeviceTable({ devices, defaultId = null, renderActions }) {
                     {d.flow.toFixed(1)}
                   </span>{' '}
                   LPM ·{' '}
-                  <span className="font-semibold tabular-nums text-fg">{d.usage.toFixed(1)}</span> L ·{' '}
+                  <span className={`font-semibold tabular-nums ${d.usageIsToday ? 'text-fg' : 'text-fg-faint'}`}>{d.usage.toFixed(1)}</span> L ·{' '}
                   {lastSeenLabel(d)}
                 </p>
                 {hasActions && <div className="flex items-center gap-1">{renderActions(d)}</div>}

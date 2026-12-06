@@ -124,6 +124,16 @@ export default {
         off:  { DEFAULT: '#7a96b8', fg: '#bdcadb', soft: 'rgba(122, 150, 184, 0.12)', line: 'rgba(122, 150, 184, 0.26)' },
       },
 
+      /* +1px on the small/body steps for readability (Tailwind defaults are 12/14/16/18/20/24) */
+      fontSize: {
+        xs:   ['0.8125rem', { lineHeight: '1.125rem' }], // 13px
+        sm:   ['0.9375rem', { lineHeight: '1.375rem' }], // 15px
+        base: ['1.0625rem', { lineHeight: '1.625rem' }], // 17px
+        lg:   ['1.1875rem', { lineHeight: '1.75rem' }],  // 19px
+        xl:   ['1.3125rem', { lineHeight: '1.75rem' }],  // 21px
+        '2xl':['1.5625rem', { lineHeight: '2rem' }],     // 25px
+      },
+
       fontFamily: {
         sans: ['Geist', 'Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
         mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],

@@ -135,7 +135,7 @@ export function Modal({
         {(title || description) && (
           <header className="border-b border-line px-5 pb-3 pt-4 pr-12">
             {title && (
-              <h2 id={titleId} className="text-[15px] font-semibold text-fg">
+              <h2 id={titleId} className="text-[16px] font-semibold text-fg">
                 {title}
               </h2>
             )}

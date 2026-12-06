@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { FaBell, FaMagnifyingGlass, FaCircleCheck, FaCheckDouble } from 'react-icons/fa6';
+import { FaBell, FaMagnifyingGlass, FaCircleCheck, FaChevronLeft, FaChevronRight } from 'react-icons/fa6';
 import { useAuth } from '@/context/AuthContext';
 import { useDevices } from '@/hooks/useDevices';
 import { useAlertAcknowledge, useAllAlerts } from '@/hooks/useAlerts';
@@ -11,9 +11,8 @@ import { getAlertTone, getAlertIcon } from '@/lib/alerts';
 import { EmptyState } from '@/components/ui/Display';
 import { FilterSelect, AckStatus, AckAction, Badge } from '@/components/alerts/AlertParts';
 
-/* Rows rendered before "Show more" — keeps long histories fast. */
-const PAGE_SIZE = 50;
-
+/* Rows-per-page choices (same as the Devices page). */
+const PAGE_SIZES = [10, 25, 50, 100];
 
 export default function Alerts() {
   const { user } = useAuth();
@@ -25,10 +24,11 @@ export default function Alerts() {
   const [statusFilter, setStatusFilter]     = useState('all');
   const [typeFilter, setTypeFilter]         = useState('all');
   const [sortBy, setSortBy]                 = useState('newest');
-  const [limit, setLimit]                   = useState(PAGE_SIZE);
+  const [page, setPage]                     = useState(1);
+  const [pageSize, setPageSize]             = useState(25);
 
   /* Back to the first page whenever the result set changes shape */
-  useEffect(() => { setLimit(PAGE_SIZE); }, [deviceFilter, statusFilter, typeFilter, sortBy]);
+  useEffect(() => { setPage(1); }, [deviceFilter, statusFilter, typeFilter, sortBy, pageSize]);
 
   /* A device that was unlinked can no longer be the active filter */
   const activeDevice = deviceFilter === 'ALL' || devices[deviceFilter] ? deviceFilter : 'ALL';
@@ -59,11 +59,10 @@ export default function Alerts() {
     unacknowledged: deviceFiltered.filter((a) => !a.acknowledged).length,
   }), [deviceFiltered]);
 
-  const shown = visible.slice(0, limit);
-
-  /* Everything in the current filtered view that still needs acknowledging
-     (not just the rows on the current page). */
-  const pendingInView = useMemo(() => visible.filter((a) => !a.acknowledged), [visible]);
+  const pageCount = Math.max(1, Math.ceil(visible.length / pageSize));
+  const safePage  = Math.min(page, pageCount);
+  const start     = (safePage - 1) * pageSize;
+  const shown     = visible.slice(start, start + pageSize);
 
   return (
     <>
@@ -122,17 +121,6 @@ export default function Alerts() {
               ['severity', 'Severity (high first)'],
             ]}
           />
-
-          <Button
-            variant="primary"
-            className="sm:ml-auto"
-            leftIcon={<FaCheckDouble size={11} />}
-            loading={ack.bulkPending}
-            disabled={pendingInView.length === 0}
-            onClick={() => ack.acknowledgeMany(pendingInView)}
-          >
-            {pendingInView.length > 0 ? `Acknowledge all (${pendingInView.length})` : 'Acknowledge all'}
-          </Button>
         </div>
       </div>
 
@@ -172,7 +160,7 @@ export default function Alerts() {
                   >
                     <div className="flex items-start justify-between gap-3">
                       <Badge tone={tone} Icon={Icon}>{a.type}</Badge>
-                      <p className="shrink-0 text-right font-mono text-[11px] leading-tight text-fg-muted">
+                      <p className="shrink-0 text-right font-mono text-[12px] leading-tight text-fg-muted">
                         {a.date || '—'}
                         <br />
                         {a.time || '—'}
@@ -180,8 +168,8 @@ export default function Alerts() {
                     </div>
                     <div className="mt-2 flex items-end justify-between gap-3">
                       <div className="min-w-0">
-                        <p className="truncate text-[13px] font-semibold text-fg">{a.deviceName}</p>
-                        <code className="font-mono text-[11px] text-fg-muted">{a.deviceId}</code>
+                        <p className="truncate text-[14px] font-semibold text-fg">{a.deviceName}</p>
+                        <code className="font-mono text-[12px] text-fg-muted">{a.deviceId}</code>
                       </div>
                       <p className="shrink-0 text-base font-bold tabular-nums text-fg">
                         {a.flowRate.toFixed(1)}
@@ -204,7 +192,7 @@ export default function Alerts() {
 
             {/* ---- Tablet / desktop: table ---- */}
             <div className="hidden overflow-x-auto md:block">
-              <table className="w-full text-[13px]">
+              <table className="w-full text-[14px]">
                 <thead className="border-b border-line-strong bg-fill-2">
                   <tr>
                     {['When', 'Alert', 'Flow rate', 'Device', 'Status'].map((h) => (
@@ -226,7 +214,7 @@ export default function Alerts() {
                       >
                         <td className="px-3 py-2 align-middle">
                           <p className="font-mono text-xs font-semibold text-fg-2">{a.date || '—'}</p>
-                          <p className="font-mono text-[11px] text-fg-subtle">{a.time || '—'}</p>
+                          <p className="font-mono text-[12px] text-fg-subtle">{a.time || '—'}</p>
                         </td>
                         <td className="px-3 py-2 align-middle">
                           <Badge tone={tone} Icon={Icon}>{a.type}</Badge>
@@ -239,7 +227,7 @@ export default function Alerts() {
                         </td>
                         <td className="px-3 py-2 align-middle">
                           <p className="font-semibold text-fg-2">{a.deviceName}</p>
-                          <code className="font-mono text-[11px] text-fg-muted">{a.deviceId}</code>
+                          <code className="font-mono text-[12px] text-fg-muted">{a.deviceId}</code>
                         </td>
                         <td className="px-3 py-2 align-middle">
                           <AckStatus alert={a} />
@@ -259,16 +247,56 @@ export default function Alerts() {
               </table>
             </div>
 
-            {visible.length > shown.length && (
-              <div className="flex flex-col items-center gap-2 border-t border-line-strong bg-fill-1 px-4 py-3">
-                <p className="text-xs text-fg-muted">
-                  Showing {shown.length} of {visible.length}
-                </p>
-                <Button variant="ghost" size="sm" onClick={() => setLimit((l) => l + PAGE_SIZE)}>
-                  Show more
-                </Button>
+            {/* ---- Pagination footer (same as the Devices page) ---- */}
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line-strong bg-fill-1 px-3 py-2 text-xs text-fg-muted">
+              <p>
+                Showing{' '}
+                <span className="font-semibold text-fg">
+                  {start + 1}–{Math.min(start + pageSize, visible.length)}
+                </span>{' '}
+                of <span className="font-semibold text-fg">{visible.length}</span>
+              </p>
+
+              <div className="flex items-center gap-3">
+                <label className="flex items-center gap-1.5">
+                  Rows
+                  <select
+                    value={pageSize}
+                    onChange={(e) => setPageSize(Number(e.target.value))}
+                    aria-label="Rows per page"
+                    className="h-7 rounded border border-line-strong bg-raised px-1.5 text-xs font-semibold text-fg-2 focus:outline-none focus:ring-2 focus:ring-teal-400/20"
+                  >
+                    {PAGE_SIZES.map((n) => <option key={n} value={n}>{n}</option>)}
+                  </select>
+                </label>
+
+                <div className="flex items-center gap-1">
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="!h-7 !w-7"
+                    aria-label="Previous page"
+                    disabled={safePage <= 1}
+                    onClick={() => setPage(safePage - 1)}
+                  >
+                    <FaChevronLeft size={10} />
+                  </Button>
+                  <span className="min-w-[4.5rem] text-center font-semibold tabular-nums text-fg-2">
+                    {safePage} / {pageCount}
+                  </span>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="!h-7 !w-7"
+                    aria-label="Next page"
+                    disabled={safePage >= pageCount}
+                    onClick={() => setPage(safePage + 1)}
+                  >
+                    <FaChevronRight size={10} />
+                  </Button>
+                </div>
               </div>
-            )}
+            </div>
           </>
         )}
       </Card>

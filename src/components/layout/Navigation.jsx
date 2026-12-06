@@ -129,7 +129,7 @@ export function SidebarContent({
           <FaDroplet size={14} />
         </span>
         {!collapsed && (
-          <span className="min-w-0 flex-1 truncate text-[15px] font-bold tracking-tight text-fg">
+          <span className="min-w-0 flex-1 truncate text-[16px] font-bold tracking-tight text-fg">
             HydroTrack
           </span>
         )}
@@ -166,7 +166,7 @@ export function SidebarContent({
             {collapsed ? (
               gi > 0 && <div className="mx-2 my-2 h-px bg-fill-3" />
             ) : (
-              <p className={`px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-wider text-fg-subtle ${gi === 0 ? 'pt-0' : 'pt-4'}`}>
+              <p className={`px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-fg-subtle ${gi === 0 ? 'pt-0' : 'pt-4'}`}>
                 {group.label}
               </p>
             )}
@@ -248,8 +248,8 @@ export function SidebarContent({
             </span>
 
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[13px] font-semibold text-fg">{displayName}</p>
-              <p className="truncate text-[11px] text-fg-muted">{email}</p>
+              <p className="truncate text-[14px] font-semibold text-fg">{displayName}</p>
+              <p className="truncate text-[12px] text-fg-muted">{email}</p>
             </div>
 
             <button
@@ -409,7 +409,7 @@ export function MobileNav({ onAddDevice, leak }) {
             <span className="grid h-7 w-7 place-items-center rounded-md bg-teal-400 text-[#04181B]">
               <FaDroplet size={12} />
             </span>
-            <span className="text-[15px] font-bold tracking-tight text-fg">HydroTrack</span>
+            <span className="text-[16px] font-bold tracking-tight text-fg">HydroTrack</span>
           </Link>
 
           <Link

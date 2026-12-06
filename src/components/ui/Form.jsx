@@ -57,7 +57,7 @@ export function FloatingInput({
         aria-invalid={error || undefined}
         className={[
           'peer h-11 w-full rounded-md border bg-fill-1',
-          'px-3 pt-4 pb-1 text-[13px] text-fg',
+          'px-3 pt-4 pb-1 text-[14px] text-fg',
           'outline-none transition-colors duration-150',
           'disabled:bg-fill-1 disabled:text-fg-muted disabled:cursor-not-allowed',
           'disabled:focus:ring-0 disabled:focus:border-line-strong',
@@ -79,15 +79,15 @@ export function FloatingInput({
         htmlFor={id}
         className={[
           'pointer-events-none absolute top-1/2 -translate-y-1/2',
-          'text-[13px] origin-left transition-all duration-150',
+          'text-[14px] origin-left transition-all duration-150',
           labelColor,
           Icon ? 'left-9' : 'left-3',
           'peer-focus:top-1.5 peer-focus:translate-y-0',
-          'peer-focus:text-[10px] peer-focus:font-semibold',
+          'peer-focus:text-[11px] peer-focus:font-semibold',
           !disabled && labelFocusColor,
           'peer-[:not(:placeholder-shown)]:top-1.5',
           'peer-[:not(:placeholder-shown)]:translate-y-0',
-          'peer-[:not(:placeholder-shown)]:text-[10px]',
+          'peer-[:not(:placeholder-shown)]:text-[11px]',
           'peer-[:not(:placeholder-shown)]:font-semibold',
         ].join(' ')}
       >

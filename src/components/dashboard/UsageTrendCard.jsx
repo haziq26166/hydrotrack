@@ -72,7 +72,7 @@ export function UsageTrendCard({ usage, deviceName, className = '' }) {
               className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1"
               title={`${d.label}: ${Math.round(d.total).toLocaleString()} L`}
             >
-              <span className="text-[10px] font-semibold tabular-nums text-fg-muted">
+              <span className="text-[11px] font-semibold tabular-nums text-fg-muted">
                 {d.total >= 1000 ? `${(d.total / 1000).toFixed(1)}k` : Math.round(d.total)}
               </span>
               <div className="flex w-full flex-1 items-end">
@@ -84,7 +84,7 @@ export function UsageTrendCard({ usage, deviceName, className = '' }) {
                   style={{ height: grown ? `${Math.max(4, (d.total / max) * 100)}%` : '0%' }}
                 />
               </div>
-              <span className={`text-[11px] font-medium ${d.isToday ? 'text-teal-300' : 'text-fg-subtle'}`}>
+              <span className={`text-[12px] font-medium ${d.isToday ? 'text-teal-300' : 'text-fg-subtle'}`}>
                 {d.label}
               </span>
             </div>
