@@ -240,6 +240,7 @@
   .chip-leak    { @apply border-leak-line bg-leak-soft text-leak-fg; }
   .chip-offline { @apply border-off-line  bg-off-soft  text-off-fg; }
   .chip-info    { @apply border-teal-line bg-teal-soft text-tropical-teal-200; }
+  .chip-night   { @apply border-night-line bg-night-soft text-night-fg; }
 
   .kpi-label {
     @apply text-xs font-medium uppercase tracking-wider text-fg-subtle;

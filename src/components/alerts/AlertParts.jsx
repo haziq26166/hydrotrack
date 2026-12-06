@@ -97,7 +97,7 @@ const BADGE_STYLES = {
   red:    'chip-leak',
   amber:  'chip-warn',
   violet: 'chip-info',
-  aqua:   'chip-info',
+  aqua:   'chip-night',
   slate:  'chip-offline',
 };
 

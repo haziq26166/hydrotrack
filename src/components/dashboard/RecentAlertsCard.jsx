@@ -8,7 +8,7 @@ const TONE = {
   red:    { bg: 'bg-leak-soft', fg: 'text-leak-fg', chip: 'chip-leak' },
   amber:  { bg: 'bg-warn-soft',  fg: 'text-warn-fg',  chip: 'chip-warn' },
   violet: { bg: 'bg-teal-soft', fg: 'text-teal-300', chip: 'chip-info' },
-  aqua:   { bg: 'bg-teal-400',  fg: 'text-teal-300',  chip: 'chip-info' },
+  aqua:   { bg: 'bg-night-soft', fg: 'text-night-fg', chip: 'chip-night' },
   slate:  { bg: 'bg-off-soft',   fg: 'text-off-fg',   chip: 'chip-offline' },
 };
 

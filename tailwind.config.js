@@ -122,6 +122,7 @@ export default {
         warn: { DEFAULT: '#E8A93B', fg: '#F4C46B', soft: 'rgba(232, 169, 59, 0.12)',  line: 'rgba(232, 169, 59, 0.34)' },
         leak: { DEFAULT: '#EF5B52', fg: '#FF8F86', soft: 'rgba(239, 91, 82, 0.14)',   line: 'rgba(239, 91, 82, 0.38)' },
         off:  { DEFAULT: '#7a96b8', fg: '#bdcadb', soft: 'rgba(122, 150, 184, 0.12)', line: 'rgba(122, 150, 184, 0.26)' },
+        night: { DEFAULT: '#859ce0', fg: '#aebdea', soft: 'rgba(133, 156, 224, 0.14)', line: 'rgba(133, 156, 224, 0.36)' },
       },
 
       /* +1px on the small/body steps for readability (Tailwind defaults are 12/14/16/18/20/24) */
