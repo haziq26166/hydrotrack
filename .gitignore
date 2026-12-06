@@ -1,5 +1,6 @@
 # Dependencies
 node_modules
+simulator
 
 # Build & Output
 dist
@@ -23,5 +24,3 @@ dispatcher/node_modules/
 dispatcher/.env
 dispatcher/dispatcher.log
 dispatcher/service-account.json
-dispatcher/test-admin.mjs
-dispatcher/test-smtp.mjs

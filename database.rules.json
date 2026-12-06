@@ -7,7 +7,7 @@
           ".write": "auth != null && ((!data.exists() && newData.val() === auth.uid) || (data.val() === auth.uid && !newData.exists()))"
         },
         "live_data": {
-          ".write": "auth != null && (auth.uid === 'FIRMWARE_UID' || auth.token.email === 'hydrotrack@gmail.com')"
+          ".write": "auth != null && (auth.uid === 'FIRMWARE_UID' || auth.token.email === 'support.hydrotrack@gmail.com')"
         },
         "settings": {
           ".write": "auth != null && auth.uid === newData.parent().child('claimed_by').val()",
