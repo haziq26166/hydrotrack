@@ -1,7 +1,7 @@
 /*
  * HydroTrack — ESP32 firmware
  * ============================================================================
- * Reads a YF-S201-style flow sensor, detects leaks locally, and syncs with
+ * Reads a YF-S401-style flow sensor, detects leaks locally, and syncs with
  * Firebase Realtime Database.
  *
  * HOW THIS FILE IS ORGANISED (top to bottom)

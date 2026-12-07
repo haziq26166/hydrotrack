@@ -22,8 +22,8 @@
         ".read": "auth != null && auth.uid === $uid",
         ".write": "auth != null && auth.uid === $uid",
         "devices": {
-          ".read": "auth != null && (auth.uid === $uid || auth.token.email === 'hydrotrack@gmail.com')",
-          ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'hydrotrack@gmail.com')"
+          ".read": "auth != null && (auth.uid === $uid || auth.token.email === 'support.hydrotrack@gmail.com')",
+          ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'support.hydrotrack@gmail.com')"
         }
       }
     }
