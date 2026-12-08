@@ -6,81 +6,42 @@ export default {
       screens: { xs: '420px' },
 
       colors: {
-        /* Light-mode ramps (50 = lightest ... 950 = darkest). Same names as before,
-           new values: navy / blue-grey / teal / aqua on a pale aqua canvas. */
-        'prussian-blue': {
-          50:  '#eef3fc', 100: '#dbe6f8', 200: '#b9cdf1', 300: '#8eaee6', 400: '#6a8fda',
-          500: '#4a72cb', 600: '#3a5aa8', 700: '#2e4684', 800: '#233462', 900: '#192446', 950: '#101830',
-        },
-        'space-indigo': {
-          50:  '#f2f6fa', 100: '#e3ecf3', 200: '#c8d8e5', 300: '#a3bbd0', 400: '#7b98b3',
-          500: '#587792', 600: '#42596f', 700: '#31465a', 800: '#21374a', 900: '#12304a', 950: '#0c2d48',
-        },
-        'dusk-blue': {
-          50:  '#f1f6f9', 100: '#e1ecf1', 200: '#c5d9e3', 300: '#a1bfcf', 400: '#7ea3b8',
-          500: '#5f869d', 600: '#4a6b80', 700: '#385266', 800: '#283c4d', 900: '#1b2b38', 950: '#111c26',
-        },
-        'tropical-teal': {
-          50:  '#edf8f8', 100: '#daf1f0', 200: '#b6e2e2', 300: '#8fd0d2', 400: '#5fb9bd',
-          500: '#3a9ea4', 600: '#2c8189', 700: '#25666d', 800: '#1e4c52', 900: '#173a3f', 950: '#0e2428',
-        },
-        'neon-ice': {
-          50:  '#e6fafb', 100: '#c9f2f5', 200: '#9ae6ec', 300: '#5fd3dc', 400: '#2bbac5',
-          500: '#0f9aa6', 600: '#0b7f8b', 700: '#0a6671', 800: '#0a4d57', 900: '#08363d', 950: '#052428',
-        },
+        /* Legacy ramp names kept so existing classes keep working; all remapped to
+           Apple-style neutrals + a single blue accent. */
+        'prussian-blue': { 50:'#f0f7ff',100:'#e0efff',200:'#b8dbff',300:'#85c0fa',400:'#47a0f5',500:'#0071e3',600:'#0066cc',700:'#0058b0',800:'#004a94',900:'#003a73',950:'#002a54' },
+        'space-indigo':  { 50:'#f5f5f7',100:'#ebebed',200:'#d2d2d7',300:'#b0b0b5',400:'#86868b',500:'#6e6e73',600:'#515154',700:'#424245',800:'#2d2d30',900:'#1d1d1f',950:'#000000' },
+        'dusk-blue':     { 50:'#f5f5f7',100:'#ebebed',200:'#d2d2d7',300:'#b0b0b5',400:'#86868b',500:'#6e6e73',600:'#515154',700:'#424245',800:'#2d2d30',900:'#1d1d1f',950:'#000000' },
+        'tropical-teal': { 50:'#f0f7ff',100:'#e0efff',200:'#b8dbff',300:'#85c0fa',400:'#47a0f5',500:'#0071e3',600:'#0066cc',700:'#0058b0',800:'#004a94',900:'#003a73',950:'#002a54' },
+        'neon-ice':      { 50:'#f0f7ff',100:'#e0efff',200:'#b8dbff',300:'#85c0fa',400:'#47a0f5',500:'#0071e3',600:'#0066cc',700:'#0058b0',800:'#004a94',900:'#003a73',950:'#002a54' },
 
-        /* Semantic surfaces: pale aqua canvas + translucent white glass */
-        canvas:  '#e6f4f7',
-        surface: 'rgba(255, 255, 255, 0.62)',
-        raised:  'rgba(255, 255, 255, 0.82)',
+        /* Surfaces: app canvas is Apple light grey, cards are solid white */
+        canvas:  '#f5f5f7',
+        surface: '#ffffff',
+        raised:  '#ffffff',
+        ink:     { DEFAULT: '#000000', 2: '#1d1d1f', 3: '#2d2d30' },   /* dark sections */
 
-        /* Foreground hierarchy (navy -> blue-grey) */
-        fg: {
-          DEFAULT: '#0c2d48',
-          2:       '#1d4560',
-          muted:   '#4d6b85',
-          subtle:  '#6e8aa1',
-          faint:   '#93a9bb',
-        },
+        /* Foreground hierarchy (all AA on white / #f5f5f7) */
+        fg: { DEFAULT: '#1d1d1f', 2: '#424245', muted: '#515154', subtle: '#6e6e73', faint: '#86868b' },
 
-        /* Hairline borders */
-        line: {
-          DEFAULT: 'rgba(40, 100, 125, 0.12)',
-          strong:  'rgba(40, 100, 125, 0.20)',
-        },
+        /* Hairlines (near-invisible on purpose) */
+        line: { DEFAULT: 'rgba(0, 0, 0, 0.08)', strong: 'rgba(0, 0, 0, 0.16)' },
 
-        /* Subtle fills (white glass on light backgrounds) */
-        fill: {
-          1: 'rgba(255, 255, 255, 0.55)',
-          2: 'rgba(255, 255, 255, 0.80)',
-          3: 'rgba(14, 110, 125, 0.12)',
-        },
+        /* Subtle fills */
+        fill: { 1: 'rgba(0, 0, 0, 0.03)', 2: 'rgba(0, 0, 0, 0.05)', 3: 'rgba(0, 0, 0, 0.08)' },
 
-        /* Primary brand alias. On a light theme the text shades (200-400) are the DARK
-           teals and 700-900 are the pale ones, so existing classes such as text-teal-300
-           (links), hover:text-teal-200 and bg-teal-700/70 (muted bars) keep working. */
+        /* Accent. Name kept as "teal" for compatibility. 300 = text-safe link blue (AA on white). */
         teal: {
-          50:  '#e9f8f9',
-          100: '#d0eef0',
-          200: '#0a5f6a',
-          300: '#0b7580',
-          400: '#0f929c',
-          500: '#0e8a94',
-          600: '#0b7f8b',
-          700: '#8ccdd2',
-          800: '#5fb3ba',
-          900: '#2f8f98',
-          DEFAULT: '#0f929c',
-          soft: 'rgba(15, 146, 156, 0.12)',
-          line: 'rgba(15, 146, 156, 0.30)',
+          50: '#f0f7ff', 100: '#e0efff', 200: '#0058b0', 300: '#0066cc', 400: '#0071e3', 500: '#0071e3', 600: '#0066cc',
+          700: '#a9d1fa', 800: '#7ab8f5', 900: '#47a0f5',
+          DEFAULT: '#0071e3', soft: 'rgba(0, 113, 227, 0.10)', line: 'rgba(0, 113, 227, 0.28)',
         },
 
-        /* Distinct semantic status palette (fg = readable text colour on light glass) */
-        ok:   { DEFAULT: '#22a06b', fg: '#13744a', soft: 'rgba(34, 160, 107, 0.12)',  line: 'rgba(34, 160, 107, 0.32)' },
-        warn: { DEFAULT: '#d98a14', fg: '#8a5a06', soft: 'rgba(225, 154, 30, 0.14)',  line: 'rgba(225, 154, 30, 0.38)' },
-        leak: { DEFAULT: '#e5534b', fg: '#b8332b', soft: 'rgba(229, 83, 75, 0.10)',   line: 'rgba(229, 83, 75, 0.34)' },
-        off:  { DEFAULT: '#7089a0', fg: '#4b667d', soft: 'rgba(125, 151, 173, 0.14)', line: 'rgba(125, 151, 173, 0.34)' },
-        night: { DEFAULT: '#6b86d6', fg: '#3f58ab', soft: 'rgba(107, 134, 214, 0.13)', line: 'rgba(107, 134, 214, 0.34)' },
+        /* Status palette (Apple system colours; fg = AA text colour on white) */
+        ok:    { DEFAULT: '#34c759', fg: '#1a7f37', soft: 'rgba(52, 199, 89, 0.12)',  line: 'rgba(52, 199, 89, 0.35)' },
+        warn:  { DEFAULT: '#ff9f0a', fg: '#9a5a00', soft: 'rgba(255, 159, 10, 0.13)', line: 'rgba(255, 159, 10, 0.40)' },
+        leak:  { DEFAULT: '#ff3b30', fg: '#d70015', soft: 'rgba(255, 59, 48, 0.09)',  line: 'rgba(255, 59, 48, 0.32)' },
+        off:   { DEFAULT: '#8e8e93', fg: '#636366', soft: 'rgba(142, 142, 147, 0.14)', line: 'rgba(142, 142, 147, 0.34)' },
+        night: { DEFAULT: '#5e5ce6', fg: '#4846c8', soft: 'rgba(94, 92, 230, 0.12)',  line: 'rgba(94, 92, 230, 0.32)' },
       },
 
       /* +1px on the small/body steps for readability (Tailwind defaults are 12/14/16/18/20/24) */
@@ -94,26 +55,21 @@ export default {
       },
 
       fontFamily: {
-        sans: ['Geist', 'Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
-        mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"Segoe UI"', 'Roboto', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['"SF Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
       },
 
       borderRadius: {
-        md: '8px',
-        lg: '14px',
-        xl: '12px',
-        '2xl': '18px',
-        '3xl': '24px',
-        '4xl': '32px',
+        md: '10px', lg: '14px', xl: '18px', '2xl': '22px', '3xl': '28px', '4xl': '36px',
       },
 
       boxShadow: {
-        e1: '0 1px 2px rgba(11, 95, 110, 0.10)',
-        e2: '0 8px 28px -10px rgba(11, 95, 110, 0.20)',
-        e3: '0 24px 60px -18px rgba(11, 95, 110, 0.30)',
-        teal: '0 0 0 1px rgba(15, 146, 156, 0.25), 0 10px 26px -10px rgba(11, 117, 128, 0.50)',
-        'teal-lg': '0 0 0 1px rgba(15, 146, 156, 0.35), 0 18px 44px -14px rgba(11, 117, 128, 0.55)',
-        leak: '0 0 0 1px rgba(229, 83, 75, 0.35), 0 10px 36px -12px rgba(229, 83, 75, 0.40)',
+        e1: '0 1px 2px rgba(0, 0, 0, 0.06)',
+        e2: '0 4px 16px rgba(0, 0, 0, 0.08)',
+        e3: '0 12px 40px rgba(0, 0, 0, 0.14)',
+        teal: '0 1px 2px rgba(0, 0, 0, 0.10)',
+        'teal-lg': '0 4px 16px rgba(0, 0, 0, 0.12)',
+        leak: '0 0 0 1px rgba(255, 59, 48, 0.35)',
       },
 
       transitionTimingFunction: { 'out-expo': 'cubic-bezier(0.16, 1, 0.3, 1)' },
@@ -124,8 +80,8 @@ export default {
           '50%':      { boxShadow: '0 0 0 6px rgba(239, 91, 82, 0)' },
         },
         'leak-glow': {
-          '0%, 100%': { boxShadow: '0 0 0 1px rgba(239, 91, 82, 0.30), 0 10px 36px -14px rgba(239, 91, 82, 0.30)' },
-          '50%':      { boxShadow: '0 0 0 1px rgba(239, 91, 82, 0.55), 0 10px 44px -10px rgba(239, 91, 82, 0.55)' },
+          '0%, 100%': { boxShadow: '0 0 0 1px rgba(255, 59, 48, 0.30)' },
+          '50%':      { boxShadow: '0 0 0 1px rgba(255, 59, 48, 0.60)' },
         },
         'fade-in':      { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
         'fade-in-up':   { '0%': { opacity: '0', transform: 'translateY(8px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },

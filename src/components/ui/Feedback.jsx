@@ -93,7 +93,7 @@ export function Toast({ toast, onClose, duration = 3500 }) {
         aria-live={toast.type === 'error' ? 'assertive' : 'polite'}
         className={[
           'pointer-events-auto flex max-w-md items-center gap-2.5 rounded-lg border px-3 py-2.5',
-          'shadow-e3 backdrop-blur-xl backdrop-saturate-150 animate-toast-in',
+          'shadow-e3 animate-toast-in',
           cls,
         ].join(' ')}
       >
@@ -143,7 +143,7 @@ export function Spinner({ fullscreen = false, size = 'md', label = 'Loading' }) 
   if (!fullscreen) return ring;
 
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-[#0c2d48]/30 backdrop-blur-sm animate-fade-in">
+    <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 animate-fade-in">
       {ring}
     </div>
   );

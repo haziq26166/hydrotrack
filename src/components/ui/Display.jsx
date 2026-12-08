@@ -322,11 +322,11 @@ export function EmptyState({
 }
 
 const PIPE_COLOR = {
-  water:   '#0f929c',
-  ok:      '#34C77B',
-  warn:    '#E8A93B',
-  leak:    '#EF5B52',
-  offline: '#7a96b8',
+  water:   '#0071e3',
+  ok:      '#34c759',
+  warn:    '#ff9f0a',
+  leak:    '#ff3b30',
+  offline: '#8e8e93',
 };
 
 export function FlowPipe({ flow = 0, tone = 'water', className = '' }) {

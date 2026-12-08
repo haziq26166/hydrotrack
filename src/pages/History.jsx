@@ -21,11 +21,11 @@ import { DeviceCombobox } from '@/components/devices/DeviceCombobox';
 ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip, Legend);
 ChartJS.defaults.font.family = 'Geist, Inter, ui-sans-serif, system-ui, sans-serif';
 
-const BAR       = 'rgba(15, 146, 156, 0.30)';   /* teal, muted */
-const BAR_HOVER = 'rgba(15, 146, 156, 0.60)';   /* teal, hover */
-const BAR_NOW   = '#0b7480';                    /* deep teal: current day/month */
-const TICK      = '#6e8aa1';                    /* blue-grey */
-const GRID      = 'rgba(12, 45, 72, 0.07)';     /* navy hairline */
+const BAR       = 'rgba(0, 113, 227, 0.30)';   /* teal, muted */
+const BAR_HOVER = 'rgba(0, 113, 227, 0.60)';   /* teal, hover */
+const BAR_NOW   = '#0071e3';                    /* deep teal: current day/month */
+const TICK      = '#6e6e73';                    /* blue-grey */
+const GRID      = 'rgba(0, 0, 0, 0.06)';     /* navy hairline */
 
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
@@ -127,10 +127,10 @@ export default function History() {
       legend: { display: false },
       tooltip: {
         backgroundColor: 'rgba(255, 255, 255, 0.96)',
-        borderColor: 'rgba(12, 45, 72, 0.12)',
+        borderColor: 'rgba(0, 0, 0, 0.08)',
         borderWidth: 1,
-        titleColor: '#0c2d48',
-        bodyColor: '#31465a',
+        titleColor: '#1d1d1f',
+        bodyColor: '#424245',
         padding: 8,
         cornerRadius: 4,
         displayColors: false,

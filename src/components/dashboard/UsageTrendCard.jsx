@@ -79,7 +79,7 @@ export function UsageTrendCard({ usage, deviceName, className = '' }) {
                 <div
                   className={[
                     'w-full rounded-t-sm transition-[height] duration-700 ease-out',
-                    d.isToday ? 'bg-teal-400 shadow-[0_0_18px_-2px_rgba(34,191,208,0.55)]' : 'bg-teal-700/70',
+                    d.isToday ? 'bg-teal-400' : 'bg-teal-700',
                   ].join(' ')}
                   style={{ height: grown ? `${Math.max(4, (d.total / max) * 100)}%` : '0%' }}
                 />

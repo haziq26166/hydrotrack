@@ -34,10 +34,10 @@ export function HeroPreview() {
   return (
     <div
       aria-hidden="true"
-      className="relative overflow-hidden rounded-3xl border border-line-strong bg-surface shadow-e3"
+      className="relative overflow-hidden rounded-3xl bg-canvas shadow-e3"
     >
       {/* window chrome */}
-      <div className="flex items-center gap-2 border-b border-line px-4 py-3">
+      <div className="flex items-center gap-2 border-b border-line bg-white px-4 py-3">
         <span className="h-2.5 w-2.5 rounded-full bg-fill-3" />
         <span className="h-2.5 w-2.5 rounded-full bg-fill-3" />
         <span className="h-2.5 w-2.5 rounded-full bg-fill-3" />
@@ -49,9 +49,9 @@ export function HeroPreview() {
 
       <div className="flex">
         {/* mini rail */}
-        <div className="hidden w-44 shrink-0 border-r border-line p-3 sm:block">
+        <div className="hidden w-44 shrink-0 border-r border-line bg-white p-3 sm:block">
           <div className="mb-4 flex items-center gap-2 px-1">
-            <span className="grid h-6 w-6 place-items-center rounded bg-gradient-to-br from-teal-400 to-teal-300 text-white">
+            <span className="grid h-6 w-6 place-items-center rounded-md bg-teal-400 text-white">
               <FaDroplet size={10} />
             </span>
             <span className="text-xs font-semibold text-fg">HydroTrack</span>
@@ -60,7 +60,7 @@ export function HeroPreview() {
             <div
               key={n}
               className={`mb-0.5 rounded-md px-2.5 py-1.5 text-xs ${
-                i === 0 ? 'bg-fill-2 text-fg' : 'text-fg-subtle'
+                i === 0 ? 'bg-teal-soft text-teal-300' : 'text-fg-subtle'
               }`}
             >
               {n}

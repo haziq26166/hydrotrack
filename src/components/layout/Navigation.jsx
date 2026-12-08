@@ -125,7 +125,7 @@ export function SidebarContent({
           BRAND
           ============================================================ */}
       <div className={`flex h-9 items-center ${collapsed ? 'justify-center' : 'gap-2.5 px-1'} mb-3`}>
-        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-gradient-to-br from-teal-400 to-teal-300 text-white">
+        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-teal-400 text-white">
           <FaDroplet size={14} />
         </span>
         {!collapsed && (
@@ -280,7 +280,7 @@ export function Sidebar({ collapsed, onToggle, onAddDevice, leak }) {
     <aside
       aria-label="Sidebar"
       className={[
-        'relative flex h-full flex-col rounded-lg border border-white/70 bg-surface px-3 py-4 shadow-e2',
+        'relative flex h-full flex-col rounded-xl bg-surface px-3 py-4',
         'transition-[width] duration-200 ease-out',
         collapsed ? 'w-[68px]' : 'w-60',
       ].join(' ')}
@@ -381,7 +381,7 @@ export function MobileNav({ onAddDevice, leak }) {
       {/* ============================================================
           TOP BAR
           ============================================================ */}
-      <div className="sticky top-0 z-30 border-b border-line bg-canvas/85 pt-safe backdrop-blur-md md:hidden">
+      <div className="sticky top-0 z-30 border-b border-line bg-canvas pt-safe md:hidden">
        <div className="px-3">
         <div className="flex h-14 items-center justify-between">
           <button
@@ -406,7 +406,7 @@ export function MobileNav({ onAddDevice, leak }) {
           </button>
 
           <Link to="/dashboard" className="flex items-center gap-2">
-            <span className="grid h-7 w-7 place-items-center rounded-md bg-gradient-to-br from-teal-400 to-teal-300 text-white">
+            <span className="grid h-7 w-7 place-items-center rounded-md bg-teal-400 text-white">
               <FaDroplet size={12} />
             </span>
             <span className="text-[16px] font-bold tracking-tight text-fg">HydroTrack</span>
@@ -432,7 +432,7 @@ export function MobileNav({ onAddDevice, leak }) {
         createPortal(
           <div className="fixed inset-0 z-50 md:hidden">
             <div
-              className="absolute inset-0 bg-[#0c2d48]/30 backdrop-blur-sm animate-fade-in"
+              className="absolute inset-0 bg-black/40 animate-fade-in"
               onClick={close}
               aria-hidden="true"
             />

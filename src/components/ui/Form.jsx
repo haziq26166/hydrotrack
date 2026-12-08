@@ -293,7 +293,7 @@ export function SegmentedControl({ options, value, onChange, label, className = 
     <div
       role="group"
       aria-label={label}
-      className={`inline-flex items-center gap-0.5 rounded-md border border-line-strong bg-fill-1 p-0.5 shadow-e1 backdrop-blur-md ${className}`}
+      className={`inline-flex items-center gap-0.5 rounded-md border border-line-strong bg-fill-1 p-0.5 shadow-e1 ${className}`}
     >
       {options.map((o) => (
         <button
