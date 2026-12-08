@@ -3,7 +3,6 @@ import { FaChevronRight } from 'react-icons/fa6';
 import { useAuth } from '@/context/AuthContext';
 import { HeroPreview } from '@/components/welcome/HeroPreview';
 import { FlowPipe } from '@/components/ui/Display';
-import { Reveal } from '@/components/ui/Reveal';
 
 const SPECS = [
   { k: '1 s',      v: 'Live flow updates' },
@@ -91,14 +90,14 @@ export default function Welcome() {
       {/* ================= HERO ================= */}
       <section className="bg-white">
         <div className="mx-auto max-w-5xl px-5 pb-12 pt-20 text-center sm:pt-28">
-          <p className="eyebrow animate-fade-in-up">HydroTrack</p>
-          <h1 className="display-xl mx-auto mt-3 max-w-4xl animate-rise-in" style={{ animationDelay: '60ms' }}>
+          <p className="eyebrow">HydroTrack</p>
+          <h1 className="display-xl mx-auto mt-3 max-w-4xl">
             Water monitoring that never blinks.
           </h1>
-          <p className="lead mx-auto mt-6 max-w-2xl animate-rise-in" style={{ animationDelay: '140ms' }}>
+          <p className="lead mx-auto mt-6 max-w-2xl">
             Live flow from a sensor on your pipe. Leaks flagged the second they start. Usage history you can actually read.
           </p>
-          <div className="mt-9 flex animate-rise-in flex-wrap items-center justify-center gap-x-8 gap-y-4" style={{ animationDelay: '220ms' }}>
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
             <Link to={primaryTo} className="btn-primary !h-12 !px-7 !text-base">{primaryLabel}</Link>
             {!user && (
               <Link to="/login" className="link-arrow">
@@ -109,38 +108,38 @@ export default function Welcome() {
         </div>
 
         <div className="mx-auto max-w-5xl px-5 pb-24 sm:pb-32">
-          <Reveal>
+          <div>
             <HeroPreview />
-          </Reveal>
+          </div>
         </div>
       </section>
 
       {/* ================= FEATURES (cards) ================= */}
       <section className="bg-canvas">
         <div className="mx-auto max-w-6xl px-5 py-24 sm:py-32">
-          <Reveal className="mx-auto mb-14 max-w-3xl text-center">
+          <div className="mx-auto mb-14 max-w-3xl text-center">
             <h2 className="display-lg">Everything your water line has to say.</h2>
             <p className="lead mt-5">One calm dashboard. No manuals, no guesswork.</p>
-          </Reveal>
+          </div>
 
           <div className="grid gap-5 lg:grid-cols-2">
-            <Reveal className="rounded-4xl border border-line-card bg-white p-8 sm:p-12">
+            <div className="rounded-4xl border border-line-card bg-white p-8 sm:p-12">
               <p className="eyebrow">Real-time monitoring</p>
               <h3 className="display-md mt-2">Watch the water move.</h3>
               <p className="mt-4 max-w-md text-lg leading-relaxed text-fg-muted">
                 Live flow readings every second from your in-line sensor. No polling, no refresh button.
               </p>
               <div className="mt-10"><LiveVisual /></div>
-            </Reveal>
+            </div>
 
-            <Reveal delay={100} className="rounded-4xl border border-line-card bg-white p-8 sm:p-12">
+            <div className="rounded-4xl border border-line-card bg-white p-8 sm:p-12">
               <p className="eyebrow">Usage analytics</p>
               <h3 className="display-md mt-2">See where every litre goes.</h3>
               <p className="mt-4 max-w-md text-lg leading-relaxed text-fg-muted">
                 Daily and monthly charts turn raw numbers into insights you can act on.
               </p>
               <div className="mt-10"><BarsVisual /></div>
-            </Reveal>
+            </div>
           </div>
         </div>
       </section>
@@ -148,34 +147,34 @@ export default function Welcome() {
       {/* ================= LEAK ALERTS (dark) ================= */}
       <section className="bg-black text-white">
         <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 py-24 sm:py-32 lg:grid-cols-2 lg:gap-20">
-          <Reveal>
+          <div>
             <p className="text-sm font-semibold text-[#2997ff]">Instant leak alerts</p>
             <h2 className="display-lg mt-3 !text-white">Catch it before it becomes a flood.</h2>
             <p className="mt-6 max-w-md text-xl leading-snug text-[#a1a1a6]">
               High flow, continuous leaks and off-hours usage trigger an email the moment they happen.
             </p>
-          </Reveal>
-          <Reveal delay={120}>
+          </div>
+          <div>
             <AlertVisual />
-          </Reveal>
+          </div>
         </div>
       </section>
 
       {/* ================= HOW IT WORKS ================= */}
       <section className="bg-white">
         <div className="mx-auto max-w-6xl px-5 py-24 sm:py-32">
-          <Reveal className="mb-16 max-w-2xl">
+          <div className="mb-16 max-w-2xl">
             <h2 className="display-lg">Four steps to full visibility.</h2>
             <p className="lead mt-5">From unboxing to your first live reading in minutes.</p>
-          </Reveal>
+          </div>
 
           <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-            {STEPS.map(({ n, title, desc }, i) => (
-              <Reveal as="li" key={n} delay={i * 80} className="border-t border-line-strong pt-6">
+            {STEPS.map(({ n, title, desc }) => (
+              <li key={n} className="border-t border-line-strong pt-6">
                 <span className="text-5xl font-semibold tracking-tighter text-teal-300">{n}</span>
                 <h3 className="mt-5 text-xl font-semibold tracking-tight">{title}</h3>
                 <p className="mt-2 text-base leading-relaxed text-fg-muted">{desc}</p>
-              </Reveal>
+              </li>
             ))}
           </ol>
         </div>
@@ -184,9 +183,9 @@ export default function Welcome() {
       {/* ================= SPECS ================= */}
       <section className="bg-canvas">
         <div className="mx-auto max-w-6xl px-5 py-24 sm:py-28">
-          <Reveal className="mb-12 text-center">
+          <div className="mb-12 text-center">
             <h2 className="display-md">Built on hardware you can trust.</h2>
-          </Reveal>
+          </div>
           <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line-card bg-line md:grid-cols-3">
             {SPECS.map((s) => (
               <div key={s.k} className="bg-white p-7 sm:p-9">
@@ -200,7 +199,7 @@ export default function Welcome() {
 
       {/* ================= FINAL CTA ================= */}
       <section className="bg-white">
-        <Reveal className="mx-auto max-w-3xl px-5 py-24 text-center sm:py-32">
+        <div className="mx-auto max-w-3xl px-5 py-24 text-center sm:py-32">
           <h2 className="display-lg">Take control of your water usage.</h2>
           <p className="lead mt-5">Create a free account and link your first device in under two minutes.</p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
@@ -211,7 +210,7 @@ export default function Welcome() {
               </Link>
             )}
           </div>
-        </Reveal>
+        </div>
       </section>
     </>
   );

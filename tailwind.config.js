@@ -96,7 +96,6 @@ export default {
           '50%':      { transform: 'translate3d(2%, -3%, 0) scale(1.08)' },
         },
         'live-ping': { '0%': { transform: 'scale(1)', opacity: '0.7' }, '100%': { transform: 'scale(2.6)', opacity: '0' } },
-        'rise-in':   { '0%': { opacity: '0', transform: 'translateY(24px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
       },
       animation: {
         'pulse-alert':   'pulse-alert 2.2s ease-out infinite',
@@ -113,7 +112,6 @@ export default {
         'flow-dash-slow':'flow-dash 3.2s linear infinite',
         'glow-drift':    'glow-drift 14s ease-in-out infinite',
         'live-ping':     'live-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite',
-        'rise-in':       'rise-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both',
       },
     },
   },
