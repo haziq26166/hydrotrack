@@ -21,7 +21,7 @@ const NOTICE_TONES = {
   error:   { Icon: FaCircleExclamation,   cls: 'border-leak-line bg-leak-soft text-leak-fg', icon: 'text-leak-fg', role: 'alert'  },
   success: { Icon: FaCircleCheck,         cls: 'border-ok-line bg-ok-soft text-ok-fg',       icon: 'text-ok-fg',   role: 'status' },
   warning: { Icon: FaTriangleExclamation, cls: 'border-warn-line bg-warn-soft text-warn-fg',    icon: 'text-warn-fg',  role: 'status' },
-  info:    { Icon: FaCircleInfo,          cls: 'border-teal-line bg-teal-400/80 text-teal-300',    icon: 'text-teal-300',  role: 'status' },
+  info:    { Icon: FaCircleInfo,          cls: 'border-teal-line bg-teal-soft text-teal-300',    icon: 'text-teal-300',  role: 'status' },
 };
 
 /**
@@ -64,7 +64,7 @@ const TOAST_TONES = {
   success: { Icon: FaCircleCheck,         cls: 'bg-ok-soft border-ok-line text-ok-fg',       icon: 'text-ok-fg' },
   error:   { Icon: FaCircleExclamation,   cls: 'bg-leak-soft border-leak-line text-leak-fg', icon: 'text-leak-fg' },
   warning: { Icon: FaTriangleExclamation, cls: 'bg-warn-soft border-warn-line text-warn-fg',    icon: 'text-warn-fg' },
-  info:    { Icon: FaCircleInfo,          cls: 'bg-teal-400/75 border-teal-line/80 text-teal-300',    icon: 'text-teal-300' },
+  info:    { Icon: FaCircleInfo,          cls: 'bg-teal-soft border-teal-line text-teal-300',    icon: 'text-teal-300' },
 };
 
 /**
@@ -143,7 +143,7 @@ export function Spinner({ fullscreen = false, size = 'md', label = 'Loading' }) 
   if (!fullscreen) return ring;
 
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 backdrop-blur-sm animate-fade-in">
+    <div className="fixed inset-0 z-50 grid place-items-center bg-[#0c2d48]/30 backdrop-blur-sm animate-fade-in">
       {ring}
     </div>
   );

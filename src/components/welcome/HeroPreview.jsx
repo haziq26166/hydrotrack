@@ -51,7 +51,7 @@ export function HeroPreview() {
         {/* mini rail */}
         <div className="hidden w-44 shrink-0 border-r border-line p-3 sm:block">
           <div className="mb-4 flex items-center gap-2 px-1">
-            <span className="grid h-6 w-6 place-items-center rounded bg-teal-400 text-[#04181B]">
+            <span className="grid h-6 w-6 place-items-center rounded bg-gradient-to-br from-teal-400 to-teal-300 text-white">
               <FaDroplet size={10} />
             </span>
             <span className="text-xs font-semibold text-fg">HydroTrack</span>

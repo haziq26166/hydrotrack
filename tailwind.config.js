@@ -6,123 +6,81 @@ export default {
       screens: { xs: '420px' },
 
       colors: {
-        /* Full custom ramps (hex values so Tailwind /opacity modifiers like /20 work) */
+        /* Light-mode ramps (50 = lightest ... 950 = darkest). Same names as before,
+           new values: navy / blue-grey / teal / aqua on a pale aqua canvas. */
         'prussian-blue': {
-          50:  '#ebeefa',
-          100: '#d6def5',
-          200: '#aebdea',
-          300: '#859ce0',
-          400: '#5d7bd5',
-          500: '#345acb',
-          600: '#2a48a2',
-          700: '#1f367a',
-          800: '#152451',
-          900: '#0a1229',
-          950: '#070d1c',
+          50:  '#eef3fc', 100: '#dbe6f8', 200: '#b9cdf1', 300: '#8eaee6', 400: '#6a8fda',
+          500: '#4a72cb', 600: '#3a5aa8', 700: '#2e4684', 800: '#233462', 900: '#192446', 950: '#101830',
         },
         'space-indigo': {
-          50:  '#edf0f7',
-          100: '#dbe0f0',
-          200: '#b8c2e0',
-          300: '#94a3d1',
-          400: '#7085c2',
-          500: '#4d66b3',
-          600: '#3d528f',
-          700: '#2e3d6b',
-          800: '#1f2947',
-          900: '#0f1424',
-          950: '#0b0e19',
+          50:  '#f2f6fa', 100: '#e3ecf3', 200: '#c8d8e5', 300: '#a3bbd0', 400: '#7b98b3',
+          500: '#587792', 600: '#42596f', 700: '#31465a', 800: '#21374a', 900: '#12304a', 950: '#0c2d48',
         },
         'dusk-blue': {
-          50:  '#eef2f6',
-          100: '#dee5ed',
-          200: '#bdcadb',
-          300: '#9cb0c9',
-          400: '#7a96b8',
-          500: '#597ca6',
-          600: '#476385',
-          700: '#364a63',
-          800: '#243142',
-          900: '#121921',
-          950: '#0c1117',
+          50:  '#f1f6f9', 100: '#e1ecf1', 200: '#c5d9e3', 300: '#a1bfcf', 400: '#7ea3b8',
+          500: '#5f869d', 600: '#4a6b80', 700: '#385266', 800: '#283c4d', 900: '#1b2b38', 950: '#111c26',
         },
         'tropical-teal': {
-          50:  '#edf8f8',
-          100: '#daf1f0',
-          200: '#b6e2e2',
-          300: '#91d4d3',
-          400: '#6cc6c4',
-          500: '#47b8b6',
-          600: '#399391',
-          700: '#2b6e6d',
-          800: '#1d4949',
-          900: '#0e2524',
-          950: '#0a1a19',
+          50:  '#edf8f8', 100: '#daf1f0', 200: '#b6e2e2', 300: '#8fd0d2', 400: '#5fb9bd',
+          500: '#3a9ea4', 600: '#2c8189', 700: '#25666d', 800: '#1e4c52', 900: '#173a3f', 950: '#0e2428',
         },
         'neon-ice': {
-          50:  '#e5fffb',
-          100: '#ccfff7',
-          200: '#99fff0',
-          300: '#66ffe8',
-          400: '#33ffe0',
-          500: '#00ffd9',
-          600: '#00ccad',
-          700: '#009982',
-          800: '#006657',
-          900: '#00332b',
-          950: '#00241e',
+          50:  '#e6fafb', 100: '#c9f2f5', 200: '#9ae6ec', 300: '#5fd3dc', 400: '#2bbac5',
+          500: '#0f9aa6', 600: '#0b7f8b', 700: '#0a6671', 800: '#0a4d57', 900: '#08363d', 950: '#052428',
         },
 
-        /* Semantic dark-mode surfaces anchored by space-indigo & prussian-blue */
-        canvas:  '#0b0e19',
-        surface: '#0f1424',
-        raised:  '#152451',
+        /* Semantic surfaces: pale aqua canvas + translucent white glass */
+        canvas:  '#e6f4f7',
+        surface: 'rgba(255, 255, 255, 0.62)',
+        raised:  'rgba(255, 255, 255, 0.82)',
 
-        /* Foreground hierarchy */
+        /* Foreground hierarchy (navy -> blue-grey) */
         fg: {
-          DEFAULT: '#edf0f7',
-          2:       '#dbe0f0',
-          muted:   '#b8c2e0',
-          subtle:  '#94a3d1',
-          faint:   '#7085c2',
+          DEFAULT: '#0c2d48',
+          2:       '#1d4560',
+          muted:   '#4d6b85',
+          subtle:  '#6e8aa1',
+          faint:   '#93a9bb',
         },
 
         /* Hairline borders */
         line: {
-          DEFAULT: 'rgba(184, 194, 224, 0.12)',
-          strong:  'rgba(184, 194, 224, 0.20)',
+          DEFAULT: 'rgba(40, 100, 125, 0.12)',
+          strong:  'rgba(40, 100, 125, 0.20)',
         },
 
-        /* Subtle fills */
+        /* Subtle fills (white glass on light backgrounds) */
         fill: {
-          1: 'rgba(112, 133, 194, 0.05)',
-          2: 'rgba(112, 133, 194, 0.10)',
-          3: 'rgba(112, 133, 194, 0.16)',
+          1: 'rgba(255, 255, 255, 0.55)',
+          2: 'rgba(255, 255, 255, 0.80)',
+          3: 'rgba(14, 110, 125, 0.12)',
         },
 
-        /* Primary brand alias: neon-ice + tropical-teal blend */
+        /* Primary brand alias. On a light theme the text shades (200-400) are the DARK
+           teals and 700-900 are the pale ones, so existing classes such as text-teal-300
+           (links), hover:text-teal-200 and bg-teal-700/70 (muted bars) keep working. */
         teal: {
-          50:  '#e5fffb',
-          100: '#ccfff7',
-          200: '#99fff0',
-          300: '#66ffe8',
-          400: '#33ffe0',
-          500: '#00ffd9',
-          600: '#00ccad',
-          700: '#2b6e6d',
-          800: '#1d4949',
-          900: '#0e2524',
-          DEFAULT: '#00ffd9',
-          soft: 'rgba(0, 255, 217, 0.12)',
-          line: 'rgba(0, 255, 217, 0.34)',
+          50:  '#e9f8f9',
+          100: '#d0eef0',
+          200: '#0a5f6a',
+          300: '#0b7580',
+          400: '#0f929c',
+          500: '#0e8a94',
+          600: '#0b7f8b',
+          700: '#8ccdd2',
+          800: '#5fb3ba',
+          900: '#2f8f98',
+          DEFAULT: '#0f929c',
+          soft: 'rgba(15, 146, 156, 0.12)',
+          line: 'rgba(15, 146, 156, 0.30)',
         },
 
-        /* Distinct semantic status palette */
-        ok:   { DEFAULT: '#34C77B', fg: '#6FE0A2', soft: 'rgba(52, 199, 123, 0.12)',  line: 'rgba(52, 199, 123, 0.32)' },
-        warn: { DEFAULT: '#E8A93B', fg: '#F4C46B', soft: 'rgba(232, 169, 59, 0.12)',  line: 'rgba(232, 169, 59, 0.34)' },
-        leak: { DEFAULT: '#EF5B52', fg: '#FF8F86', soft: 'rgba(239, 91, 82, 0.14)',   line: 'rgba(239, 91, 82, 0.38)' },
-        off:  { DEFAULT: '#7a96b8', fg: '#bdcadb', soft: 'rgba(122, 150, 184, 0.12)', line: 'rgba(122, 150, 184, 0.26)' },
-        night: { DEFAULT: '#859ce0', fg: '#aebdea', soft: 'rgba(133, 156, 224, 0.14)', line: 'rgba(133, 156, 224, 0.36)' },
+        /* Distinct semantic status palette (fg = readable text colour on light glass) */
+        ok:   { DEFAULT: '#22a06b', fg: '#13744a', soft: 'rgba(34, 160, 107, 0.12)',  line: 'rgba(34, 160, 107, 0.32)' },
+        warn: { DEFAULT: '#d98a14', fg: '#8a5a06', soft: 'rgba(225, 154, 30, 0.14)',  line: 'rgba(225, 154, 30, 0.38)' },
+        leak: { DEFAULT: '#e5534b', fg: '#b8332b', soft: 'rgba(229, 83, 75, 0.10)',   line: 'rgba(229, 83, 75, 0.34)' },
+        off:  { DEFAULT: '#7089a0', fg: '#4b667d', soft: 'rgba(125, 151, 173, 0.14)', line: 'rgba(125, 151, 173, 0.34)' },
+        night: { DEFAULT: '#6b86d6', fg: '#3f58ab', soft: 'rgba(107, 134, 214, 0.13)', line: 'rgba(107, 134, 214, 0.34)' },
       },
 
       /* +1px on the small/body steps for readability (Tailwind defaults are 12/14/16/18/20/24) */
@@ -150,12 +108,12 @@ export default {
       },
 
       boxShadow: {
-        e1: '0 1px 2px rgba(7, 13, 28, 0.55)',
-        e2: '0 8px 24px -8px rgba(7, 13, 28, 0.70)',
-        e3: '0 24px 56px -16px rgba(7, 13, 28, 0.85)',
-        teal: '0 0 0 1px rgba(0, 255, 217, 0.35), 0 8px 24px -10px rgba(0, 255, 217, 0.45)',
-        'teal-lg': '0 0 0 1px rgba(0, 255, 217, 0.45), 0 18px 48px -14px rgba(0, 255, 217, 0.55)',
-        leak: '0 0 0 1px rgba(239, 91, 82, 0.4), 0 10px 40px -12px rgba(239, 91, 82, 0.55)',
+        e1: '0 1px 2px rgba(11, 95, 110, 0.10)',
+        e2: '0 8px 28px -10px rgba(11, 95, 110, 0.20)',
+        e3: '0 24px 60px -18px rgba(11, 95, 110, 0.30)',
+        teal: '0 0 0 1px rgba(15, 146, 156, 0.25), 0 10px 26px -10px rgba(11, 117, 128, 0.50)',
+        'teal-lg': '0 0 0 1px rgba(15, 146, 156, 0.35), 0 18px 44px -14px rgba(11, 117, 128, 0.55)',
+        leak: '0 0 0 1px rgba(229, 83, 75, 0.35), 0 10px 36px -12px rgba(229, 83, 75, 0.40)',
       },
 
       transitionTimingFunction: { 'out-expo': 'cubic-bezier(0.16, 1, 0.3, 1)' },

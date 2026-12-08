@@ -162,9 +162,9 @@ export function StepProgress({ steps, current }) {
                 className={[
                   'grid h-8 w-8 place-items-center rounded-full text-xs font-bold transition-colors duration-200',
                   done
-                    ? 'bg-tropical-teal-500 text-tropical-teal-950'
+                    ? 'bg-tropical-teal-500 text-white'
                     : active
-                      ? 'bg-neon-ice-500 text-neon-ice-950 ring-4 ring-neon-ice-400/25'
+                      ? 'bg-neon-ice-500 text-white ring-4 ring-neon-ice-400/25'
                       : 'border border-line-strong bg-raised text-fg-subtle',
                 ].join(' ')}
               >
@@ -272,7 +272,7 @@ const EMPTY_VARIANTS = {
   brand: {
     padded: 'lg',
     wrap:   'py-14',
-    box:    'h-12 w-12 rounded-lg bg-neon-ice-500 text-neon-ice-950',
+    box:    'h-12 w-12 rounded-lg bg-neon-ice-500 text-white',
     icon:   20,
     title:  'mt-4 text-base',
     text:   'mx-auto mt-1.5 max-w-sm text-[14px] leading-relaxed',
@@ -322,7 +322,7 @@ export function EmptyState({
 }
 
 const PIPE_COLOR = {
-  water:   '#00ffd9',
+  water:   '#0f929c',
   ok:      '#34C77B',
   warn:    '#E8A93B',
   leak:    '#EF5B52',

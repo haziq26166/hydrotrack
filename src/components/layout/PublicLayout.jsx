@@ -16,15 +16,15 @@ export function PublicNavbar() {
   const { user } = useAuth();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-canvas/70 pt-safe backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+    <header className="sticky top-0 z-40 px-4 pt-safe">
+      <div className="mx-auto mt-4 flex h-16 max-w-6xl items-center justify-between rounded-lg border border-white/70 bg-surface px-4 shadow-e2 sm:px-6">
 
         {/* ---------- Brand ---------- */}
         <Link
           to="/"
           className="group flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300/50"
         >
-          <span className="grid h-8 w-8 place-items-center rounded-md bg-teal-400 text-[#04181B] transition-transform duration-200 group-hover:scale-105">
+          <span className="grid h-8 w-8 place-items-center rounded-md bg-gradient-to-br from-teal-400 to-teal-300 text-white transition-transform duration-200 group-hover:scale-105">
             <FaDroplet size={14} />
           </span>
           <span className="text-base font-semibold tracking-tight text-fg">HydroTrack</span>

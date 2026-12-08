@@ -47,7 +47,7 @@ export function DashboardLayout() {
 
       {/* Desktop: flat full-height rail (hidden below md) */}
       <div className="hidden shrink-0 md:block">
-        <div className="sticky top-0 z-20 h-screen">
+        <div className="sticky top-0 z-20 h-screen p-4">
           <Sidebar
             collapsed={collapsed}
             onToggle={toggleCollapsed}

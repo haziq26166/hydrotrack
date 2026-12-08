@@ -117,7 +117,7 @@ export default function Dashboard() {
       ) : (
         <div className="space-y-3">
           {usingFallback && !defaultLoading && (
-            <p className="flex items-center gap-2 rounded-md border border-teal-line bg-teal-400 px-3 py-2 text-xs text-teal-300">
+            <p className="flex items-center gap-2 rounded-md border border-teal-line bg-teal-soft px-3 py-2 text-xs text-teal-300">
               <FaCircleInfo size={12} className="shrink-0 text-teal-300" />
               <span>
                 No default device is set, so <strong>{selectedName}</strong> is shown.{' '}

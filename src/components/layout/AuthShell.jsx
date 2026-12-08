@@ -15,7 +15,7 @@ export function AuthShell({ title, subtitle, footer, width = 'md', children }) {
 
       <div className={`w-full animate-fade-in-up ${width === 'sm' ? 'max-w-sm' : 'max-w-md'}`}>
         <div className="mb-8 text-center">
-          <span className="mx-auto mb-6 grid h-12 w-12 place-items-center rounded-xl bg-teal-400 text-[#04181B] shadow-teal">
+          <span className="mx-auto mb-6 grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-teal-400 to-teal-300 text-white shadow-teal">
             <FaDroplet size={20} />
           </span>
           <h1 className="text-3xl font-semibold tracking-tight text-fg">{title}</h1>

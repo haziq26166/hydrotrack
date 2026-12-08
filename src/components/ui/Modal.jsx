@@ -103,7 +103,7 @@ export function Modal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[60] grid place-items-center overflow-y-auto bg-black/60 p-4 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-[60] grid place-items-center overflow-y-auto bg-[#0c2d48]/30 p-4 backdrop-blur-sm animate-fade-in"
       onMouseDown={(e) => {
         if (closeOnBackdrop && e.target === e.currentTarget) onClose?.();
       }}
