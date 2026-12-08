@@ -66,7 +66,7 @@
     @apply h-11 w-full rounded-md border border-line-strong bg-white px-3.5
            text-sm text-fg placeholder:text-fg-subtle
            focus:border-teal-400 focus:outline-none focus:ring-4 focus:ring-teal-400/20
-           disabled:cursor-not-allowed disabled:bg-fill-1 disabled:text-fg-subtle disabled:opacity-70
+           disabled:cursor-not-allowed disabled:bg-fill-1 disabled:text-fg-muted
            transition-[border-color,box-shadow] duration-150;
   }
   .field-icon { @apply pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-fg-subtle; }
@@ -82,12 +82,13 @@
     @apply inline-flex h-10 select-none items-center justify-center gap-2 whitespace-nowrap rounded-full px-5
            text-sm font-medium transition-[background-color,border-color,color,opacity] duration-150
            focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-400/30
-           disabled:cursor-not-allowed disabled:opacity-40;
+           disabled:cursor-not-allowed disabled:opacity-50;
   }
 
-  .btn-primary { @apply bg-teal-400 text-white; }
-  .btn-primary:hover:not(:disabled) { background-color: #0077ed; }
-  .btn-primary:active:not(:disabled) { background-color: #006edb; }
+  /* Darker blue + darker hover (the old hover was LIGHTER, which dropped white-text contrast below 4.5:1) */
+  .btn-primary { @apply bg-teal-300 text-white; }
+  .btn-primary:hover:not(:disabled) { background-color: #0058b0; }
+  .btn-primary:active:not(:disabled) { background-color: #004a94; }
 
   .btn-outline { @apply border border-teal-400 text-teal-300; }
   .btn-outline:hover:not(:disabled) { @apply bg-teal-soft; }
@@ -103,8 +104,9 @@
   .btn-soft { @apply bg-teal-soft text-teal-300; }
   .btn-soft:hover:not(:disabled) { background-color: rgba(0, 113, 227, 0.16); }
 
-  .btn-danger { @apply bg-leak font-medium text-white; }
-  .btn-danger:hover:not(:disabled) { background-color: #ff5247; }
+  /* white on the old bright red was 3.5:1; leak-fg gives 5.9:1 */
+  .btn-danger { @apply bg-leak-fg font-medium text-white; }
+  .btn-danger:hover:not(:disabled) { background-color: #b80012; }
 
   /* Dark-section button variants (landing page) */
   .btn-light { @apply inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-7 text-base font-medium text-fg transition-colors hover:bg-[#f5f5f7] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/30; }
@@ -119,7 +121,7 @@
   .nav-item.active > svg:first-child { @apply text-teal-400; }
 
   /* ---------- Chips ---------- */
-  .chip { @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[12px] font-medium leading-4; }
+  .chip { @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-semibold leading-4; }
   .chip-ok      { @apply border-transparent bg-ok-soft   text-ok-fg; }
   .chip-warn    { @apply border-transparent bg-warn-soft text-warn-fg; }
   .chip-leak    { @apply border-transparent bg-leak-soft text-leak-fg; }
@@ -127,9 +129,9 @@
   .chip-info    { @apply border-transparent bg-teal-soft text-teal-300; }
   .chip-night   { @apply border-transparent bg-night-soft text-night-fg; }
 
-  .kpi-label { @apply text-xs font-medium uppercase tracking-wider text-fg-subtle; }
+  .kpi-label { @apply text-xs font-semibold uppercase tracking-wider text-fg-muted; }
   .kpi-value { @apply text-3xl font-semibold tracking-tight text-fg tabular-nums; }
-  .kpi-unit  { @apply text-xs font-medium text-fg-subtle; }
+  .kpi-unit  { @apply text-xs font-medium text-fg-muted; }
   .section-title { @apply text-sm font-semibold text-fg; }
 
   /* numbers stay aligned inside data views only */
@@ -138,7 +140,7 @@
   :where(tbody) > :where(tr):nth-child(even),
   :where(ul.divide-y) > :where(li):nth-child(even) { background-color: transparent; }
 
-  .th { @apply px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-fg-subtle; }
+  .th { @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-fg-muted; }
 
   .skeleton {
     @apply rounded-md animate-shimmer;

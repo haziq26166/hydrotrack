@@ -45,7 +45,7 @@ export function FloatingInput({
       ? 'text-leak-fg'
       : 'text-fg-muted';
 
-  const labelFocusColor = error ? 'peer-focus:text-leak-fg' : 'peer-focus:text-teal-400';
+  const labelFocusColor = error ? 'peer-focus:text-leak-fg' : 'peer-focus:text-teal-300';
 
   return (
     <div className={`relative ${className}`}>
@@ -56,8 +56,8 @@ export function FloatingInput({
         placeholder=" "
         aria-invalid={error || undefined}
         className={[
-          'peer h-11 w-full rounded-md border bg-fill-1',
-          'px-3 pt-4 pb-1 text-[14px] text-fg',
+          'peer h-12 w-full rounded-md border bg-fill-1',
+          'px-3 pt-[22px] pb-1 text-[14px] text-fg',
           'outline-none transition-colors duration-150',
           'disabled:bg-fill-1 disabled:text-fg-muted disabled:cursor-not-allowed',
           'disabled:focus:ring-0 disabled:focus:border-line-strong',
@@ -83,11 +83,11 @@ export function FloatingInput({
           labelColor,
           Icon ? 'left-9' : 'left-3',
           'peer-focus:top-1.5 peer-focus:translate-y-0',
-          'peer-focus:text-[11px] peer-focus:font-semibold',
+          'peer-focus:text-xs peer-focus:font-semibold',
           !disabled && labelFocusColor,
           'peer-[:not(:placeholder-shown)]:top-1.5',
           'peer-[:not(:placeholder-shown)]:translate-y-0',
-          'peer-[:not(:placeholder-shown)]:text-[11px]',
+          'peer-[:not(:placeholder-shown)]:text-xs',
           'peer-[:not(:placeholder-shown)]:font-semibold',
         ].join(' ')}
       >
@@ -117,7 +117,7 @@ const BTN =
   'grid shrink-0 place-items-center border border-line-strong bg-raised text-fg-2 ' +
   'transition-colors hover:border-teal-400/40 hover:bg-teal-soft hover:text-teal-200 ' +
   'focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-400/30 ' +
-  'disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-line-strong ' +
+  'disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-line-strong ' +
   'disabled:hover:bg-raised disabled:hover:text-fg-2';
 
 /**
@@ -236,7 +236,7 @@ export function Switch({ checked, onChange, disabled = false, ...aria }) {
         'transition-colors duration-200',
         'focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-400/30',
         disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer',
-        checked ? 'bg-teal-500' : 'bg-fill-3',
+        checked ? 'bg-teal-500' : 'bg-off',
       ].join(' ')}
       {...aria}
     >

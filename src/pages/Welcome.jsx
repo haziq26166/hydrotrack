@@ -55,7 +55,7 @@ function BarsVisual() {
           />
         ))}
       </div>
-      <div className="mt-3 flex justify-between font-mono text-[12px] text-fg-subtle">
+      <div className="mt-3 flex justify-between font-mono text-xs text-fg-subtle">
         {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => <span key={d}>{d}</span>)}
       </div>
     </div>
@@ -73,7 +73,7 @@ function AlertVisual() {
       {rows.map((r) => (
         <div key={r.label} className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-canvas px-4 py-3.5">
           <span className={`chip ${r.chip}`}>{r.label}</span>
-          <span className="font-mono text-[12px] text-fg-subtle">{r.note}</span>
+          <span className="font-mono text-xs text-fg-subtle">{r.note}</span>
         </div>
       ))}
     </div>
@@ -148,9 +148,9 @@ export default function Welcome() {
       <section className="bg-black text-white">
         <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 py-24 sm:py-32 lg:grid-cols-2 lg:gap-20">
           <div>
-            <p className="text-sm font-semibold text-[#2997ff]">Instant leak alerts</p>
+            <p className="text-sm font-semibold text-[#64b5ff]">Instant leak alerts</p>
             <h2 className="display-lg mt-3 !text-white">Catch it before it becomes a flood.</h2>
-            <p className="mt-6 max-w-md text-xl leading-snug text-[#a1a1a6]">
+            <p className="mt-6 max-w-md text-xl leading-snug text-[#d2d2d7]">
               High flow, continuous leaks and off-hours usage trigger an email the moment they happen.
             </p>
           </div>

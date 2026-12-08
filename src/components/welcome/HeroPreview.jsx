@@ -41,7 +41,7 @@ export function HeroPreview() {
         <span className="h-2.5 w-2.5 rounded-full bg-fill-3" />
         <span className="h-2.5 w-2.5 rounded-full bg-fill-3" />
         <span className="h-2.5 w-2.5 rounded-full bg-fill-3" />
-        <span className="mx-auto rounded-md bg-fill-1 px-3 py-1 text-[12px] text-fg-subtle">
+        <span className="mx-auto rounded-md bg-fill-1 px-3 py-1 text-xs font-medium text-fg-subtle">
           hydrotrack / dashboard
         </span>
         <span className="w-10" />

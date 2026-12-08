@@ -19,7 +19,7 @@ const TONES = {
   },
   warn: {
     shell: 'border-warn-line bg-warn-soft',
-    icon: 'bg-warn text-white',
+    icon: 'bg-warn-fg text-white',
     title: 'text-warn-fg',
     text: 'text-warn-fg',
     link: 'text-warn-fg hover:bg-warn-soft',

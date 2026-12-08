@@ -61,7 +61,7 @@ export function PublicLayout() {
       </main>
 
       <footer className="bg-canvas px-5 pb-safe">
-        <div className="mx-auto max-w-6xl py-8 text-xs text-fg-subtle">
+        <div className="mx-auto max-w-6xl py-8 text-xs font-medium text-fg-subtle">
           <div className="flex flex-col gap-4 border-b border-line pb-6 sm:flex-row sm:items-center sm:justify-between">
             <span className="inline-flex items-center gap-2 text-sm font-medium text-fg-muted">
               <FaDroplet size={13} className="text-teal-400" /> HydroTrack

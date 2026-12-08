@@ -20,8 +20,10 @@ export default {
         raised:  '#ffffff',
         ink:     { DEFAULT: '#000000', 2: '#1d1d1f', 3: '#2d2d30' },   /* dark sections */
 
-        /* Foreground hierarchy (all AA on white / #f5f5f7) */
-        fg: { DEFAULT: '#1d1d1f', 2: '#424245', muted: '#515154', subtle: '#6e6e73', faint: '#86868b' },
+        /* Foreground hierarchy. All of DEFAULT / 2 / muted / subtle are >= 4.5:1 on every surface the app uses
+           (white, #f5f5f7, and their hover / tinted fills) — verified by `npm run check:contrast`.
+           `faint` is ~3.5:1: use it for decorative icons ONLY, never for text. */
+        fg: { DEFAULT: '#1d1d1f', 2: '#424245', muted: '#515154', subtle: '#636366', faint: '#86868b' },
 
         /* Hairlines: DEFAULT = dividers / nested items, card = outer edge of cards, lists and panels */
         line: { DEFAULT: 'rgba(0, 0, 0, 0.10)', strong: 'rgba(0, 0, 0, 0.16)', card: 'rgba(0, 0, 0, 0.16)' },
@@ -29,17 +31,20 @@ export default {
         /* Subtle fills */
         fill: { 1: 'rgba(0, 0, 0, 0.03)', 2: 'rgba(0, 0, 0, 0.05)', 3: 'rgba(0, 0, 0, 0.08)' },
 
-        /* Accent. Name kept as "teal" for compatibility. 300 = text-safe link blue (AA on white). */
+        /* Accent. Name kept as "teal" for compatibility. 300 = text-safe link blue (AA on white AND on its own 10% tint). */
         teal: {
-          50: '#f0f7ff', 100: '#e0efff', 200: '#0058b0', 300: '#0066cc', 400: '#0071e3', 500: '#0071e3', 600: '#0066cc',
+          50: '#f0f7ff', 100: '#e0efff', 200: '#004a94', 300: '#005fc2', 400: '#0071e3', 500: '#0071e3', 600: '#0066cc',
           700: '#a9d1fa', 800: '#7ab8f5', 900: '#47a0f5',
           DEFAULT: '#0071e3', soft: 'rgba(0, 113, 227, 0.10)', line: 'rgba(0, 113, 227, 0.28)',
         },
 
+        /* Chart marks (graphics need >= 3:1 on white). Keep in sync with the constants in src/pages/History.jsx */
+        chart: { bar: '#4f94e3', 'bar-hover': '#2a78d6', now: '#0058b0' },
+
         /* Status palette (Apple system colours; fg = AA text colour on white) */
-        ok:    { DEFAULT: '#34c759', fg: '#1a7f37', soft: 'rgba(52, 199, 89, 0.12)',  line: 'rgba(52, 199, 89, 0.35)' },
+        ok:    { DEFAULT: '#34c759', fg: '#17692f', soft: 'rgba(52, 199, 89, 0.12)',  line: 'rgba(52, 199, 89, 0.35)' },
         warn:  { DEFAULT: '#ff9f0a', fg: '#9a5a00', soft: 'rgba(255, 159, 10, 0.13)', line: 'rgba(255, 159, 10, 0.40)' },
-        leak:  { DEFAULT: '#ff3b30', fg: '#d70015', soft: 'rgba(255, 59, 48, 0.09)',  line: 'rgba(255, 59, 48, 0.32)' },
+        leak:  { DEFAULT: '#ff3b30', fg: '#c40013', soft: 'rgba(255, 59, 48, 0.09)',  line: 'rgba(255, 59, 48, 0.32)' },
         off:   { DEFAULT: '#8e8e93', fg: '#636366', soft: 'rgba(142, 142, 147, 0.14)', line: 'rgba(142, 142, 147, 0.34)' },
         night: { DEFAULT: '#5e5ce6', fg: '#4846c8', soft: 'rgba(94, 92, 230, 0.12)',  line: 'rgba(94, 92, 230, 0.32)' },
       },

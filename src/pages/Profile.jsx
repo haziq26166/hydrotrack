@@ -14,7 +14,7 @@ function Row({ label, hint, action, children }) {
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
       <div className="w-36 shrink-0">
         <p className="text-[14px] font-semibold text-fg">{label}</p>
-        {hint && <p className="mt-0.5 text-[12px] text-fg-subtle">{hint}</p>}
+        {hint && <p className="mt-0.5 text-xs font-medium text-fg-subtle">{hint}</p>}
       </div>
       <div className="min-w-0 flex-1 text-[14px] text-fg-2">{children}</div>
       {action && <div className="shrink-0">{action}</div>}

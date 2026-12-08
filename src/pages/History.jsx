@@ -21,10 +21,11 @@ import { DeviceCombobox } from '@/components/devices/DeviceCombobox';
 ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip, Legend);
 ChartJS.defaults.font.family = 'Geist, Inter, ui-sans-serif, system-ui, sans-serif';
 
-const BAR       = 'rgba(0, 113, 227, 0.30)';   /* teal, muted */
-const BAR_HOVER = 'rgba(0, 113, 227, 0.60)';   /* teal, hover */
-const BAR_NOW   = '#0071e3';                    /* deep teal: current day/month */
-const TICK      = '#6e6e73';                    /* blue-grey */
+/* Solid colours (no transparency) so every bar is >= 3:1 against the white card — same values as theme.colors.chart */
+const BAR       = '#4f94e3';   /* past days / months */
+const BAR_HOVER = '#2a78d6';   /* hover */
+const BAR_NOW   = '#0058b0';   /* current day / month */
+const TICK      = '#515154';   /* axis text (7.6:1) */
 const GRID      = 'rgba(0, 0, 0, 0.06)';     /* navy hairline */
 
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -134,8 +135,8 @@ export default function History() {
         padding: 8,
         cornerRadius: 4,
         displayColors: false,
-        titleFont: { size: 12, weight: '600' },
-        bodyFont: { size: 12 },
+        titleFont: { size: 13, weight: '600' },
+        bodyFont: { size: 13 },
         callbacks: {
           label: (c) => `${c.parsed.y.toFixed(1)} Liters`,
         },
@@ -145,18 +146,18 @@ export default function History() {
       x: {
         grid: { display: false },
         border: { display: false },
-        ticks: { color: TICK, font: { size: 10 } },
+        ticks: { color: TICK, font: { size: 12 } },
       },
       y: {
         beginAtZero: true,
         border: { display: false },
         grid: { color: GRID },
-        ticks: { color: TICK, font: { size: 10 } },
+        ticks: { color: TICK, font: { size: 12 } },
         title: {
           display: true,
           text: 'Liters (L)',
           color: TICK,
-          font: { size: 10, weight: '600' },
+          font: { size: 12, weight: '600' },
         },
       },
     },

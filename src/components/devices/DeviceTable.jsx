@@ -59,14 +59,17 @@ export function DeviceTable({ devices, defaultId = null, renderActions }) {
                   <td className="px-3">
                     <code className="font-mono text-xs text-fg-muted">{d.id}</code>
                   </td>
-                  <td className={`px-3 text-right font-semibold tabular-nums ${offline ? 'text-fg-faint' : 'text-fg'}`}>
+                  <td className={`px-3 text-right font-semibold tabular-nums ${offline ? 'text-fg-muted' : 'text-fg'}`}>
                     {d.flow.toFixed(1)}
                   </td>
                   <td
-                    className={`px-3 text-right font-semibold tabular-nums ${d.usageIsToday ? 'text-fg' : 'text-fg-faint'}`}
+                    className={`px-3 text-right font-semibold tabular-nums ${d.usageIsToday ? 'text-fg' : 'text-fg-muted'}`}
                     title={d.usageIsToday || !d.usageDate ? undefined : `Last recorded on ${d.usageDate}`}
                   >
                     {d.usage.toFixed(1)}
+                    {!d.usageIsToday && d.usageDate && (
+                      <span className="block text-xs font-medium text-fg-muted">{d.usageDate}</span>
+                    )}
                   </td>
                   <td className="px-3 text-xs font-medium text-fg-muted">{lastSeenLabel(d)}</td>
                   {hasActions && (
@@ -106,7 +109,7 @@ export function DeviceTable({ devices, defaultId = null, renderActions }) {
                       {d.name}
                       {d.id === defaultId && <span className="chip chip-info ml-2">Default</span>}
                     </p>
-                    <code className="font-mono text-[12px] text-fg-muted">{d.id}</code>
+                    <code className="font-mono text-xs text-fg-muted">{d.id}</code>
                   </div>
                 </div>
                 <StatusChip status={info.chip} label={info.label} className="shrink-0" />
@@ -114,11 +117,12 @@ export function DeviceTable({ devices, defaultId = null, renderActions }) {
 
               <div className="mt-1.5 flex items-center justify-between gap-2 pl-4 text-xs">
                 <p className="text-fg-muted">
-                  <span className={`font-semibold tabular-nums ${offline ? 'text-fg-faint' : 'text-fg'}`}>
+                  <span className={`font-semibold tabular-nums ${offline ? 'text-fg-muted' : 'text-fg'}`}>
                     {d.flow.toFixed(1)}
                   </span>{' '}
                   LPM ·{' '}
-                  <span className={`font-semibold tabular-nums ${d.usageIsToday ? 'text-fg' : 'text-fg-faint'}`}>{d.usage.toFixed(1)}</span> L ·{' '}
+                  <span className={`font-semibold tabular-nums ${d.usageIsToday ? 'text-fg' : 'text-fg-muted'}`}>{d.usage.toFixed(1)}</span> L
+                  {!d.usageIsToday && d.usageDate ? ` (${d.usageDate})` : ''} ·{' '}
                   {lastSeenLabel(d)}
                 </p>
                 {hasActions && <div className="flex items-center gap-1">{renderActions(d)}</div>}

@@ -38,7 +38,7 @@ export function UsageTrendCard({ usage, deviceName, className = '' }) {
 
         <Link
           to="/history"
-          className="inline-flex shrink-0 items-center gap-1.5 rounded px-2 py-1 text-xs font-semibold text-teal-400 transition-colors hover:bg-teal-soft hover:text-teal-200"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded px-2 py-1 text-xs font-semibold text-teal-300 transition-colors hover:bg-teal-soft hover:text-teal-200"
         >
           History <FaArrowRight size={9} />
         </Link>
@@ -72,19 +72,19 @@ export function UsageTrendCard({ usage, deviceName, className = '' }) {
               className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1"
               title={`${d.label}: ${Math.round(d.total).toLocaleString()} L`}
             >
-              <span className="text-[11px] font-semibold tabular-nums text-fg-muted">
+              <span className="text-xs font-semibold tabular-nums text-fg-muted">
                 {d.total >= 1000 ? `${(d.total / 1000).toFixed(1)}k` : Math.round(d.total)}
               </span>
               <div className="flex w-full flex-1 items-end">
                 <div
                   className={[
                     'w-full rounded-t-sm transition-[height] duration-700 ease-out',
-                    d.isToday ? 'bg-teal-400' : 'bg-teal-700',
+                    d.isToday ? 'bg-chart-now' : 'bg-chart-bar',
                   ].join(' ')}
                   style={{ height: grown ? `${Math.max(4, (d.total / max) * 100)}%` : '0%' }}
                 />
               </div>
-              <span className={`text-[12px] font-medium ${d.isToday ? 'text-teal-300' : 'text-fg-subtle'}`}>
+              <span className={`text-xs font-medium ${d.isToday ? 'text-teal-300' : 'text-fg-subtle'}`}>
                 {d.label}
               </span>
             </div>

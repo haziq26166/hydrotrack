@@ -113,14 +113,25 @@ const STATUS = {
   info:    { chip: 'chip-info',    dot: 'bg-neon-ice-400', label: 'Info' },
 };
 
+/* Each status has its own SHAPE as well as its own colour, so it can still be told apart
+   without colour vision:  ok = circle · warn = diamond · leak = square · offline = hollow ring */
+const DOT_SHAPE = {
+  ok:      'rounded-full',
+  warn:    'rotate-45 scale-90 rounded-[2px]',
+  leak:    'rounded-[2px]',
+  offline: 'rounded-full border-2 border-off-fg !bg-transparent',
+  info:    'rounded-full',
+};
+
 export function StatusDot({ status = 'ok', pulse = false, className = '' }) {
   const { dot } = STATUS[status] ?? STATUS.ok;
+  const shape = DOT_SHAPE[status] ?? DOT_SHAPE.ok;
   return (
-    <span className={`relative inline-flex h-2 w-2 shrink-0 ${className}`} aria-hidden="true">
+    <span className={`relative inline-flex h-2.5 w-2.5 shrink-0 ${className}`} aria-hidden="true">
       {pulse && (
-        <span className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-60 ${dot}`} />
+        <span className={`absolute inline-flex h-full w-full animate-ping opacity-60 ${shape} ${dot}`} />
       )}
-      <span className={`relative inline-flex h-2 w-2 rounded-full ${dot}`} />
+      <span className={`relative inline-flex h-2.5 w-2.5 ${shape} ${dot}`} />
     </span>
   );
 }
@@ -171,7 +182,7 @@ export function StepProgress({ steps, current }) {
                 {done ? <FaCheck size={11} /> : i + 1}
               </span>
               <span
-                className={`text-[12px] font-semibold ${
+                className={`text-xs font-semibold ${
                   active || done ? 'text-fg' : 'text-fg-subtle'
                 }`}
               >

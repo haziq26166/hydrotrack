@@ -45,7 +45,7 @@ export function AckStatus({ alert }) {
           <FaCheck size={9} />
           Acknowledged
         </span>
-        {when && <p className="mt-0.5 font-mono text-[12px] text-fg-subtle">{when}</p>}
+        {when && <p className="mt-0.5 font-mono text-xs text-fg-subtle">{when}</p>}
       </div>
     );
   }

@@ -168,7 +168,7 @@ export function DeviceCombobox({
                 >
                   <span className="truncate">{d.name}</span>
                   {d.id !== 'ALL' && (
-                    <span className="shrink-0 font-mono text-[12px] text-fg-subtle">{d.id}</span>
+                    <span className="shrink-0 font-mono text-xs text-fg-subtle">{d.id}</span>
                   )}
                 </li>
               );

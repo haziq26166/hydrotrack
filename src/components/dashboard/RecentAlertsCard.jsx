@@ -46,7 +46,7 @@ export function RecentAlertsCard({
 
         <Link
           to="/alerts"
-          className="inline-flex shrink-0 items-center gap-1.5 rounded px-2 py-1 text-xs font-semibold text-teal-400 transition-colors hover:bg-teal-soft hover:text-teal-200"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded px-2 py-1 text-xs font-semibold text-teal-300 transition-colors hover:bg-teal-soft hover:text-teal-200"
         >
           View all <FaArrowRight size={9} />
         </Link>
@@ -74,10 +74,7 @@ export function RecentAlertsCard({
             return (
               <li
                 key={a.key}
-                className={[
-                  'flex items-center gap-3 px-3 py-2 transition-colors hover:bg-fill-2',
-                  a.acknowledged ? 'opacity-70' : '',
-                ].join(' ')}
+                className="flex items-center gap-3 px-3 py-2 transition-colors hover:bg-fill-2"
               >
                 <span className={`grid h-7 w-7 shrink-0 place-items-center rounded ${tone.bg} ${tone.fg}`}>
                   <Icon size={12} />
@@ -90,7 +87,7 @@ export function RecentAlertsCard({
                       {a.flowRate.toFixed(1)} LPM
                     </span>
                   </div>
-                  <p className="mt-0.5 font-mono text-[12px] text-fg-muted">{when}</p>
+                  <p className="mt-0.5 font-mono text-xs text-fg-muted">{when}</p>
                 </div>
 
                 <div className="shrink-0">
