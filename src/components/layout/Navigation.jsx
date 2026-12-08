@@ -280,7 +280,7 @@ export function Sidebar({ collapsed, onToggle, onAddDevice, leak }) {
     <aside
       aria-label="Sidebar"
       className={[
-        'relative flex h-full flex-col rounded-xl bg-surface px-3 py-4',
+        'relative flex h-full flex-col rounded-xl border border-line-card bg-surface px-3 py-4',
         'transition-[width] duration-200 ease-out',
         collapsed ? 'w-[68px]' : 'w-60',
       ].join(' ')}
@@ -450,7 +450,7 @@ export function MobileNav({ onAddDevice, leak }) {
                 paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))',
               }}
             >
-             <div className="flex h-full w-full flex-col rounded-2xl border border-line-strong bg-surface px-3 py-4 shadow-e3">
+             <div className="flex h-full w-full flex-col rounded-2xl border border-line-card bg-surface px-3 py-4 shadow-e3">
               <SidebarContent
                 onNavigate={close}
                 onAddDevice={onAddDevice}

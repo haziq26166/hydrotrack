@@ -23,7 +23,7 @@ const STEPS = [
 
 function LiveVisual() {
   return (
-    <div className="rounded-2xl bg-canvas p-6 sm:p-8">
+    <div className="rounded-2xl border border-line bg-canvas p-6 sm:p-8">
       <div className="flex items-center justify-between">
         <span className="kpi-label">Live flow</span>
         <span className="chip chip-ok">
@@ -46,7 +46,7 @@ function LiveVisual() {
 function BarsVisual() {
   const bars = [38, 52, 31, 64, 47, 72, 58];
   return (
-    <div className="rounded-2xl bg-canvas p-6 sm:p-8">
+    <div className="rounded-2xl border border-line bg-canvas p-6 sm:p-8">
       <div className="flex h-40 items-end gap-3">
         {bars.map((h, i) => (
           <div
@@ -70,9 +70,9 @@ function AlertVisual() {
     { chip: 'chip-info', label: 'Off-hours use', note: '02:17' },
   ];
   return (
-    <div className="space-y-2 rounded-3xl bg-white p-4 sm:p-5">
+    <div className="space-y-2 rounded-3xl border border-line-card bg-white p-4 sm:p-5">
       {rows.map((r) => (
-        <div key={r.label} className="flex items-center justify-between gap-3 rounded-2xl bg-canvas px-4 py-3.5">
+        <div key={r.label} className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-canvas px-4 py-3.5">
           <span className={`chip ${r.chip}`}>{r.label}</span>
           <span className="font-mono text-[12px] text-fg-subtle">{r.note}</span>
         </div>
@@ -124,7 +124,7 @@ export default function Welcome() {
           </Reveal>
 
           <div className="grid gap-5 lg:grid-cols-2">
-            <Reveal className="rounded-4xl bg-white p-8 sm:p-12">
+            <Reveal className="rounded-4xl border border-line-card bg-white p-8 sm:p-12">
               <p className="eyebrow">Real-time monitoring</p>
               <h3 className="display-md mt-2">Watch the water move.</h3>
               <p className="mt-4 max-w-md text-lg leading-relaxed text-fg-muted">
@@ -133,7 +133,7 @@ export default function Welcome() {
               <div className="mt-10"><LiveVisual /></div>
             </Reveal>
 
-            <Reveal delay={100} className="rounded-4xl bg-white p-8 sm:p-12">
+            <Reveal delay={100} className="rounded-4xl border border-line-card bg-white p-8 sm:p-12">
               <p className="eyebrow">Usage analytics</p>
               <h3 className="display-md mt-2">See where every litre goes.</h3>
               <p className="mt-4 max-w-md text-lg leading-relaxed text-fg-muted">
@@ -187,7 +187,7 @@ export default function Welcome() {
           <Reveal className="mb-12 text-center">
             <h2 className="display-md">Built on hardware you can trust.</h2>
           </Reveal>
-          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-line md:grid-cols-3">
+          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line-card bg-line md:grid-cols-3">
             {SPECS.map((s) => (
               <div key={s.k} className="bg-white p-7 sm:p-9">
                 <p className="text-3xl font-semibold tracking-tight text-fg sm:text-4xl">{s.k}</p>

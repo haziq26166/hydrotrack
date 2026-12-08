@@ -34,7 +34,7 @@ export function HeroPreview() {
   return (
     <div
       aria-hidden="true"
-      className="relative overflow-hidden rounded-3xl bg-canvas shadow-e3"
+      className="relative overflow-hidden rounded-3xl border border-line-card bg-canvas shadow-e3"
     >
       {/* window chrome */}
       <div className="flex items-center gap-2 border-b border-line bg-white px-4 py-3">

@@ -1,0 +1,184 @@
+diff -ru '--exclude=node_modules' orig/src/components/layout/AuthShell.jsx b/src/components/layout/AuthShell.jsx
+--- a/src/components/layout/AuthShell.jsx	2026-12-08 10:52:22.448159273 +0000
++++ b/src/components/layout/AuthShell.jsx	2026-12-08 10:52:04.904591115 +0000
+@@ -20,7 +20,7 @@
+           {subtitle && <p className="mt-2 text-base text-fg-muted">{subtitle}</p>}
+         </div>
+ 
+-        <div className="rounded-3xl bg-white p-6 sm:p-8">{children}</div>
++        <div className="rounded-3xl border border-line-card bg-white p-6 sm:p-8">{children}</div>
+ 
+         {footer && <p className="mt-6 text-center text-sm text-fg-muted">{footer}</p>}
+       </div>
+diff -ru '--exclude=node_modules' orig/src/components/layout/Navigation.jsx b/src/components/layout/Navigation.jsx
+--- a/src/components/layout/Navigation.jsx	2026-12-08 10:52:22.448233825 +0000
++++ b/src/components/layout/Navigation.jsx	2026-12-08 10:52:04.904488333 +0000
+@@ -280,7 +280,7 @@
+     <aside
+       aria-label="Sidebar"
+       className={[
+-        'relative flex h-full flex-col rounded-xl bg-surface px-3 py-4',
++        'relative flex h-full flex-col rounded-xl border border-line-card bg-surface px-3 py-4',
+         'transition-[width] duration-200 ease-out',
+         collapsed ? 'w-[68px]' : 'w-60',
+       ].join(' ')}
+@@ -450,7 +450,7 @@
+                 paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))',
+               }}
+             >
+-             <div className="flex h-full w-full flex-col rounded-2xl border border-line-strong bg-surface px-3 py-4 shadow-e3">
++             <div className="flex h-full w-full flex-col rounded-2xl border border-line-card bg-surface px-3 py-4 shadow-e3">
+               <SidebarContent
+                 onNavigate={close}
+                 onAddDevice={onAddDevice}
+diff -ru '--exclude=node_modules' orig/src/components/ui/Primitives.jsx b/src/components/ui/Primitives.jsx
+--- a/src/components/ui/Primitives.jsx	2026-12-08 10:52:22.448418534 +0000
++++ b/src/components/ui/Primitives.jsx	2026-12-08 10:52:04.904195510 +0000
+@@ -83,12 +83,12 @@
+    ============================================================ */
+ 
+ /**
+- * Flat panel: a hairline border over a barely-lit fill, softly rounded corners.
++ * Flat panel: a visible hairline border (line-card) over a solid white fill, softly rounded corners.
+  *
+  * variant   default | strong | soft            → surface style
+  *           ok | warn | leak | offline | aqua  → tinted status panel
+  * padded    true (p-4) | false | 'sm' | 'md' | 'lg'
+- * interactive  border brightens on hover (for clickable panels)
++ * interactive  border turns accent-blue on hover (for clickable panels)
+  */
+ const VARIANTS = {
+   default: 'panel',
+@@ -125,7 +125,7 @@
+         'rounded-lg',
+         VARIANTS[variant] ?? VARIANTS.default,
+         paddingCls,
+-        interactive ? 'transition-[box-shadow,border-color] duration-150 hover:border-line-strong hover:bg-fill-1' : '',
++        interactive ? 'transition-[box-shadow,border-color] duration-150 hover:border-teal-line hover:bg-fill-1' : '',
+         className,
+       ].join(' ')}
+       {...rest}
+diff -ru '--exclude=node_modules' orig/src/components/welcome/HeroPreview.jsx b/src/components/welcome/HeroPreview.jsx
+--- a/src/components/welcome/HeroPreview.jsx	2026-12-08 10:52:22.448451440 +0000
++++ b/src/components/welcome/HeroPreview.jsx	2026-12-08 10:52:04.904675655 +0000
+@@ -34,7 +34,7 @@
+   return (
+     <div
+       aria-hidden="true"
+-      className="relative overflow-hidden rounded-3xl bg-canvas shadow-e3"
++      className="relative overflow-hidden rounded-3xl border border-line-card bg-canvas shadow-e3"
+     >
+       {/* window chrome */}
+       <div className="flex items-center gap-2 border-b border-line bg-white px-4 py-3">
+diff -ru '--exclude=node_modules' orig/src/index.css b/src/index.css
+--- a/src/index.css	2026-12-08 10:52:22.448887302 +0000
++++ b/src/index.css	2026-12-08 10:52:04.903812772 +0000
+@@ -39,7 +39,7 @@
+ }
+ 
+ @layer components {
+-  /* ---------- Surfaces: solid, borderless, no blur ---------- */
++  /* ---------- Surfaces: solid white with a visible hairline edge, no blur ---------- */
+   .panel,
+   .panel-raised,
+   .panel-quiet,
+@@ -49,11 +49,11 @@
+   .panel-offline,
+   .panel-info {
+     background-color: #ffffff;
+-    border: 1px solid transparent;
++    border: 1px solid theme('colors.line.card');
+     transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+   }
+   .panel-raised { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08); }
+-  .panel-quiet  { background-color: transparent; border-color: rgba(0, 0, 0, 0.08); }
++  .panel-quiet  { background-color: transparent; border-color: theme('colors.line.DEFAULT'); }
+ 
+   .panel-ok      { background-color: #f1faf4; @apply border-ok-line; }
+   .panel-warn    { background-color: #fff8ec; @apply border-warn-line; }
+diff -ru '--exclude=node_modules' orig/src/pages/Settings.jsx b/src/pages/Settings.jsx
+--- a/src/pages/Settings.jsx	2026-12-08 10:52:22.448802427 +0000
++++ b/src/pages/Settings.jsx	2026-12-08 10:52:04.904885535 +0000
+@@ -215,7 +215,7 @@
+ 
+           {!hasDevices ? (
+             <div className="mt-6 rounded-2xl border border-dashed border-line-strong bg-fill-1 p-10 text-center">
+-              <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-white text-fg-faint shadow-e1">
++              <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl border border-line bg-white text-fg-faint shadow-e1">
+                 <FaMicrochip size={20} />
+               </span>
+               <p className="mt-4 text-sm font-bold text-fg">No devices registered</p>
+diff -ru '--exclude=node_modules' orig/src/pages/Welcome.jsx b/src/pages/Welcome.jsx
+--- a/src/pages/Welcome.jsx	2026-12-08 10:52:22.448822038 +0000
++++ b/src/pages/Welcome.jsx	2026-12-08 10:52:04.904783450 +0000
+@@ -23,7 +23,7 @@
+ 
+ function LiveVisual() {
+   return (
+-    <div className="rounded-2xl bg-canvas p-6 sm:p-8">
++    <div className="rounded-2xl border border-line bg-canvas p-6 sm:p-8">
+       <div className="flex items-center justify-between">
+         <span className="kpi-label">Live flow</span>
+         <span className="chip chip-ok">
+@@ -46,7 +46,7 @@
+ function BarsVisual() {
+   const bars = [38, 52, 31, 64, 47, 72, 58];
+   return (
+-    <div className="rounded-2xl bg-canvas p-6 sm:p-8">
++    <div className="rounded-2xl border border-line bg-canvas p-6 sm:p-8">
+       <div className="flex h-40 items-end gap-3">
+         {bars.map((h, i) => (
+           <div
+@@ -70,9 +70,9 @@
+     { chip: 'chip-info', label: 'Off-hours use', note: '02:17' },
+   ];
+   return (
+-    <div className="space-y-2 rounded-3xl bg-white p-4 sm:p-5">
++    <div className="space-y-2 rounded-3xl border border-line-card bg-white p-4 sm:p-5">
+       {rows.map((r) => (
+-        <div key={r.label} className="flex items-center justify-between gap-3 rounded-2xl bg-canvas px-4 py-3.5">
++        <div key={r.label} className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-canvas px-4 py-3.5">
+           <span className={`chip ${r.chip}`}>{r.label}</span>
+           <span className="font-mono text-[12px] text-fg-subtle">{r.note}</span>
+         </div>
+@@ -124,7 +124,7 @@
+           </Reveal>
+ 
+           <div className="grid gap-5 lg:grid-cols-2">
+-            <Reveal className="rounded-4xl bg-white p-8 sm:p-12">
++            <Reveal className="rounded-4xl border border-line-card bg-white p-8 sm:p-12">
+               <p className="eyebrow">Real-time monitoring</p>
+               <h3 className="display-md mt-2">Watch the water move.</h3>
+               <p className="mt-4 max-w-md text-lg leading-relaxed text-fg-muted">
+@@ -133,7 +133,7 @@
+               <div className="mt-10"><LiveVisual /></div>
+             </Reveal>
+ 
+-            <Reveal delay={100} className="rounded-4xl bg-white p-8 sm:p-12">
++            <Reveal delay={100} className="rounded-4xl border border-line-card bg-white p-8 sm:p-12">
+               <p className="eyebrow">Usage analytics</p>
+               <h3 className="display-md mt-2">See where every litre goes.</h3>
+               <p className="mt-4 max-w-md text-lg leading-relaxed text-fg-muted">
+@@ -187,7 +187,7 @@
+           <Reveal className="mb-12 text-center">
+             <h2 className="display-md">Built on hardware you can trust.</h2>
+           </Reveal>
+-          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-line md:grid-cols-3">
++          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line-card bg-line md:grid-cols-3">
+             {SPECS.map((s) => (
+               <div key={s.k} className="bg-white p-7 sm:p-9">
+                 <p className="text-3xl font-semibold tracking-tight text-fg sm:text-4xl">{s.k}</p>
+diff -ru '--exclude=node_modules' orig/tailwind.config.js b/tailwind.config.js
+--- a/tailwind.config.js	2026-12-08 10:52:22.449002322 +0000
++++ b/tailwind.config.js	2026-12-08 10:52:04.903501455 +0000
+@@ -23,8 +23,8 @@
+         /* Foreground hierarchy (all AA on white / #f5f5f7) */
+         fg: { DEFAULT: '#1d1d1f', 2: '#424245', muted: '#515154', subtle: '#6e6e73', faint: '#86868b' },
+ 
+-        /* Hairlines (near-invisible on purpose) */
+-        line: { DEFAULT: 'rgba(0, 0, 0, 0.08)', strong: 'rgba(0, 0, 0, 0.16)' },
++        /* Hairlines: DEFAULT = dividers / nested items, card = outer edge of cards, lists and panels */
++        line: { DEFAULT: 'rgba(0, 0, 0, 0.10)', strong: 'rgba(0, 0, 0, 0.16)', card: 'rgba(0, 0, 0, 0.16)' },
+ 
+         /* Subtle fills */
+         fill: { 1: 'rgba(0, 0, 0, 0.03)', 2: 'rgba(0, 0, 0, 0.05)', 3: 'rgba(0, 0, 0, 0.08)' },

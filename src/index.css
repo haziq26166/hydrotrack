@@ -39,7 +39,7 @@
 }
 
 @layer components {
-  /* ---------- Surfaces: solid, borderless, no blur ---------- */
+  /* ---------- Surfaces: solid white with a visible hairline edge, no blur ---------- */
   .panel,
   .panel-raised,
   .panel-quiet,
@@ -49,11 +49,11 @@
   .panel-offline,
   .panel-info {
     background-color: #ffffff;
-    border: 1px solid transparent;
+    border: 1px solid theme('colors.line.card');
     transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
   }
   .panel-raised { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08); }
-  .panel-quiet  { background-color: transparent; border-color: rgba(0, 0, 0, 0.08); }
+  .panel-quiet  { background-color: transparent; border-color: theme('colors.line.DEFAULT'); }
 
   .panel-ok      { background-color: #f1faf4; @apply border-ok-line; }
   .panel-warn    { background-color: #fff8ec; @apply border-warn-line; }

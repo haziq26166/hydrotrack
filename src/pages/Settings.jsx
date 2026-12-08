@@ -215,7 +215,7 @@ export default function Settings() {
 
           {!hasDevices ? (
             <div className="mt-6 rounded-2xl border border-dashed border-line-strong bg-fill-1 p-10 text-center">
-              <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-white text-fg-faint shadow-e1">
+              <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl border border-line bg-white text-fg-faint shadow-e1">
                 <FaMicrochip size={20} />
               </span>
               <p className="mt-4 text-sm font-bold text-fg">No devices registered</p>

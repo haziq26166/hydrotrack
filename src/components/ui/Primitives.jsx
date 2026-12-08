@@ -83,12 +83,12 @@ export function Button({
    ============================================================ */
 
 /**
- * Flat panel: a hairline border over a barely-lit fill, softly rounded corners.
+ * Flat panel: a visible hairline border (line-card) over a solid white fill, softly rounded corners.
  *
  * variant   default | strong | soft            → surface style
  *           ok | warn | leak | offline | aqua  → tinted status panel
  * padded    true (p-4) | false | 'sm' | 'md' | 'lg'
- * interactive  border brightens on hover (for clickable panels)
+ * interactive  border turns accent-blue on hover (for clickable panels)
  */
 const VARIANTS = {
   default: 'panel',
@@ -125,7 +125,7 @@ export function Card({
         'rounded-lg',
         VARIANTS[variant] ?? VARIANTS.default,
         paddingCls,
-        interactive ? 'transition-[box-shadow,border-color] duration-150 hover:border-line-strong hover:bg-fill-1' : '',
+        interactive ? 'transition-[box-shadow,border-color] duration-150 hover:border-teal-line hover:bg-fill-1' : '',
         className,
       ].join(' ')}
       {...rest}

@@ -23,8 +23,8 @@ export default {
         /* Foreground hierarchy (all AA on white / #f5f5f7) */
         fg: { DEFAULT: '#1d1d1f', 2: '#424245', muted: '#515154', subtle: '#6e6e73', faint: '#86868b' },
 
-        /* Hairlines (near-invisible on purpose) */
-        line: { DEFAULT: 'rgba(0, 0, 0, 0.08)', strong: 'rgba(0, 0, 0, 0.16)' },
+        /* Hairlines: DEFAULT = dividers / nested items, card = outer edge of cards, lists and panels */
+        line: { DEFAULT: 'rgba(0, 0, 0, 0.10)', strong: 'rgba(0, 0, 0, 0.16)', card: 'rgba(0, 0, 0, 0.16)' },
 
         /* Subtle fills */
         fill: { 1: 'rgba(0, 0, 0, 0.03)', 2: 'rgba(0, 0, 0, 0.05)', 3: 'rgba(0, 0, 0, 0.08)' },
