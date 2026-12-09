@@ -58,6 +58,10 @@ export function AckStatus({ alert }) {
   );
 }
 
+/* Same width for "Acknowledge", "Undo" and the loading spinner, so swapping between
+   them never changes the width of the actions column. */
+const ACK_BTN_WIDTH = 'min-w-[7.5rem] justify-center';
+
 /* Acknowledge button, or an Undo button once acknowledged. */
 export function AckAction({ alert, pending, onAcknowledge, onUndo }) {
   if (alert.acknowledged) {
@@ -66,6 +70,7 @@ export function AckAction({ alert, pending, onAcknowledge, onUndo }) {
         variant="ghost"
         size="sm"
         loading={pending}
+        className={ACK_BTN_WIDTH}
         leftIcon={<FaRotateLeft size={10} />}
         onClick={() => onUndo(alert)}
         aria-label={`Mark ${alert.type} on ${alert.deviceName} as unacknowledged`}
@@ -80,6 +85,7 @@ export function AckAction({ alert, pending, onAcknowledge, onUndo }) {
       variant="primary"
       size="sm"
       loading={pending}
+      className={ACK_BTN_WIDTH}
       leftIcon={<FaCheck size={10} />}
       onClick={() => onAcknowledge(alert)}
       aria-label={`Acknowledge ${alert.type} on ${alert.deviceName}`}

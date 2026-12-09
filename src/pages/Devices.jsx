@@ -87,12 +87,22 @@ export default function Devices() {
     }
   }
 
-  /* Per-row actions: "Set default", plus edit + unlink in Manage mode */
+  /* Per-row actions (Set default, edit, unlink) — only shown in Manage mode.
+     They are ALWAYS rendered and only faded in/out, so the space they occupy never
+     changes and the table doesn't shift when Manage is toggled. While hidden they are
+     disabled (not clickable, not focusable) and aria-hidden. */
   const renderActions = (d) => (
-    <>
+    <div
+      aria-hidden={!editorMode}
+      className={[
+        'flex items-center justify-end gap-1 transition-opacity duration-200 ease-out',
+        editorMode ? 'opacity-100' : 'pointer-events-none opacity-0',
+      ].join(' ')}
+    >
       {d.id !== defaultId && (
         <button
           type="button"
+          disabled={!editorMode}
           onClick={() => setAsDefault(d.id)}
           title="Set as default device"
           className="h-7 rounded px-2 text-xs font-semibold text-fg-2 transition-colors hover:bg-teal-soft hover:text-teal-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400/40"
@@ -101,29 +111,27 @@ export default function Devices() {
         </button>
       )}
 
-      {editorMode && (
-        <>
-          <button
-            type="button"
-            onClick={() => setEditTarget({ id: d.id, name: d.name })}
-            aria-label={`Edit ${d.name}`}
-            title="Edit"
-            className="grid h-7 w-7 place-items-center rounded text-fg-muted transition-colors hover:bg-fill-3 hover:text-teal-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400/40"
-          >
-            <FaPencil size={11} />
-          </button>
-          <button
-            type="button"
-            onClick={() => setDeleteTarget({ id: d.id, name: d.name })}
-            aria-label={`Unlink ${d.name}`}
-            title="Unlink"
-            className="grid h-7 w-7 place-items-center rounded text-fg-muted transition-colors hover:bg-leak-soft hover:text-leak-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400/40"
-          >
-            <FaTrashCan size={11} />
-          </button>
-        </>
-      )}
-    </>
+      <button
+        type="button"
+        disabled={!editorMode}
+        onClick={() => setEditTarget({ id: d.id, name: d.name })}
+        aria-label={`Edit ${d.name}`}
+        title="Edit"
+        className="grid h-7 w-7 place-items-center rounded text-fg-muted transition-colors hover:bg-fill-3 hover:text-teal-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400/40"
+      >
+        <FaPencil size={11} />
+      </button>
+      <button
+        type="button"
+        disabled={!editorMode}
+        onClick={() => setDeleteTarget({ id: d.id, name: d.name })}
+        aria-label={`Unlink ${d.name}`}
+        title="Unlink"
+        className="grid h-7 w-7 place-items-center rounded text-fg-muted transition-colors hover:bg-leak-soft hover:text-leak-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400/40"
+      >
+        <FaTrashCan size={11} />
+      </button>
+    </div>
   );
 
   return (
@@ -159,7 +167,7 @@ export default function Devices() {
             variant="ghost"
             aria-pressed={editorMode}
             onClick={() => setEditorMode((m) => !m)}
-            className={editorMode ? '!border-teal-400/40 !bg-teal-soft !text-teal-300' : ''}
+            className={['min-w-[5.5rem] justify-center', editorMode ? '!border-teal-400/40 !bg-teal-soft !text-teal-300' : ''].join(' ')}
           >
             {editorMode ? 'Done' : 'Manage'}
           </Button>

@@ -71,10 +71,10 @@ export function HeroPreview() {
         {/* content */}
         <div className="grid min-w-0 flex-1 gap-4 p-4 md:grid-cols-2 md:p-5">
           <LiveFlowCard
-            device={demo({ id: 'WFS-A1B2', name: 'Kitchen line', status: 'ok', flow, usage: 128.4 })}
+            device={demo({ id: 'WFS-A1B2', name: 'Device 1', status: 'ok', flow, usage: 128.4 })}
           />
           <LiveFlowCard
-            device={demo({ id: 'WFS-C3D4', name: 'Garden line', status: 'leak', flow: 11.8, usage: 342.7, peak: 12.4 })}
+            device={demo({ id: 'WFS-C3D4', name: 'Device 2', status: 'leak', flow: 11.8, usage: 342.7, peak: 12.4 })}
           />
         </div>
       </div>

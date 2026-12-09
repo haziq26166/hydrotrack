@@ -5,6 +5,7 @@
  */
 
 import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import {
   FaCircleCheck,
   FaCircleExclamation,
@@ -86,28 +87,33 @@ export function Toast({ toast, onClose, duration = 3500 }) {
 
   const { Icon, cls, icon } = TOAST_TONES[toast.type] ?? TOAST_TONES.info;
 
-  return (
-    <div className="pointer-events-none fixed inset-x-4 bottom-4 z-[70] flex justify-center pb-safe sm:inset-x-auto sm:bottom-5 sm:right-5 sm:justify-end">
-      <div
-        role={toast.type === 'error' ? 'alert' : 'status'}
-        aria-live={toast.type === 'error' ? 'assertive' : 'polite'}
-        className={[
-          'pointer-events-auto flex max-w-md items-center gap-2.5 rounded-lg border px-3 py-2.5',
-          'shadow-e3 animate-toast-in',
-          cls,
-        ].join(' ')}
-      >
-        <Icon size={15} className={`shrink-0 ${icon}`} />
-        <span className="text-[14px] font-semibold">{toast.message}</span>
-        <button
-          onClick={onClose}
-          aria-label="Dismiss notification"
-          className="rounded p-1 transition-colors hover:bg-fill-2"
+  /* Rendered through a portal into <body>: the page wrapper (.page-enter) keeps a
+     CSS transform after its animation, which would turn "fixed" into "positioned
+     relative to the page" and make the toast scroll with the content. */
+  return createPortal(
+    /* Floating, bottom-centre of the viewport, not attached to any other element. */
+    <div className="pointer-events-none fixed inset-x-4 bottom-8 z-[70] flex justify-center pb-safe">
+      {/* Solid white base so nothing behind the toast shows through; the
+          status tint (translucent) is layered on top inside. */}
+      <div className="pointer-events-auto max-w-md animate-toast-in rounded-xl bg-surface shadow-e3">
+        <div
+          role={toast.type === 'error' ? 'alert' : 'status'}
+          aria-live={toast.type === 'error' ? 'assertive' : 'polite'}
+          className={['flex items-center gap-2.5 rounded-xl border px-4 py-3', cls].join(' ')}
         >
-          <FaXmark size={12} />
-        </button>
+          <Icon size={15} className={`shrink-0 ${icon}`} />
+          <span className="text-[14px] font-semibold">{toast.message}</span>
+          <button
+            onClick={onClose}
+            aria-label="Dismiss notification"
+            className="rounded p-1 transition-colors hover:bg-fill-2"
+          >
+            <FaXmark size={12} />
+          </button>
+        </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

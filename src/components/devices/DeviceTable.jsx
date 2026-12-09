@@ -16,15 +16,26 @@ export function DeviceTable({ devices, defaultId = null, renderActions }) {
     <>
       {/* ---------------- Tablet / desktop ---------------- */}
       <div className="hidden overflow-x-auto md:block">
-        <table className="w-full min-w-[760px] text-[14px]">
+        {/* table-fixed + <colgroup>: column widths are set here, not by cell content, so
+            showing / hiding the row actions (Manage mode) never moves any other column. */}
+        <table className="w-full min-w-[960px] table-fixed text-[14px]">
+          <colgroup>
+            <col className="w-32" />
+            <col />
+            <col className="w-36" />
+            <col className="w-28" />
+            <col className="w-28" />
+            <col className="w-28" />
+            {hasActions && <col className="w-48" />}
+          </colgroup>
           <thead className="border-b border-line-strong bg-fill-2">
             <tr>
-              <th scope="col" className="th w-36">Status</th>
+              <th scope="col" className="th">Status</th>
               <th scope="col" className="th">Device</th>
               <th scope="col" className="th">ID</th>
-              <th scope="col" className="th w-28 text-right">Flow (LPM)</th>
-              <th scope="col" className="th w-28 text-right">Today (L)</th>
-              <th scope="col" className="th w-28">Last seen</th>
+              <th scope="col" className="th text-right">Flow (LPM)</th>
+              <th scope="col" className="th text-right">Today (L)</th>
+              <th scope="col" className="th">Last seen</th>
               {hasActions && (
                 <th scope="col" className="th text-right">
                   <span className="sr-only">Actions</span>
@@ -50,14 +61,14 @@ export function DeviceTable({ devices, defaultId = null, renderActions }) {
                   <td className="px-3">
                     <StatusChip status={info.chip} label={info.label} />
                   </td>
-                  <td className="px-3">
+                  <td className="overflow-hidden px-3">
                     <div className="flex items-center gap-2">
                       <span className="max-w-[16rem] truncate font-semibold text-fg">{d.name}</span>
                       {d.id === defaultId && <span className="chip chip-info">Default</span>}
                     </div>
                   </td>
-                  <td className="px-3">
-                    <code className="font-mono text-xs text-fg-muted">{d.id}</code>
+                  <td className="overflow-hidden px-3">
+                    <code className="block truncate font-mono text-xs text-fg-muted">{d.id}</code>
                   </td>
                   <td className={`px-3 text-right font-semibold tabular-nums ${offline ? 'text-fg-muted' : 'text-fg'}`}>
                     {d.flow.toFixed(1)}

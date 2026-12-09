@@ -192,7 +192,18 @@ export default function Alerts() {
 
             {/* ---- Tablet / desktop: table ---- */}
             <div className="hidden overflow-x-auto md:block">
-              <table className="w-full text-[14px]">
+              {/* table-fixed + <colgroup>: widths come from here, not from cell content, so
+                  Acknowledge <-> Undo (and Unacknowledged <-> Acknowledged + time) never
+                  moves the columns. */}
+              <table className="w-full min-w-[900px] table-fixed text-[14px]">
+                <colgroup>
+                  <col className="w-28" />
+                  <col className="w-44" />
+                  <col className="w-32" />
+                  <col />
+                  <col className="w-44" />
+                  <col className="w-40" />
+                </colgroup>
                 <thead className="border-b border-line-strong bg-fill-2">
                   <tr>
                     {['When', 'Alert', 'Flow rate', 'Device', 'Status'].map((h) => (
@@ -225,9 +236,9 @@ export default function Alerts() {
                             <span className="ml-1 text-xs font-medium text-fg-subtle">LPM</span>
                           </p>
                         </td>
-                        <td className="px-3 py-2 align-middle">
-                          <p className="font-semibold text-fg-2">{a.deviceName}</p>
-                          <code className="font-mono text-xs text-fg-muted">{a.deviceId}</code>
+                        <td className="overflow-hidden px-3 py-2 align-middle">
+                          <p className="truncate font-semibold text-fg-2">{a.deviceName}</p>
+                          <code className="block truncate font-mono text-xs text-fg-muted">{a.deviceId}</code>
                         </td>
                         <td className="px-3 py-2 align-middle">
                           <AckStatus alert={a} />
