@@ -11,6 +11,7 @@ dist
 repomix-output*.txt
 
 # AI Context / Temporary Files
+README.txt
 
 # OS Files
 .DS_Store
